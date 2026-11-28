@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biomet Indeks</title>
+<link rel="stylesheet" href="css/app.css">
+<script src="vendor/plotly.min.js"></script>
+<script src="vendor/jstat.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="ms">park</span><div class="bt"><span data-dyn><b>Biomet</b>Indeks</span><small>Analisis keanekaragaman</small></div></div>
+  <button class="tb" id="bOpen"><span class="ms">upload_file</span>Buka data</button>
+  <input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden>
+  <button class="tb" id="bSample"><span class="ms">dataset</span>Data contoh</button>
+  <div class="menu">
+    <button class="tb" id="bExp"><span class="ms">download</span>Ekspor hasil<span class="ms sm">expand_more</span></button>
+    <div class="pop" id="mExp">
+      <button data-x="clean-csv"><span class="ms">csv</span>Data bersih (CSV)</button>
+      <button data-x="idx-csv"><span class="ms">csv</span>Indeks per plot (CSV)</button>
+      <button data-x="all-xlsx"><span class="ms">table</span>Semua hasil (XLSX)</button>
+    </div>
+  </div>
+  <span class="sp"></span>
+  <span class="chip" id="src"><span class="ms">description</span><span id="srcT" data-dyn>Belum ada data</span></span>
+  <div class="menu">
+    <button class="tb ic" id="bPal" title="Palet warna"><span class="ms">palette</span></button>
+    <div class="pop pal" id="mPal" data-dyn></div>
+  </div>
+  <div class="seg" role="group" aria-label="Bahasa"><button type="button" data-lang="id" title="Bahasa Indonesia">ID</button><button type="button" data-lang="en" title="English">EN</button></div>
+  <button class="tb ic" id="bTheme" title="Ganti tema"><span class="ms">light_mode</span></button>
+</header>
+
+<div class="lay">
+<nav class="side" id="nav">
+  <a data-page="home" class="on"><span class="ms">home</span>Beranda</a>
+  <a data-page="data"><span class="ms">table_view</span>Data</a>
+  <a data-page="index"><span class="ms">calculate</span>Indeks<b id="nU" data-dyn>0</b></a>
+  <a data-page="map"><span class="ms">map</span>Peta</a>
+  <a data-page="stats"><span class="ms">query_stats</span>Statistik</a>
+  <a data-page="charts"><span class="ms">bar_chart</span>Grafik</a>
+  <a data-page="studio"><span class="ms">home_repair_service</span>Studio plot</a>
+  <a data-page="refs"><span class="ms">menu_book</span>Referensi</a>
+  <div class="gap"></div>
+  <div class="mini"><span>Individu</span><b id="nN" data-dyn>0</b></div>
+  <div class="mini"><span>Spesies / kategori</span><b id="nS" data-dyn>0</b></div>
+</nav>
+
+<main>
+
+<!-- BERANDA -->
+<section class="page on" id="p-home">
+  <div class="empty" id="homeEmpty" hidden>
+    
+    <h2>Mulai</h2>
+    <p>Buka data atau coba data contoh.</p>
+    <div class="row-btn"><button class="btn p" data-go-open>Buka data</button><button class="btn" data-go-sample>Data contoh</button></div>
+  </div>
+  <div id="homeBody">
+    <div class="kpis" id="kpis" data-dyn></div>
+    <div class="grid2">
+      <div class="card"><div class="ch"><div><h3>Indeks Shannon H′ per plot</h3><p>Batas 1 dan 3</p></div><span class="xb" data-for="h1"></span></div><div class="pl" id="h1"></div></div>
+      <div class="card"><div class="ch"><div><h3>Komposisi</h3><p>Proporsi per spesies</p></div><span class="xb" data-for="h2"></span></div><div class="pl" id="h2"></div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><div class="ch"><div><h3>Terbanyak</h3><p id="topNote" data-dyn></p></div></div><div class="tw"><table id="topT"></table></div></div>
+  </div>
+</section>
+
+<!-- DATA -->
+<section class="page" id="p-data">
+  <div class="grid-data">
+    <div class="card">
+      <h3>Berkas</h3>
+      <div class="drop" id="drop"><div>Tarik berkas atau <a href="#" id="dropPick">pilih</a></div><small>CSV · XLSX</small></div>
+      <label class="fld"><span>Lembar</span><select id="mSheet" data-dyn></select></label>
+      <label class="fld"><span>Format data</span><select id="mFmt"><option value="long">Panjang</option><option value="wide">Matriks</option></select></label>
+      <h3 style="margin-top:14px">Pemetaan kolom</h3>
+      <label class="fld"><span>Plot / unit sampel</span><select id="mU" data-dyn></select></label>
+      <label class="fld lg"><span>Spesies / kategori</span><select id="mS" data-dyn></select></label>
+      <label class="fld lg"><span>Jumlah individu</span><select id="mN" data-dyn></select></label>
+      <label class="fld lg"><span>Diameter (cm)</span><select id="mD" data-dyn></select></label>
+      <label class="fld lg"><span>Lintang (lat)</span><select id="mLat" data-dyn></select></label>
+      <label class="fld lg"><span>Bujur (lon)</span><select id="mLon" data-dyn></select></label>
+      <label class="fld lg"><span>Luas tiap plot (ha)</span><input type="number" id="aArea" min="0" step="0.0001" placeholder="opsional"></label>
+      <label class="fld chk"><span>Abaikan plot kosong</span><input type="checkbox" id="mIgn" class="swt" checked></label>
+      <p class="note">Jumlah kosong = 1 individu.</p>
+    </div>
+    <div class="card">
+      <div class="ch"><div><h3>Tabel data</h3><p id="dn" data-dyn></p></div>
+        <div class="row-btn"><button class="btn" data-x="clean-csv"><span class="ms">csv</span>CSV</button><button class="btn" data-x="clean-xlsx"><span class="ms">table</span>XLSX</button></div></div>
+      <input class="f" id="q" placeholder="Cari di tabel…">
+      <div class="tw tall"><table id="dt"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- INDEKS -->
+<section class="page" id="p-index">
+  <div class="grid2">
+    <div class="card"><div class="ch"><div><h3>Indeks gabungan</h3><p id="ixT" data-dyn></p></div></div><div class="tw nomax"><table id="ixA"></table></div></div>
+    <div class="card"><div class="ch"><div><h3>Rumus</h3></div></div>
+      <ul class="formulas">
+        <li><b>Shannon H′</b> = −Σ pᵢ ln pᵢ <span class="cite">(Shannon, 1948)</span></li>
+        <li><b>Pielou E</b> = H′ / ln S <span class="cite">(Pielou, 1966)</span></li>
+        <li><b>Simpson D</b> = Σ pᵢ² · <b>Gini-Simpson</b> = 1 − D · <b>Inverse Simpson</b> = 1/D <span class="cite">(Simpson, 1949)</span></li>
+        <li><b>Margalef</b> = (S − 1) / ln N · <b>Menhinick</b> = S / √N</li>
+        <li><b>Berger-Parker</b> = n maks / N</li>
+        <li><b>Chao1</b> = S + f₁² / (2 f₂)</li>
+        <li><b>Hill</b> qD = (Σ pᵢ^q)^(1/(1−q)); 1D = exp(H′)</li>
+        <li><b>INP</b> = KR + FR + DR <small class="cite">(KR = kerapatan relatif, FR = frekuensi relatif, DR = dominansi relatif)</small></li>
+        <li>Kriteria H′: &lt; 1 rendah, 1–3 sedang, &gt; 3 tinggi</li>
+        <li class="more"><a href="#" data-page-link="refs">Semua referensi</a></li>
+      </ul></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="ch"><div><h3>Indeks per plot</h3><p>Klik kolom untuk urut</p></div>
+    <div class="row-btn"><button class="btn" data-x="idx-csv"><span class="ms">csv</span>CSV</button><button class="btn" data-x="idx-xlsx"><span class="ms">table</span>XLSX</button></div></div>
+    <div class="tw"><table id="ixP"></table></div></div>
+  <div class="card" style="margin-top:14px"><div class="ch"><div><h3>Nilai penting (INP)</h3><p id="inpNote" data-dyn></p></div>
+    <div class="row-btn"><button class="btn" data-x="inp-csv"><span class="ms">csv</span>CSV</button></div></div>
+    <div class="tw"><table id="inpT"></table></div></div>
+</section>
+
+<!-- STATISTIK -->
+<section class="page" id="p-stats">
+  <div class="card"><div class="ch"><div><h3>Statistik deskriptif antar plot</h3><p>1 plot = 1 ulangan · CI 95%</p></div>
+    <div class="row-btn"><button class="btn" data-x="desc-csv"><span class="ms">csv</span>CSV</button></div></div>
+    <div class="tw"><table id="stD"></table></div></div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card"><div class="ch"><div><h3>Uji t Hutcheson</h3><p>H′ dua plot</p></div></div>
+      <div class="tool"><label>Plot A <select id="hA" data-dyn></select></label><label>Plot B <select id="hB" data-dyn></select></label></div>
+      <div id="hRes" class="res" data-dyn></div></div>
+    <div class="card"><div class="ch"><div><h3>Korelasi antar indeks</h3><p>Pearson r</p></div></div>
+      <div class="tw"><table id="stC"></table></div></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card"><div class="ch"><div><h3>Peta korelasi</h3><p>Antar indeks</p></div><span class="xb" data-for="s1"></span></div><div class="pl" id="s1"></div></div>
+    <div class="card"><div class="ch"><div><h3>Kemiripan plot</h3><p><select id="simM" class="inl"><option value="bc">Bray-Curtis</option><option value="sor">Sørensen</option><option value="jac">Jaccard</option></select></p></div><span class="xb" data-for="s2"></span></div><div class="pl" id="s2"></div></div>
+  </div>
+</section>
+
+<!-- GRAFIK -->
+<section class="page" id="p-charts">
+  <div class="card setbar">
+    <div class="tool">
+      <b>Pengaturan ekspor</b>
+      <label>Lebar <input type="number" id="xW" value="175" min="20" max="600"> mm</label>
+      <label>Tinggi <input type="number" id="xH" value="120" min="20" max="600"> mm</label>
+      <label>Resolusi <input type="number" id="xDpi" value="300" min="72" max="1200"> dpi</label>
+      <span class="sep"></span>
+      <label>Huruf <select id="xFont"><option value="'Segoe UI', system-ui, sans-serif">Segoe UI</option><option value="Arial, Helvetica, sans-serif">Arial</option><option value="'Times New Roman', Times, serif">Times New Roman</option></select></label>
+      <label>Ukuran <input type="number" id="xFs" value="12" min="7" max="30"> px</label>
+      <label>Palet <select id="xPal" data-dyn></select></label>
+      <label class="chk"><input type="checkbox" id="xGrid" class="swt"> Garis grid</label>
+    </div>
+  </div>
+  <div class="grid2" id="chartGrid" data-dyn></div>
+</section>
+
+<!-- STUDIO -->
+<section class="page" id="p-studio">
+  <div class="grid-studio">
+    <div class="card ctrl">
+      <h3>Data</h3>
+      <label class="fld"><span>Sumber</span><select id="sSrc"><option value="idx">Indeks per plot</option><option value="abu">Kelimpahan plot × spesies</option><option value="inp">Nilai penting (INP)</option><option value="raw">Data mentah terpetakan</option></select></label>
+      <label class="fld"><span>Jenis grafik</span><select id="sType"><option value="bar">Batang</option><option value="line">Garis</option><option value="scatter">Titik</option><option value="box">Box plot</option><option value="violin">Violin</option><option value="hist">Histogram</option><option value="heat">Heatmap</option><option value="pie">Donat</option></select></label>
+      <label class="fld"><span>Sumbu X</span><select id="sX" data-dyn></select></label>
+      <label class="fld"><span>Sumbu Y</span><select id="sY" data-dyn></select></label>
+      <label class="fld"><span>Warna / seri</span><select id="sC" data-dyn></select></label>
+      <label class="fld"><span>Nilai Z (heatmap)</span><select id="sZ" data-dyn></select></label>
+      <label class="fld"><span>Agregasi</span><select id="sAgg"><option value="none">Tanpa</option><option value="sum">Jumlahkan</option><option value="mean">Rata-rata</option></select></label>
+      <label class="fld"><span>Susunan batang</span><select id="sBar"><option value="group">Berdampingan</option><option value="stack">Bertumpuk</option><option value="relative">Persen</option></select></label>
+      <h3 style="margin-top:14px">Tampilan</h3>
+      <label class="fld"><span>Judul</span><input id="sTitle" placeholder="tanpa judul"></label>
+      <label class="fld"><span>Label X</span><input id="sXt"></label>
+      <label class="fld"><span>Label Y</span><input id="sYt"></label>
+      <label class="fld"><span>Palet</span><select id="sPal" data-dyn></select></label>
+      <label class="fld"><span>Huruf</span><select id="sFont"><option value="'Segoe UI', system-ui, sans-serif">Segoe UI</option><option value="Arial, Helvetica, sans-serif">Arial</option><option value="'Times New Roman', Times, serif">Times New Roman</option></select></label>
+      <label class="fld"><span>Ukuran huruf</span><input type="number" id="sFs" value="12" min="7" max="30"></label>
+      <label class="fld"><span>Legenda</span><select id="sLeg"><option value="b">Bawah</option><option value="r">Kanan</option><option value="t">Atas</option><option value="n">Sembunyikan</option></select></label>
+      <label class="fld"><span>Ukuran titik</span><input type="number" id="sMs" value="8" min="2" max="30"></label>
+      <label class="fld"><span>Tebal garis</span><input type="number" id="sLw" value="1.5" min="0.5" max="6" step="0.5"></label>
+      <label class="fld chk"><span>Garis grid</span><input type="checkbox" id="sGrid" class="swt"></label>
+      <label class="fld chk"><span>Sumbu Y logaritmik</span><input type="checkbox" id="sLog" class="swt"></label>
+      <label class="fld chk"><span>Garis tren (titik)</span><input type="checkbox" id="sTrend" class="swt"></label>
+    </div>
+    <div class="card">
+      <div class="ch"><div><h3>Pratinjau</h3><p id="sInfo" data-dyn></p></div></div>
+      <div class="tool">
+        <label>Lebar <input type="number" id="sW" value="175" min="20" max="600"> mm</label>
+        <label>Tinggi <input type="number" id="sH" value="120" min="20" max="600"> mm</label>
+        <label>Resolusi <input type="number" id="sDpi" value="300" min="72" max="1200"> dpi</label>
+        <span class="sp"></span>
+        <button class="btn p" data-sexp="png"><span class="ms">image</span>PNG</button>
+        <button class="btn" data-sexp="jpg"><span class="ms">photo</span>JPG</button>
+        <button class="btn" data-sexp="svg"><span class="ms">polyline</span>SVG</button>
+      </div>
+      <div class="stage"><div id="sPlot"></div></div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- PETA -->
+<section class="page" id="p-map">
+  <div class="empty" id="mapEmpty" hidden>
+    <span class="ms big">location_off</span>
+    <h2>Belum ada koordinat</h2>
+    <p>Petakan kolom Lintang dan Bujur di halaman Data untuk melihat sebaran titik.</p>
+    <div class="row-btn"><button class="btn p" data-page-link="data">Ke halaman Data</button></div>
+  </div>
+  <div class="card" id="mapWrap">
+    <div class="ch">
+      <div><h3>Peta sebaran</h3><p id="mapNote" data-dyn></p></div>
+      <div class="tool mt">
+        <label>Warna <select id="mapBy" data-dyn></select></label>
+        <label>Filter <select id="mapFil" data-dyn></select></label>
+        <label>Ukuran titik <input type="range" id="mapSz" min="3" max="14" value="6"></label>
+        <button class="btn" id="mapGeo"><span class="ms">download</span>GeoJSON</button>
+      </div>
+    </div>
+    <div class="mapbox" id="mapBox" data-dyn></div>
+  </div>
+</section>
+
+<!-- REFERENSI -->
+<section class="page" id="p-refs">
+  <div class="card refs">
+    <div class="ch"><div><h3>Referensi</h3><p>Rujukan untuk rumus dan pustaka yang melandasi aplikasi ini. Klik tautan DOI untuk membuka sumbernya.</p></div>
+      <div class="row-btn"><button class="btn" id="bRefCopy"><span class="ms">content_copy</span>Salin daftar</button></div></div>
+    <ol class="reflist" id="refList" data-dyn></ol>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer class="bot"><span id="stMsg" data-dyn>Siap</span><span class="dot">·</span><span>Biomet Indeks</span><span class="sp"></span><span id="stInfo" data-dyn>–</span></footer>
+<div class="toast" id="toast"></div>
+
+<script src="js/sample.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

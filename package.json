@@ -1,0 +1,17 @@
+{
+  "name": "biomet-indeks",
+  "productName": "Biomet Indeks",
+  "version": "0.2.0",
+  "description": "Private biometric analysis tools for Prof Agus Yadi Ismail",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win" },
+  "build": {
+    "appId": "org.biomet.indeks",
+    "productName": "Biomet Indeks",
+    "files": ["main.js", "index.html", "css/**/*", "js/**/*", "vendor/**/*", "samples/**/*"],
+    "directories": { "output": "dist" },
+    "win": { "target": ["nsis", "portable"] }
+  },
+  "devDependencies": { "electron": "^45.1.0", "electron-builder": "^26.18.0" },
+  "license": "MIT"
+}
