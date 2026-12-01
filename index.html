@@ -9,25 +9,25 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
 <style>
-/* EcoBiometrics. Tata letak ala GNW: bilah atas putih + blok logo hijau limau, rel navigasi cokelat gelap (aksen kontras), isi dengan pita bagian bernomor. Palet: hijau limau + cokelat + abu-abu. Grafik selalu di atas putih, siku tegas, sumbu L. */
+/* EcoBiometrics. Palet hijau lumut: rel hijau zaitun gelap, aksen lumut, sorotan oker. Grafik selalu di atas putih, siku tegas, sumbu L. */
 :root{
-  --bg:#f3f5f2; --surface:#ffffff; --sunk:#edf1ed; --band:#e3ece5; --line:#d8e0da; --line2:#bccac0;
-  --ink:#1f2a25; --mute:#5b6a62; --faint:#93a198;
-  --accent:#2f6b4f; --acc-tx:#245a41; --accent-soft:#2f6b4f1c; --brown:#9a5b1c;
-  --rail:#16302a; --rail-tx:#e6efe9; --rail-mute:#a9bfb3; --rail-hi:#21443a;
-  --c1:#2f6b4f; --c2:#d08c2e; --c3:#5c6b66; --c4:#a7c957; --c5:#8c4a2f; --neg:#d08c2e;
-  --ok:#245a41; --warn:#9a6a00; --bad:#b3261e; --badsoft:#fbe3e1;
+  --bg:#f4f5ef; --surface:#ffffff; --sunk:#ecefe5; --band:#e4e9da; --line:#d9ddcf; --line2:#c3c9b5;
+  --ink:#20261c; --mute:#5f6656; --faint:#969c8a;
+  --accent:#3f6f3a; --acc-tx:#2f5a2b; --accent-soft:#3f6f3a1c; --brown:#9a5b1c;
+  --rail:#1f2a1d; --rail-tx:#eef2e6; --rail-mute:#b7c2a8; --rail-hi:#2d3d2a;
+  --c1:#3f6f3a; --c2:#d08c2e; --c3:#626a5c; --c4:#9bb86a; --c5:#8c4a2f; --neg:#d08c2e;
+  --ok:#2f5a2b; --warn:#9a6a00; --bad:#b3261e; --badsoft:#fbe3e1;
   --f:"Fira Sans","Segoe UI",system-ui,sans-serif; --mono:"Cascadia Mono",Consolas,monospace;
   --r:2px; --rail-w:88px; --top:56px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#121614; --surface:#1b211e; --sunk:#242c28; --band:#22302a; --line:#353535; --line2:#4a4a4a;
-  --ink:#e8e8e3; --mute:#acaba2; --faint:#7d7d75; --acc-tx:#8fd1ab; --accent-soft:#3f8f6933; --accent:#3f8f69;
-  --rail:#0f211b; --rail-hi:#1a3a2f; --ok:#8fd1ab; --warn:#d6b56d; --bad:#f08a7e; --badsoft:#45231f; color-scheme:dark}}
+  --bg:#1e1e1e; --surface:#2c2c2c; --sunk:#252525; --band:#333333; --line:#3a3a3a; --line2:#4a4a4a;
+  --ink:#ececec; --mute:#b3b3b3; --faint:#8a8a8a; --acc-tx:#a9cf8c; --accent-soft:#8fbf6a26; --accent:#7fb45c;
+  --rail:#181818; --rail-hi:#2e2e2e; --rail-tx:#ececec; --rail-mute:#9e9e9e; --ok:#a9cf8c; --warn:#e0be78; --bad:#f28b82; --badsoft:#3d2624; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#121614; --surface:#1b211e; --sunk:#242c28; --band:#22302a; --line:#353535; --line2:#4a4a4a;
-  --ink:#e8e8e3; --mute:#acaba2; --faint:#7d7d75; --acc-tx:#8fd1ab; --accent-soft:#3f8f6933; --accent:#3f8f69;
-  --rail:#0f211b; --rail-hi:#1a3a2f; --ok:#8fd1ab; --warn:#d6b56d; --bad:#f08a7e; --badsoft:#45231f; color-scheme:dark}
+  --bg:#1e1e1e; --surface:#2c2c2c; --sunk:#252525; --band:#333333; --line:#3a3a3a; --line2:#4a4a4a;
+  --ink:#ececec; --mute:#b3b3b3; --faint:#8a8a8a; --acc-tx:#a9cf8c; --accent-soft:#8fbf6a26; --accent:#7fb45c;
+  --rail:#181818; --rail-hi:#2e2e2e; --rail-tx:#ececec; --rail-mute:#9e9e9e; --ok:#a9cf8c; --warn:#e0be78; --bad:#f28b82; --badsoft:#3d2624; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:14px/1.6 var(--f);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
 h1,h2,h3,h4{margin:0;letter-spacing:-.005em;text-wrap:balance}
@@ -115,6 +115,9 @@ body.landing .main{margin-left:0}
 :root[data-theme="dark"] .colbar .cbl{color:var(--acc-tx)}
 .colbar label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
 .colbar select{height:28px;max-width:170px}
+
+/* Peralihan tema yang halus */
+html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .38s cubic-bezier(.2,.7,.2,1),color .38s cubic-bezier(.2,.7,.2,1),border-color .38s cubic-bezier(.2,.7,.2,1),fill .38s,stroke .38s,box-shadow .38s!important}
 /* landing */
 .lhero{position:relative;min-height:min(80vh,640px);display:flex;align-items:flex-end;color:#fff;background:#1d2a1a url(hutan-gede.jpg) center/cover no-repeat}
 .lhero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,10,.2),rgba(18,14,10,.55) 55%,rgba(18,14,10,.9))}
@@ -424,76 +427,76 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--acce
 @media (max-width:560px){.para,.desc p,.lx p,.lsec p{text-align:left}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* WebGIS EcoBiometrics: peta layar penuh, panel kerja bertab di kiri, legenda melayang, bilah alat vertikal kanan, pita peta dasar */
-.gmap{position:relative;height:calc(100vh - var(--top) - 45px - env(safe-area-inset-top,0px));min-height:540px;overflow:hidden;background:#dfe6e1}
+.gmap{position:relative;height:calc(100vh - var(--top) - 45px - env(safe-area-inset-top,0px));min-height:540px;overflow:hidden;background:#e5e9dd}
 .gmap #map{position:absolute;inset:0;height:auto}
-.wp{position:absolute;left:14px;top:14px;bottom:44px;width:350px;z-index:6;display:flex;flex-direction:column;background:#fff;color:#1f2a25;box-shadow:0 6px 24px rgba(10,30,20,.22);border-radius:3px;overflow:hidden;transition:transform .2s}
+.wp{position:absolute;left:14px;top:14px;bottom:44px;width:350px;z-index:6;display:flex;flex-direction:column;background:#fff;color:#20261c;box-shadow:0 6px 24px rgba(20,32,18,.22);border-radius:3px;overflow:hidden;transition:transform .2s}
 .wp.min{transform:translateX(calc(-100% + 44px))}
-.wph{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:var(--rail);color:#e6efe9}
+.wph{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:var(--rail);color:#eef2e6}
 .wph .t{flex:1;min-width:0}
 .wph b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wph small{font-size:11px;color:#a9bfb3}
+.wph small{font-size:11px;color:#b7c2a8}
 .wph button{border:0;background:rgba(255,255,255,.1);color:#fff;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;border-radius:2px}
-.wpt{display:grid;grid-template-columns:repeat(5,1fr);background:#16302a;border-top:1px solid rgba(255,255,255,.08)}
-.wpt button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border:0;background:none;color:#a9bfb3;cursor:pointer;font:500 10px var(--f);text-transform:uppercase;letter-spacing:.04em;border-bottom:3px solid transparent}
+.wpt{display:grid;grid-template-columns:repeat(5,1fr);background:#1f2a1d;border-top:1px solid rgba(255,255,255,.08)}
+.wpt button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border:0;background:none;color:#b7c2a8;cursor:pointer;font:500 10px var(--f);text-transform:uppercase;letter-spacing:.04em;border-bottom:3px solid transparent}
 .wpt button .ms{font-size:20px}
 .wpt button:hover{color:#fff}
 .wpt button.on{color:#fff;border-bottom-color:#d08c2e;background:rgba(255,255,255,.05)}
 .wpt button i{font-style:normal;font-weight:700;color:#d08c2e}
 .wpb{flex:1;overflow-y:auto;min-height:0}
-.wps{padding:12px 14px;border-bottom:1px solid #e8ede9}
+.wps{padding:12px 14px;border-bottom:1px solid #e6eadd}
 .wps h4{font:700 11px var(--f);text-transform:uppercase;letter-spacing:.06em;color:#9a5b1c;margin:0 0 8px}
-.wps p{margin:0;font-size:12.5px;line-height:1.55;color:#5b6a62}
+.wps p{margin:0;font-size:12.5px;line-height:1.55;color:#5f6656}
 .sbox{display:flex;gap:6px}
-.sbox input{flex:1;height:34px;border:1px solid #bccac0;padding:0 10px;font-size:13px;color:#1f2a25;background:#fff;border-radius:2px}
+.sbox input{flex:1;height:34px;border:1px solid #c3c9b5;padding:0 10px;font-size:13px;color:#20261c;background:#fff;border-radius:2px}
 .sbox input:focus{outline:none;border-color:var(--accent)}
-.sres button{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:8px 2px;border:0;border-bottom:1px solid #eef2ef;background:none;cursor:pointer;text-align:left;font-size:13px;color:#1f2a25}
-.sres button:hover{background:#f3f7f4}
-.sres small{font-size:11px;color:#8a978f}
-.lrow{border:1px solid #e1e8e3;margin-bottom:8px;border-radius:2px;background:#fff}
+.sres button{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:8px 2px;border:0;border-bottom:1px solid #eff1e8;background:none;cursor:pointer;text-align:left;font-size:13px;color:#20261c}
+.sres button:hover{background:#f5f7f0}
+.sres small{font-size:11px;color:#8b927f}
+.lrow{border:1px solid #dfe3d5;margin-bottom:8px;border-radius:2px;background:#fff}
 .lrow.off{opacity:.6}
-.lrow .lh{display:flex;align-items:center;gap:6px;padding:7px 8px;border-left:4px solid var(--lc,#2f6b4f)}
+.lrow .lh{display:flex;align-items:center;gap:6px;padding:7px 8px;border-left:4px solid var(--lc,#3f6f3a)}
 .lrow .lh b{flex:1;font-size:13px;font-weight:600;line-height:1.25;min-width:0}
-.lrow .lh b small{display:block;font-size:10.5px;font-weight:400;color:#8a978f}
-.lrow .lh button{border:0;background:none;cursor:pointer;color:#5b6a62;padding:2px;display:grid;place-items:center}
+.lrow .lh b small{display:block;font-size:10.5px;font-weight:400;color:#8b927f}
+.lrow .lh button{border:0;background:none;cursor:pointer;color:#5f6656;padding:2px;display:grid;place-items:center}
 .lrow .lh button:hover{color:var(--acc-tx)}
 .lrow .lh button:disabled{opacity:.25;cursor:default}
 .lrow .lh .ms{font-size:18px}
-.lrow .lb{padding:4px 10px 9px 14px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:#5b6a62}
+.lrow .lb{padding:4px 10px 9px 14px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:#5f6656}
 .lrow .lb .r{display:flex;align-items:center;gap:8px}
 .lrow .lb input[type=range]{flex:1}
-.lrow .lb select{height:26px;font-size:12px;border:1px solid #ccd6cf;background:#fff;color:#1f2a25}
+.lrow .lb select{height:26px;font-size:12px;border:1px solid #ccd2c0;background:#fff;color:#20261c}
 .lrow .err{color:#b3261e;font-size:11px}
 .catg{margin-bottom:6px}
-.catg>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:9px 0;font:600 12.5px var(--f);color:#1f2a25;border-bottom:1px solid #eef2ef}
+.catg>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:9px 0;font:600 12.5px var(--f);color:#20261c;border-bottom:1px solid #eff1e8}
 .catg>summary::-webkit-details-marker{display:none}
-.catg>summary .ms{font-size:18px;color:#2f6b4f}
-.catg>summary small{margin-left:auto;color:#8a978f;font-weight:400}
-.citem{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;padding:8px 0 8px 4px;border-bottom:1px solid #f2f5f3}
+.catg>summary .ms{font-size:18px;color:#3f6f3a}
+.catg>summary small{margin-left:auto;color:#8b927f;font-weight:400}
+.citem{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;padding:8px 0 8px 4px;border-bottom:1px solid #f1f3ec}
 .citem .nm{font-size:12.8px;line-height:1.3}
-.citem .nm small{display:block;font-size:10.5px;color:#8a978f}
+.citem .nm small{display:block;font-size:10.5px;color:#8b927f}
 .citem .lk{grid-column:2/-1}
-.citem .lk input{width:100%;height:24px;font-size:11px;border:1px solid #dde4df;padding:0 6px;background:#f8faf8;color:#1f2a25}
+.citem .lk input{width:100%;height:24px;font-size:11px;border:1px solid #dde1d3;padding:0 6px;background:#f9faf6;color:#20261c}
 .sw2{position:relative;width:34px;height:18px;flex:none}
 .sw2 input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;z-index:1}
-.sw2 span{position:absolute;inset:0;background:#c5cfc8;border-radius:9px;transition:background .15s}
+.sw2 span{position:absolute;inset:0;background:#c8cfbb;border-radius:9px;transition:background .15s}
 .sw2 span::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
 .sw2 input:checked+span{background:var(--accent)}
 .sw2 input:checked+span::after{left:18px}
 .sw2 input:disabled+span{opacity:.4}
 .sw2 input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
-.drop2{border:2px dashed #bccac0;border-radius:3px;padding:22px 12px;text-align:center;color:#5b6a62;font-size:12.5px;cursor:pointer}
-.drop2.over,.drop2:hover{border-color:var(--accent);background:#f1f7f3}
-.drop2 .ms{font-size:34px;color:#2f6b4f;display:block;margin-bottom:6px}
+.drop2{border:2px dashed #c3c9b5;border-radius:3px;padding:22px 12px;text-align:center;color:#5f6656;font-size:12.5px;cursor:pointer}
+.drop2.over,.drop2:hover{border-color:var(--accent);background:#f0f4e8}
+.drop2 .ms{font-size:34px;color:#3f6f3a;display:block;margin-bottom:6px}
 .fmtg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.fmtg span{font:600 10.5px var(--mono);padding:3px 7px;background:#edf1ed;color:#245a41}
-.ana .big{font-size:30px;font-weight:300;line-height:1.1;color:#1f2a25}
+.fmtg span{font:600 10.5px var(--mono);padding:3px 7px;background:#ecefe5;color:#2f5a2b}
+.ana .big{font-size:30px;font-weight:300;line-height:1.1;color:#20261c}
 .ana .rw{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:2px 0}
 .barc{display:flex;height:8px;background:#eee;margin:4px 0}
 .barc i{display:block;height:100%}
-.glg{position:absolute;left:378px;bottom:44px;z-index:5;width:260px;max-height:45%;overflow-y:auto;background:rgba(255,255,255,.97);color:#1f2a25;box-shadow:0 4px 16px rgba(10,30,20,.2);border-radius:3px;font-size:12px}
+.glg{position:absolute;left:378px;bottom:44px;z-index:5;width:260px;max-height:45%;overflow-y:auto;background:rgba(255,255,255,.97);color:#20261c;box-shadow:0 4px 16px rgba(20,32,18,.2);border-radius:3px;font-size:12px}
 .wp.min~.glg{left:72px}
-.glg header{display:flex;align-items:center;gap:6px;padding:8px 10px;font:700 11px var(--f);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #e8ede9;position:sticky;top:0;background:#fff;cursor:pointer}
-.glg header .ms{font-size:16px;color:#2f6b4f}
+.glg header{display:flex;align-items:center;gap:6px;padding:8px 10px;font:700 11px var(--f);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #e6eadd;position:sticky;top:0;background:#fff;cursor:pointer}
+.glg header .ms{font-size:16px;color:#3f6f3a}
 .glg .gi{padding:7px 10px;border-bottom:1px solid #f1f4f2}
 .glg .gi b{display:block;font-size:11.5px;margin-bottom:4px}
 .glg .it{display:flex;align-items:center;gap:7px;line-height:1.5}
@@ -501,26 +504,38 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--acce
 .glg .it i.c{width:10px;border-radius:50%}
 .glg .it img{width:16px;height:16px;flex:none}
 .glg.min .gi{display:none}
-.gtb{position:absolute;right:14px;top:14px;z-index:5;display:flex;flex-direction:column;background:#fff;box-shadow:0 4px 16px rgba(10,30,20,.22);border-radius:3px;overflow:hidden}
-.gtb button{display:grid;place-items:center;width:38px;height:38px;border:0;background:#fff;color:#1f2a25;cursor:pointer;position:relative}
-.gtb button+button{border-top:1px solid #edf1ed}
-.gtb button:hover{background:#f1f7f3;color:var(--acc-tx)}
+.gtb{position:absolute;right:14px;top:14px;z-index:5;display:flex;flex-direction:column;background:#fff;box-shadow:0 4px 16px rgba(20,32,18,.22);border-radius:3px;overflow:hidden}
+.gtb button{display:grid;place-items:center;width:38px;height:38px;border:0;background:#fff;color:#20261c;cursor:pointer;position:relative}
+.gtb button+button{border-top:1px solid #ecefe5}
+.gtb button:hover{background:#f0f4e8;color:var(--acc-tx)}
 .gtb button.on{background:var(--accent);color:#fff}
-.gtb .sep{height:6px;background:#edf1ed}
-.gtb button[data-tip]:hover::after{content:attr(data-tip);position:absolute;right:44px;white-space:nowrap;background:#16302a;color:#fff;font:500 11.5px var(--f);padding:4px 8px;border-radius:2px;pointer-events:none}
-.gbs{position:absolute;right:62px;bottom:44px;z-index:5;display:flex;gap:6px;padding:6px;background:#fff;box-shadow:0 4px 16px rgba(10,30,20,.22);border-radius:3px}
-.gbs button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;cursor:pointer;font:500 10px var(--f);color:#5b6a62;width:58px}
-.gbs button span.th{width:54px;height:38px;border:2px solid transparent;outline:1px solid #ccd6cf;border-radius:2px}
+.gtb .sep{height:6px;background:#ecefe5}
+.gtb button[data-tip]:hover::after{content:attr(data-tip);position:absolute;right:44px;white-space:nowrap;background:#1f2a1d;color:#fff;font:500 11.5px var(--f);padding:4px 8px;border-radius:2px;pointer-events:none}
+.gbs{position:absolute;right:62px;bottom:44px;z-index:5;display:flex;gap:6px;padding:6px;background:#fff;box-shadow:0 4px 16px rgba(20,32,18,.22);border-radius:3px}
+.gbs button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;cursor:pointer;font:500 10px var(--f);color:#5f6656;width:58px}
+.gbs button span.th{width:54px;height:38px;border:2px solid transparent;outline:1px solid #ccd2c0;border-radius:2px}
 .gbs button.on span.th{border-color:#d08c2e}
-.gbs button.on{color:#1f2a25;font-weight:700}
-.gbar{position:absolute;left:0;right:0;bottom:0;height:30px;z-index:6;display:flex;align-items:center;gap:16px;padding:0 14px;background:rgba(22,48,42,.92);color:#e6efe9;font:11.5px var(--mono)}
-.gbar #attr{font:11px var(--f);color:#a9bfb3}
+.gbs button.on{color:#20261c;font-weight:700}
+.gbar{position:absolute;left:0;right:0;bottom:0;height:30px;z-index:6;display:flex;align-items:center;gap:16px;padding:0 14px;background:rgba(31,42,29,.92);color:#eef2e6;font:11.5px var(--mono)}
+.gbar #attr{font:11px var(--f);color:#b7c2a8}
 .gmap .maplibregl-ctrl-bottom-left{left:378px;bottom:32px}
 .gmap .mapwarn{bottom:48px;left:55%}
-.measure-tip{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:6;background:#16302a;color:#fff;padding:7px 12px;font-size:12.5px;border-radius:2px}
-#lcHost{position:relative;height:calc(100vh - var(--top) - 45px);min-height:560px;background:#eef1ee}
-.lcload{display:grid;place-items:center;height:100%;color:#5b6a62;font-size:13px}
+.measure-tip{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:6;background:#1f2a1d;color:#fff;padding:7px 12px;font-size:12.5px;border-radius:2px}
+#lcHost{position:relative;height:calc(100vh - var(--top) - 45px);min-height:560px;background:#eef0e8}
+.lcload{display:grid;place-items:center;height:100%;color:#5f6656;font-size:13px}
 @media (max-width:1000px){.wp{width:calc(100% - 28px);bottom:auto;max-height:55%}.glg{left:14px;bottom:auto;top:calc(55% + 24px);width:220px}.gbs{right:14px;bottom:44px;overflow-x:auto;max-width:calc(100% - 80px)}.gmap .maplibregl-ctrl-bottom-left{left:14px}}
+/* Sidebar penuh: panel menempel di kiri setinggi peta, peta mengisi sisa ruang */
+.gmap .wp{left:0;top:0;bottom:30px;width:360px;border-radius:0;box-shadow:1px 0 0 var(--line,#d9cfc0),4px 0 14px rgba(20,32,18,.10);transition:width .2s}
+.gmap .wp.min{transform:none;width:44px}
+.gmap .wp.min .wph .t,.gmap .wp.min .wph>.ms,.gmap .wp.min .wpt,.gmap .wp.min .wpb{display:none}
+.gmap .wp.min .wph{padding:12px 7px;justify-content:center}
+.gmap #map{left:360px;bottom:30px;transition:left .2s}
+.gmap.pmin #map{left:44px}
+.gmap .glg{left:376px}
+.gmap .wp.min~.glg,.gmap.pmin .glg{left:60px}
+.gmap .maplibregl-ctrl-bottom-left{left:0;bottom:2px}
+#map>.glc-mtdock{display:none!important}
+@media (max-width:1000px){.gmap .wp{width:100%;bottom:auto;max-height:50%}.gmap #map{left:0;top:50%}.gmap.pmin #map{top:56px}.gmap .glg{left:14px;top:auto;bottom:44px}}
 /* Statistik ala perangkat lunak statistik: menu analisis | panel variabel seret-lepas | keluaran */
 .stx{display:grid;grid-template-columns:220px 300px minmax(0,1fr);min-height:calc(100vh - var(--top) - 1px);border-top:1px solid var(--line)}
 .stm{background:var(--rail);color:var(--rail-tx);padding:10px 0;overflow-y:auto;position:sticky;top:var(--top);height:calc(100vh - var(--top))}
@@ -556,9 +571,243 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--acce
 .apa{font-size:12.5px;color:var(--mute);font-style:italic}
 td.sig,span.sig{color:var(--acc-tx);font-weight:700}
 @media (max-width:1100px){.stx{grid-template-columns:1fr}.stm,.sto{position:static;height:auto}.stm{display:flex;flex-wrap:wrap;gap:0}.stm h4{width:100%}.stm button{width:auto;padding:6px 12px}}
+/* Dock bagian: bilah vertikal di kanan, nomor bagian; label muncul saat diarahkan */
+#secDock{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:2px;padding:6px;background:var(--rail);border-radius:10px;box-shadow:0 8px 28px rgba(20,32,18,.28),0 0 0 1px rgba(255,255,255,.05) inset}
+#secDock[hidden]{display:none}
+#secDock .dk-h{display:grid;place-items:center;height:26px;color:var(--rail-mute)}
+#secDock .dk-h .ms{font-size:18px}
+#secDock button{position:relative;display:grid;place-items:center;width:34px;height:30px;border:0;border-radius:6px;background:none;color:var(--rail-mute);cursor:pointer;font:600 12px var(--f);transition:background .15s,color .15s}
+#secDock button:hover{background:var(--rail-hi);color:var(--rail-tx)}
+#secDock button.on{background:var(--c2,#d08c2e);color:#fff}
+#secDock button .l{position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis;padding:6px 10px;border-radius:6px;background:var(--rail);color:var(--rail-tx);font:500 12px var(--f);box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+#secDock button:hover .l,#secDock button:focus-visible .l{opacity:1;transform:translate(0,-50%)}
+#secDock .dk-top{margin-top:4px;border-top:1px solid rgba(255,255,255,.08);border-radius:0 0 6px 6px;padding-top:2px}
+#secDock .dk-top .ms{font-size:18px}
+body.landing #secDock{display:none}
+@media (max-width:1100px){#secDock{display:none}}
+/* Intro logo animasi (sekali per sesi) */
+#intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:22px;background:#17231a;color:#eef2e6;animation:inOut .55s ease 2.35s forwards}
+#intro[hidden]{display:none}
+#intro .in-mark{width:112px;height:112px;animation:inPop .6s cubic-bezier(.2,1.4,.4,1) both}
+#intro svg{width:100%;height:100%;display:block;overflow:visible}
+#intro .lg-leaf{transform-origin:11px 37px;animation:inLeaf .6s cubic-bezier(.2,.9,.2,1) .25s both}
+#intro .lg-stem{stroke-dasharray:10;stroke-dashoffset:10;animation:inStem .35s ease .2s forwards}
+#intro rect[class^="lg-b"]{transform-box:fill-box;transform-origin:50% 100%;animation:inBar .45s cubic-bezier(.2,1.2,.3,1) both}
+#intro .lg-b1{animation-delay:.7s!important}#intro .lg-b2{animation-delay:.82s!important}#intro .lg-b3{animation-delay:.94s!important}
+#intro .in-wm{display:flex;flex-direction:column;line-height:1;animation:inText .6s ease 1.05s both}
+#intro .in-wm small{font:600 15px var(--f);letter-spacing:.32em;text-transform:uppercase;color:#9fc37f}
+#intro .in-wm b{font:700 44px var(--f);letter-spacing:-.01em;margin:4px 0 10px}
+#intro .in-wm span{font:400 13.5px var(--f);color:#b7c2a8;letter-spacing:.02em}
+@keyframes inPop{from{transform:scale(.6) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes inLeaf{from{transform:scale(0) rotate(-25deg)}to{transform:none}}
+@keyframes inStem{to{stroke-dashoffset:0}}
+@keyframes inBar{from{transform:scaleY(0)}to{transform:none}}
+@keyframes inText{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes inOut{to{opacity:0;visibility:hidden}}
+@media (max-width:560px){#intro{flex-direction:column;text-align:center}#intro .in-wm b{font-size:34px}}
+@media (prefers-reduced-motion:reduce){#intro{animation:inOut .3s ease .6s forwards}#intro *{animation:none!important;stroke-dashoffset:0!important}}
+/* Pusat pembelajaran bergaya katalog kursus */
+.lrhero{position:relative;color:#fff;background:#18241a url(hutan-gede.jpg) center 40%/cover;overflow:hidden}
+.lrhero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,24,14,.9) 0%,rgba(14,24,14,.72) 45%,rgba(14,24,14,.25) 100%)}
+.lrhero .wrap{position:relative;max-width:1240px;padding-top:58px;padding-bottom:58px}
+.lrhero .lkick{display:inline-flex;align-items:center;gap:6px;font:600 11.5px var(--f);letter-spacing:.14em;text-transform:uppercase;color:#bcd99f}
+.lrhero h1{font:700 clamp(28px,3.4vw,42px)/1.12 var(--f);max-width:17ch;margin:10px 0 12px}
+.lrhero p{max-width:56ch;margin:0 0 22px;color:#dfe6d8;font-size:15px}
+.lsearch{display:flex;align-items:center;max-width:520px;height:48px;padding:0 6px 0 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.lsearch input{flex:1;min-width:0;height:100%;border:0;background:none;color:#fff;font-size:14.5px;outline:none}
+.lsearch input::placeholder{color:#d6dccf}
+.lsearch .ms{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#2f5a2b;font-size:20px}
+.lbody{max-width:1240px;display:grid;grid-template-columns:250px 1fr;gap:28px;padding-top:28px;padding-bottom:70px;align-items:start}
+.lbody[hidden]{display:none}
+.lfil{position:sticky;top:calc(var(--top) + 18px);display:flex;flex-direction:column;gap:12px}
+.lfh{display:flex;align-items:center;gap:8px;font:600 14px var(--f)}
+.lfh .ms{color:var(--acc-tx)}
+.lclr{margin-left:auto;border:0;background:none;color:var(--acc-tx);font:500 12.5px var(--f);cursor:pointer}
+.lf{background:var(--surface);border-radius:12px;box-shadow:0 1px 2px rgba(20,32,18,.06),0 4px 14px rgba(20,32,18,.05);padding:4px 14px 10px}
+.lf summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:10px 0 8px;font:600 13.5px var(--f);cursor:pointer}
+.lf summary::-webkit-details-marker{display:none}
+.lf summary .ms{font-size:20px;color:var(--mute);transition:transform .2s}
+.lf:not([open]) summary .ms{transform:rotate(-90deg)}
+.lf label{display:flex;align-items:center;gap:9px;padding:6px 0;font-size:13px;color:var(--mute);cursor:pointer}
+.lf label input{width:16px;height:16px;accent-color:var(--accent);margin:0}
+.lf label span{flex:1}
+.lf label em{font-style:normal;font-size:11.5px;color:var(--faint)}
+.lf label:hover span{color:var(--ink)}
+.lbar{display:flex;align-items:center;gap:4px;margin-bottom:16px;font-size:13.5px;color:var(--mute)}
+.lbar b{color:var(--ink)}
+.lsort{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.lsort select{height:34px;border-radius:8px;border:1px solid var(--line2);background:var(--surface);padding:0 10px;font-size:13px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.lcard{display:flex;flex-direction:column;background:var(--surface);border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 1px 2px rgba(20,32,18,.07),0 6px 18px rgba(20,32,18,.06);transition:transform .18s,box-shadow .18s}
+.lcard:hover,.lcard:focus-visible{transform:translateY(-3px);box-shadow:0 2px 4px rgba(20,32,18,.08),0 14px 30px rgba(20,32,18,.12);outline:none}
+.lcv{position:relative;aspect-ratio:5/2;color:#fff}
+.lcov{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lno{position:absolute;left:14px;top:12px;font:700 12px var(--mono);letter-spacing:.06em;opacity:.8}
+.ltag{position:absolute;right:12px;top:10px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(4px);font:600 10.5px var(--f);letter-spacing:.06em;text-transform:uppercase}
+.lfx{position:absolute;left:14px;right:14px;bottom:12px;font:italic 500 19px/1.2 "Cambria Math","Times New Roman",serif;text-shadow:0 1px 8px rgba(0,0,0,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcb{position:relative;display:flex;flex-direction:column;flex:1;padding:26px 16px 16px}
+.lico{position:absolute;left:16px;top:-20px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--surface);color:var(--acc-tx);box-shadow:0 3px 10px rgba(20,32,18,.15)}
+.lico .ms{font-size:22px}
+.lcb h3{font:600 15.5px/1.35 var(--f);margin:2px 0 10px}
+.lmeta{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--mute)}
+.lmeta li{display:flex;align-items:center;gap:8px}
+.lmeta .ms{font-size:17px;color:var(--c2,#d08c2e)}
+.lgo{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border:0;border-radius:10px;background:var(--accent);color:#fff;font:600 13px var(--f);cursor:pointer;transition:background .15s}
+.lgo .ms{font-size:18px;transition:transform .15s}
+.lcard:hover .lgo{background:var(--acc-tx)}
+.lcard:hover .lgo .ms{transform:translateX(3px)}
+.lnone{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:60px 0;color:var(--mute)}
+.lnone .ms{font-size:40px}
+.ldet{max-width:1100px;padding-top:22px;padding-bottom:70px}
+.ldnav{position:sticky;top:var(--top);z-index:5;display:flex;align-items:center;gap:10px;padding:12px 0;margin-bottom:16px;background:var(--bg)}
+.ldnav .crumb{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--mute);min-width:0}
+.ldnav .crumb .ms{font-size:16px}
+.ldnav .crumb b{color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ldet .lx{border-radius:14px;overflow:hidden;border:0;box-shadow:0 1px 2px rgba(20,32,18,.06),0 6px 20px rgba(20,32,18,.06)}
+:root[data-theme="dark"] .lf,:root[data-theme="dark"] .lcard,:root[data-theme="dark"] .ldet .lx{box-shadow:0 0 0 1px var(--line)}
+@media (max-width:900px){.lbody{grid-template-columns:1fr}.lfil{position:static;flex-direction:row;overflow-x:auto}.lf{min-width:220px}.lfh{display:none}}
+/* Penyempurnaan visual: tanpa kotak polos bergaris warna; kartu lembut, nomor bagian sebagai lencana */
+.sec{border:0;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(20,32,18,.06),0 6px 22px rgba(20,32,18,.06)}
+.sech{background:var(--surface);border-bottom:1px solid var(--line);align-items:center;gap:14px;padding:16px 20px}
+.sech .no{min-width:0;width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--acc-tx);font-size:15px;font-weight:700}
+.sech h2{padding:0!important}
+.concl{border-left:0;border-radius:12px;padding:14px 18px}
+.formula{border-left:0;border-radius:12px}
+.mt{border-top:0;border-radius:16px;box-shadow:0 1px 2px rgba(20,32,18,.07),0 8px 24px rgba(20,32,18,.07);transition:transform .18s,box-shadow .18s}
+.mt:hover{outline:0;transform:translateY(-3px);box-shadow:0 2px 4px rgba(20,32,18,.08),0 16px 34px rgba(20,32,18,.13)}
+.mbox{border-top:0;border-radius:16px}
+.lrow{border-radius:10px}
+.lrow .lh{border-left:0;padding-left:10px}
+.lrow .lh::before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:var(--lc,#3f6f3a)}
+.toast{border-radius:10px}
+:root[data-theme="dark"] .sec,:root[data-theme="dark"] .mt{box-shadow:0 0 0 1px var(--line)}
+/* Logo tanpa blok: ikon daun dan tulisan langsung di bilah atas */
+.logo{background:none;color:var(--ink);padding-right:18px}
+.logo svg{width:34px;height:34px}
+.logo .lg-leaf{fill:var(--accent)}
+.logo .lg-stem{stroke:var(--accent)}
+.wm small{color:var(--acc-tx)}
+.wm span{color:var(--ink)}
+#intro .lg-leaf{fill:#8fbf6a}
+#intro .lg-stem{stroke:#8fbf6a}
+/* Toggle bahasa dan tema */
+.tgl{display:inline-flex;padding:3px;border-radius:999px;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}
+.tgl button{border:0;background:none;height:26px;min-width:38px;padding:0 10px;border-radius:999px;cursor:pointer;font:600 11.5px var(--f);letter-spacing:.06em;color:var(--mute);transition:background .2s,color .2s,box-shadow .2s}
+.tgl button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.tgt{position:relative;display:inline-flex;align-items:center;justify-content:space-between;width:62px;height:32px;padding:0 8px;border:0;border-radius:999px;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;color:var(--mute)}
+.tgt .ms{position:relative;z-index:1;font-size:16px;transition:color .25s}
+.tgt i{position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .3s cubic-bezier(.3,.9,.3,1)}
+.tgt .s{color:#c98a1f}
+:root[data-theme="dark"] .tgt i{transform:translateX(30px)}
+:root[data-theme="dark"] .tgt .s{color:var(--mute)}
+:root[data-theme="dark"] .tgt .m{color:#b9d6a0}
+/* Ikon SVG EcoBiometrics */
+.ebi{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ebi .a{stroke:var(--c2,#d08c2e);fill:var(--c2,#d08c2e)}
+.ebi path.a[stroke-width],.ebi path.a[stroke-dasharray]{fill:none}
+/* Sidebar putih yang halus: ikon dalam ubin lembut, transisi lembut, penanda aktif berbentuk kapsul */
+.side{background:var(--surface);border-right:1px solid var(--line);padding-top:10px;gap:2px;box-shadow:2px 0 12px rgba(20,32,18,.04)}
+.nl{border-bottom:0;min-height:66px;margin:0 8px;padding:7px 2px;border-radius:14px;color:var(--mute);gap:4px;transition:background .22s ease,color .22s ease}
+.nl .ebi{width:38px;height:30px;padding:4px 7px;border-radius:999px;color:var(--ink);transition:background .22s ease,color .22s ease,transform .22s ease}
+.nl span:last-child{font-size:9.5px;font-weight:600;letter-spacing:.03em;transition:color .22s}
+.nl:hover{background:none;color:var(--ink)}
+.nl:hover .ebi{background:var(--sunk);transform:translateY(-1px)}
+.nl.on{background:none;box-shadow:none;color:var(--acc-tx)}
+.nl.on .ebi{background:var(--accent);color:#fff}
+.nl.on .ebi .a{stroke:#f3d29a;fill:#f3d29a}
+.nl.on .ebi path.a[stroke-width],.nl.on .ebi path.a[stroke-dasharray]{fill:none}
+/* Kartu menu memakai ikon SVG besar */
+.mt .ebi{position:absolute;right:16px;top:14px;width:46px;height:46px;color:var(--line2);stroke-width:1.3}
+.mt:hover .ebi{color:var(--acc-tx)}
+/* WebGIS: tegas namun tidak kaku */
+.gmap .wp{border-radius:0 18px 18px 0;overflow:hidden}
+.wph{padding:16px 14px 14px 16px}
+.wpt{padding:6px 8px 8px;gap:4px;border-top:0}
+.wpt button{border-bottom:0;border-radius:12px;padding:8px 2px 6px;transition:background .2s,color .2s}
+.wpt button .ebi{width:22px;height:22px;color:inherit}
+.wpt button .ebi .a{stroke:#e6b462;fill:#e6b462}
+.wpt button.on{background:rgba(255,255,255,.12)}
+.lrow{border-radius:12px}
+.gtb{border-radius:16px;padding:4px;gap:2px}
+.gtb button{border-radius:12px;transition:background .18s,color .18s}
+.gtb button+button{border-top:0}
+.gtb .sep{height:1px;margin:3px 6px;background:#e6eadd}
+.gtb button[data-tip]:hover::after{border-radius:8px}
+.glg{border-radius:16px}
+.glg header{background:var(--rail,#1f2a1d)}
+.gbs{border-radius:999px;padding:5px;gap:2px}
+.gbs button{flex-direction:row;width:auto;height:32px;padding:0 12px 0 5px;border-radius:999px;gap:7px;font-size:11.5px;transition:background .18s}
+.gbs button span.th{width:22px;height:22px;border-radius:50%;outline:0;border:2px solid #fff;box-shadow:0 0 0 1px #ccd2c0}
+.gbs button.on{background:var(--accent);color:#fff}
+.gbs button.on span.th{border-color:#fff;box-shadow:none}
+.gbar{border-radius:0}
+/* Ikon satu warna yang lembut, tanpa aksen */
+.ebi .a,.nl.on .ebi .a,.wpt button .ebi .a{stroke:currentColor;fill:currentColor}
+.ebi path.a[stroke-width],.ebi path.a[stroke-dasharray],.nl.on .ebi path.a[stroke-width],.nl.on .ebi path.a[stroke-dasharray]{fill:none}
+.nl .ebi{color:var(--mute)}
+.nl:hover .ebi{color:var(--ink)}
+.nl.on .ebi{background:var(--accent-soft);color:var(--acc-tx)}
+.mt .ebi{color:var(--line2)}
+.mt.big .ebi{color:rgba(255,255,255,.22);width:64px;height:64px}
+.mt.photo .ebi{position:absolute;color:rgba(255,255,255,.45)}
+/* Grid menu: 5 + 3 + 4 kolom pada baris pertama */
+.mt.big{grid-column:span 5}
+.mt.photo{grid-column:span 3}
+/* Legenda peta: judul terbaca di atas latar gelap */
+.glg header{color:#eef2e6}
+.glg header .ms{color:#b9d6a0}
+/* Beranda: foto Gunung Ciremai (BastianKyle, CC BY-SA 4.0, Wikimedia Commons) */
+.lhero{background:#1d2a1a url("https://commons.wikimedia.org/wiki/Special:FilePath/Taman%20Nasional%20Gunung%20Ciremai%20Jawa%20Barat.jpg?width=2400") center 35%/cover no-repeat}
+.lhero::before{background:linear-gradient(90deg,rgba(12,20,12,.78) 0%,rgba(12,20,12,.45) 50%,rgba(12,20,12,.08) 100%),linear-gradient(180deg,rgba(12,20,12,0) 55%,rgba(12,20,12,.7))}
+/* Ikon menyatu: garis tunggal, satu warna, isian lembut transparan */
+.ebi .a,.nl.on .ebi .a,.wpt button .ebi .a{stroke:currentColor;fill:currentColor;fill-opacity:.16}
+.ebi path.a[stroke-width],.ebi path.a[stroke-dasharray]{fill:none;stroke-width:1.7}
+/* Navigasi tidak terpotong: tab dan menu bergulir horizontal, label utuh */
+.hn{flex:none}
+.tools .chip{max-width:22vw}
+@media (max-width:1280px){.tools .chip{display:none}}
+#sub-analisis,.subtabs,.stabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#sub-analisis>*{flex:none;white-space:nowrap}
+/* Tampilan ponsel */
+@media (max-width:1000px){
+  .side{width:min(260px,80vw);padding-top:12px}
+  .nl{flex-direction:row;justify-content:flex-start;gap:12px;min-height:50px;padding:8px 12px}
+  .nl span:last-child{font-size:13px;text-transform:none;letter-spacing:0;font-weight:500}
+  .mt.photo{grid-column:span 12;min-height:180px}
+  .stx{grid-template-columns:1fr;min-height:0}
+  .stx>*{border-right:0!important;border-bottom:1px solid var(--line);max-height:none}
+  .lrhero .wrap{padding-top:36px;padding-bottom:36px}
+  .gmap{height:calc(100svh - var(--top) - 45px)}
+  .gmap .gbs{left:12px;right:12px;bottom:40px;overflow-x:auto;scrollbar-width:none}
+  .gmap .gbs button{flex:none}
+  .gmap .gtb{top:auto;bottom:96px;right:10px}
+  .ldnav{flex-wrap:wrap}
+  .ldnav .crumb{order:3;width:100%}
+}
+@media (max-width:640px){
+  :root{--top:52px}
+  .logo svg{width:30px;height:30px}
+  .tools{gap:6px}
+  .tgl button{min-width:32px;padding:0 7px}
+  .tgt{width:54px}
+  :root[data-theme="dark"] .tgt i{transform:translateX(22px)}
+  .lhero{min-height:78svh}
+  .lhero h1{font-size:30px}
+  .mgrid{gap:10px}
+  .mt{min-height:130px}
+  .sech{padding:12px 14px}
+  .sech h2{font-size:16px}
+  .lgrid{grid-template-columns:1fr}
+  .lsearch{height:44px}
+  .gmap .glg{width:calc(100% - 24px);left:12px!important;max-height:32%}
+  .lfil{gap:8px}
+  .lf{min-width:200px}
+  #bProj{display:none}
+}
 </style>
+<div id="intro" aria-hidden="true"><div class="in-mark"><svg viewBox="0 0 48 48"><defs><clipPath id="inlf"><path d="M11 37C11 20 22 9 40 9C40 27 29 37 11 37Z"/></clipPath></defs><path class="lg-leaf" d="M11 37C11 20 22 9 40 9C40 27 29 37 11 37Z" fill="#fff"/><g clip-path="url(#inlf)" fill="#d08c2e"><rect class="lg-b1" x="17" y="27" width="4.4" height="12"/><rect class="lg-b2" x="23.4" y="21" width="4.4" height="18"/><rect class="lg-b3" x="29.8" y="14.5" width="4.4" height="24"/></g><path class="lg-stem" d="M12.5 35.5L6.5 41.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="in-wm"><small>Eco</small><b>Biometrics</b><span data-en="Vegetation analysis · publication-quality graphics">Analisis vegetasi · grafik kualitas publikasi</span></div></div>
 <header class="top">
-  <button class="logo" data-go="landing" aria-label="EcoBiometrics"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41V22Q7 7 22 7H41V26Q41 41 26 41Z" fill="#fff"/><rect x="7" y="21" width="20" height="20" fill="#9a5b1c"/><rect x="7" y="30" width="11" height="11" fill="#fff"/><rect x="7" y="36" width="5" height="5" fill="#9a5b1c"/><path d="M27 21L37.5 10.5" stroke="#9a5b1c" stroke-width="3" stroke-linecap="square"/></svg><span class="wm"><small>Eco</small><span>Biometrics</span></span></button>
+  <button class="logo" data-go="landing" aria-label="EcoBiometrics"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="hdrlf"><path d="M11 37C11 20 22 9 40 9C40 27 29 37 11 37Z"/></clipPath></defs><path class="lg-leaf" d="M11 37C11 20 22 9 40 9C40 27 29 37 11 37Z" fill="#fff"/><g clip-path="url(#hdrlf)" fill="#d08c2e"><rect class="lg-b1" x="17" y="27" width="4.4" height="12"/><rect class="lg-b2" x="23.4" y="21" width="4.4" height="18"/><rect class="lg-b3" x="29.8" y="14.5" width="4.4" height="24"/></g><path class="lg-stem" d="M12.5 35.5L6.5 41.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span class="wm"><small>Eco</small><span>Biometrics</span></span></button>
   <nav class="hnav">
     <button class="hb" id="bNav" aria-label="Navigasi"><span class="ms">menu</span></button>
     <button class="hb" id="bBack" title="Kembali" aria-label="Kembali"><span class="ms">arrow_back</span></button>
@@ -574,8 +823,8 @@ td.sig,span.sig{color:var(--acc-tx);font-weight:700}
   <div class="tools">
     <span class="chip" id="mtopT"></span>
     <button class="cb" id="bProj" title="Profil proyek" aria-label="Profil proyek"><span class="ms">edit_note</span></button>
-    <div class="seg"><button data-lang="id">ID</button><button data-lang="en">EN</button></div>
-    <button class="cb" data-theme-t title="Tema" aria-label="Ganti tema"><span class="ms">contrast</span></button>
+    <div class="tgl" role="group" aria-label="Bahasa"><button data-lang="id">ID</button><button data-lang="en">EN</button></div>
+    <button class="tgt" data-theme-t title="Tema terang/gelap" aria-label="Ganti tema terang atau gelap"><span class="ms s">light_mode</span><span class="ms m">dark_mode</span><i></i></button>
   </div>
 </header>
 
@@ -595,7 +844,7 @@ td.sig,span.sig{color:var(--acc-tx);font-weight:700}
 <div class="main">
 <section class="page" id="pg-landing">
   <div class="lhero"><div class="wrap">
-    <span class="kick" data-en="Vegetation analysis · nested plots">Analisis vegetasi · petak bersarang</span>
+    <span class="kick" data-en="Vegetation analysis">Analisis vegetasi</span>
     <h1 data-en="A vegetation analysis application that turns field data into diversity indices and <b>produces publication-quality figures</b>">Aplikasi analisis vegetasi yang mengolah data lapangan menjadi indeks keanekaragaman dan <b>menghasilkan grafik kualitas publikasi</b></h1>
     <p data-en="EcoBiometrics processes vegetation inventory data from any table format into diversity indices, stand structure, environmental comparisons and statistical tests, reported as scientific paragraphs with in-text citations, numbered figures and tables.">EcoBiometrics mengolah data inventarisasi vegetasi dari berbagai format tabel menjadi indeks keanekaragaman, struktur tegakan, komparasi lingkungan, dan uji statistik, yang disajikan sebagai paragraf ilmiah dengan sitasi, gambar, dan tabel bernomor.</p>
     <div class="cta">
@@ -603,7 +852,7 @@ td.sig,span.sig{color:var(--acc-tx);font-weight:700}
       <button class="btn" data-go="menu"><span class="ms">dashboard</span><span data-en="Open menu">Buka menu</span></button>
       <button class="btn" data-go="belajar"><span class="ms">menu_book</span><span data-en="Methods catalogue">Katalog metode</span></button>
     </div>
-  </div><span class="credit"><span data-en="Photo: montane forest, Mount Gede Pangrango">Foto: hutan pegunungan Gunung Gede Pangrango</span> · Tni_fans111 · <a href="https://commons.wikimedia.org/wiki/File:Hutan_di_Taman_Nasional_Gunung_Gede_Pangrango.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></div>
+  </div><span class="credit"><span data-en="Photo: Mount Ciremai National Park, West Java">Foto: Taman Nasional Gunung Ciremai, Jawa Barat</span> · BastianKyle · <a href="https://commons.wikimedia.org/wiki/File:Taman_Nasional_Gunung_Ciremai_Jawa_Barat.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></div>
   <div class="lband"><div class="wrap row">
     <div><b>15+</b><span data-en="indices and tests with formulas and references">indeks dan uji lengkap dengan rumus dan rujukan</span></div>
     <div><b>4</b><span data-en="growth stages analysed separately">tingkat pertumbuhan dianalisis terpisah</span></div>
@@ -615,11 +864,6 @@ td.sig,span.sig{color:var(--acc-tx);font-weight:700}
       <p data-en="The application supports vegetation analysis in tropical forests using a nested-plot design. Field data in CSV, TSV or XLSX are opened in an Excel-like sheet, and the user assigns which columns hold species, plot code, growth stage, count, diameter, elevation and coordinates. Each analysis can use a different column assignment, so differently formatted tables can be analysed without reformatting.">Aplikasi ini mendukung analisis vegetasi hutan tropis dengan desain petak bersarang. Data lapangan berformat CSV, TSV, atau XLSX dibuka dalam lembar menyerupai Excel, kemudian pengguna menetapkan kolom yang menyatakan spesies, kode plot, tingkat pertumbuhan, jumlah individu, diameter, elevasi, dan koordinat. Setiap analisis dapat menggunakan penetapan kolom yang berbeda sehingga tabel dengan format beragam dapat dianalisis tanpa perlu diubah terlebih dahulu.</p>
       <p class="m" data-en="All computations run in the browser. The application can be hosted on GitHub Pages and used offline, except for basemap tiles.">Seluruh perhitungan berjalan di peramban. Aplikasi dapat dihosting di GitHub Pages dan digunakan tanpa koneksi internet, kecuali untuk ubin peta dasar.</p></div>
     <figure><img src="kanopi-gede.jpg" alt="Tajuk hutan pegunungan berkabut" loading="lazy"><figcaption data-en="Montane forest canopy, Mount Gede Pangrango National Park. Photo: Tni_fans111, CC BY-SA 4.0, Wikimedia Commons.">Tajuk hutan pegunungan, Taman Nasional Gunung Gede Pangrango. Foto: Tni_fans111, CC BY-SA 4.0, Wikimedia Commons.</figcaption></figure>
-  </div></div>
-  <div class="lsec alt"><div class="wrap grid">
-    <svg class="nested" viewBox="0 0 420 420" role="img" aria-label="Petak bersarang 20×20, 10×10, 5×5, 2×2 m"><rect x="20" y="20" width="380" height="380" fill="#e8efe9" stroke="#2f6b4f" stroke-width="2.5"/><rect x="20" y="20" width="190" height="190" fill="#fff" stroke="#9a5b1c" stroke-width="2.5"/><rect x="20" y="20" width="95" height="95" fill="#f6efe3" stroke="#4d4d4d" stroke-width="2.5"/><rect x="20" y="20" width="38" height="38" fill="#a7c957" stroke="#9a5b1c" stroke-width="2.5"/><g id="dots"></g><text x="300" y="382" text-anchor="middle" data-en="Trees · 20×20 m">Pohon · 20×20 m</text><text x="115" y="198" text-anchor="middle" data-en="Poles · 10×10 m">Tiang · 10×10 m</text><text x="67" y="106" text-anchor="middle" data-en="Saplings 5×5">Pancang 5×5</text><text x="64" y="44" data-en="Seedlings 2×2">Semai 2×2</text></svg>
-    <div><h2 data-en="Nested-plot design">Desain petak bersarang</h2>
-      <p data-en="Each sample plot measures 20 × 20 m for trees, with nested subplots of 10 × 10 m for poles, 5 × 5 m for saplings and 2 × 2 m for seedlings. Because subplot areas differ, density per hectare, the Importance Value Index and diameter distributions are computed for each growth stage separately, and relative dominance is computed only where diameters were recorded.">Setiap plot contoh berukuran 20 × 20 m untuk tingkat pohon, dengan subplot bersarang 10 × 10 m untuk tiang, 5 × 5 m untuk pancang, dan 2 × 2 m untuk semai. Karena luas subplot berbeda, kerapatan per hektare, Indeks Nilai Penting, dan sebaran diameter dihitung terpisah untuk setiap tingkat pertumbuhan, sedangkan dominansi relatif hanya dihitung pada tingkat yang memiliki data diameter.</p></div>
   </div></div>
   <div class="wrap lfoot" data-en="EcoBiometrics · vegetation biometrics. Photographs: Wikimedia Commons, CC BY-SA 4.0. Basemap data © OpenStreetMap contributors.">EcoBiometrics · biometrika vegetasi. Foto: Wikimedia Commons, CC BY-SA 4.0. Data peta dasar © kontributor OpenStreetMap.</div>
 </section>
@@ -708,13 +952,22 @@ td.sig,span.sig{color:var(--acc-tx);font-weight:700}
 
 <section class="page" id="pg-editor">
   <div class="sbar"><div class="wrap" style="max-width:none"><span class="lbl" data-en="Plot editor · Ploots Click">Editor plot · Ploots Click</span><select class="in" id="edPick" style="height:28px;max-width:420px"></select><button class="btn sm p" id="edSend"><span class="ms">send</span><span data-en="Send to canvas">Kirim ke kanvas</span></button><span class="sp"></span><a class="btn sm" href="ploots/index.html" target="_blank" rel="noopener"><span class="ms">open_in_new</span><span data-en="Open full window">Buka jendela penuh</span></a></div></div>
-  <div id="edHost" style="height:calc(100vh - var(--top) - 45px);min-height:560px;background:#eef1ee"></div>
+  <div id="edHost" style="height:calc(100vh - var(--top) - 45px);min-height:560px;background:#eef0e8"></div>
 </section>
 
-<section class="page" id="pg-belajar"><div class="wrap">
-  <div class="phead"><div><h1 data-en="Methods catalogue">Katalog metode</h1><p id="lIntro"></p></div><span class="sp"></span><input class="in" id="lq" type="search" placeholder="Cari indeks…" data-en-ph="Search…" aria-label="Cari"></div>
-  <div class="catalog" id="lcat"></div><div id="lcards" style="padding-bottom:64px"></div>
-</div></section>
+<section class="page" id="pg-belajar">
+  <div class="lrhero"><div class="wrap">
+    <span class="lkick" data-en="Learning centre">Pusat pembelajaran</span>
+    <h1 data-en="Learn vegetation analysis, step by step">Belajar analisis vegetasi, langkah demi langkah</h1>
+    <p data-en="Every method is explained from the origin of its formula to how to read the chart, with a worked example and references.">Setiap metode dijelaskan dari asal-usul rumus hingga cara membaca grafik, lengkap dengan contoh hitungan dan rujukan.</p>
+    <label class="lsearch"><input id="lq" type="search" placeholder="Cari materi, misalnya Shannon atau ANOVA" data-en-ph="Search, e.g. Shannon or ANOVA" aria-label="Cari materi"><span class="ms">search</span></label>
+  </div></div>
+  <div class="wrap lbody" id="lbody">
+    <aside class="lfil" id="lfil"></aside>
+    <div class="lmain"><div class="lbar" id="lbar"></div><div class="lgrid" id="lgrid"></div></div>
+  </div>
+  <div class="wrap ldet" id="ldet" hidden><div class="ldnav" id="ldnav"></div><div id="lcards"></div></div>
+</section>
 </div>
 
 <div class="modal" id="projModal" hidden><div class="mbox" role="dialog" aria-labelledby="pmT">
@@ -950,7 +1203,7 @@ function dapus(n) { if (!USED.size) return ''; const ks = [...USED].sort((a, b) 
 document.addEventListener('click', e => { const c = e.target.closest('[data-cite]'); if (!c) return; e.preventDefault(); const el = document.querySelector('#pg-' + curPage + ' #R-' + c.dataset.cite); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600); } });
 
 // ===== palet (dengan gambar mini) =====
-const PALS = { ecobio: ['#2f6b4f', '#9a5b1c', '#4d4d4d', '#a7c957', '#b08968', '#16302a'], gfw: ['#97BD3D', '#5C8A00', '#E8A0A8', '#E6DC9A', '#6F9A12', '#D9777F'], hutan: ['#1B5E20', '#43A047', '#9CCC65', '#F9A825', '#8D6E63', '#00838F'], tanah: ['#3B2F2F', '#6B4F3A', '#B08968', '#D4A373', '#A3B18A', '#3A5A40'], okabe: ['#0072B2', '#E69F00', '#009E73', '#D55E00', '#CC79A7', '#56B4E9'], viridis: ['#440154', '#3B528B', '#21918C', '#5EC962', '#FDE725', '#31688E'], cividis: ['#00204D', '#3B496C', '#707173', '#A59C74', '#E1CC55', '#575D6D'], tableau: ['#4E79A7', '#F28E2B', '#E15759', '#76B7B2', '#59A14F', '#EDC948'], dark2: ['#1B9E77', '#D95F02', '#7570B3', '#E7298A', '#66A61E', '#E6AB02'], set2: ['#66C2A5', '#FC8D62', '#8DA0CB', '#E78AC3', '#A6D854', '#FFD92F'], mako: ['#2B1C3A', '#3A4A7F', '#3487A6', '#5DC0AD', '#A0DBB8', '#DEF5E5'], gray: ['#111111', '#444444', '#777777', '#9a9a9a', '#bbbbbb', '#666666'] };
+const PALS = { ecobio: ['#3f6f3a', '#9a5b1c', '#4d4d4d', '#9bb86a', '#b08968', '#1f2a1d'], gfw: ['#97BD3D', '#5C8A00', '#E8A0A8', '#E6DC9A', '#6F9A12', '#D9777F'], hutan: ['#1B5E20', '#43A047', '#9CCC65', '#F9A825', '#8D6E63', '#00838F'], tanah: ['#3B2F2F', '#6B4F3A', '#B08968', '#D4A373', '#A3B18A', '#3A5A40'], okabe: ['#0072B2', '#E69F00', '#009E73', '#D55E00', '#CC79A7', '#56B4E9'], viridis: ['#440154', '#3B528B', '#21918C', '#5EC962', '#FDE725', '#31688E'], cividis: ['#00204D', '#3B496C', '#707173', '#A59C74', '#E1CC55', '#575D6D'], tableau: ['#4E79A7', '#F28E2B', '#E15759', '#76B7B2', '#59A14F', '#EDC948'], dark2: ['#1B9E77', '#D95F02', '#7570B3', '#E7298A', '#66A61E', '#E6AB02'], set2: ['#66C2A5', '#FC8D62', '#8DA0CB', '#E78AC3', '#A6D854', '#FFD92F'], mako: ['#2B1C3A', '#3A4A7F', '#3487A6', '#5DC0AD', '#A0DBB8', '#DEF5E5'], gray: ['#111111', '#444444', '#777777', '#9a9a9a', '#bbbbbb', '#666666'] };
 const PALN = { ecobio: 'EcoBiometrics', gfw: 'GFW', hutan: 'Hutan', tanah: 'Tanah', okabe: 'Okabe-Ito', viridis: 'Viridis', cividis: 'Cividis', tableau: 'Tableau', dark2: 'Dark2', set2: 'Set2', mako: 'Mako', gray: t('Abu-abu', 'Greyscale') };
 const palHTML = cur => Object.keys(PALS).map(k => `<button class="palb ${k === cur ? 'on' : ''}" data-pal="${k}" type="button"><span class="sw">${PALS[k].map(c => `<i style="background:${c}"></i>`).join('')}</span>${PALN[k]}</button>`).join('');
 const palCss = k => PALS[k].map((c, i) => `--c${i + 1}:${c};`).join('').replace('--c6', '--neg');
@@ -1648,15 +1901,15 @@ const KEMENHUT = 'https://geoportal.planologi.kehutanan.go.id/server/rest/servic
 const agsExport = (base, ids = '0') => `${base}/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=256,256&dpi=96&format=png32&transparent=true&layers=show:${ids}&f=image`;
 const inarisk = (layer, rf) => `${INARISK}/${layer}/ImageServer/exportImage?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=256,256&format=png&transparent=true&renderingRule=${encodeURIComponent(JSON.stringify({ rasterFunction: rf }))}&f=image`;
 const ZCOL = { 'Inti': '#1b4d2e', 'Rimba': '#4f9d3a', 'Pemanfaatan': '#e3b448', 'Rehabilitasi': '#d0702c', 'Religi, Budaya dan Sejarah': '#8e6bbf', 'Khusus': '#6b7b8c' };
-const BASES = { osm: { n: 'OSM', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], attr: '© OpenStreetMap', max: 19, th: 'linear-gradient(135deg,#f2efe9 0 40%,#cfe3b5 40% 60%,#aad3df 60%)' }, gsat: { n: t('Satelit', 'Satellite'), tiles: ['https://mt0.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', 'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}'], attr: '© Google', max: 20, th: 'linear-gradient(135deg,#2e4a22,#56703a 45%,#7a6a4a)' }, esri: { n: 'Esri', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], attr: '© Esri, Maxar', max: 19, th: 'linear-gradient(135deg,#3b5130,#6b7d4c 50%,#4c6070)' }, topo: { n: 'Topo', tiles: ['https://tile.opentopomap.org/{z}/{x}/{y}.png'], attr: '© OpenTopoMap (CC-BY-SA)', max: 17, th: 'repeating-linear-gradient(160deg,#e9e4cf 0 6px,#d6cfae 6px 8px)' }, carto: { n: t('Terang', 'Light'), tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'], attr: '© CARTO, © OpenStreetMap', max: 19, th: 'linear-gradient(135deg,#f5f5f3,#e4e6e3)' }, none: { n: t('Kosong', 'None'), tiles: null, th: '#e6e9e3' } };
+const BASES = { hs: { n: 'Hillshade', tiles: null, attr: '', th: 'radial-gradient(circle at 35% 35%,#fbf8f2,#cfc6b4 60%,#9d927e)' }, osm: { n: 'OSM', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], attr: '© OpenStreetMap', max: 19, th: 'linear-gradient(135deg,#f2efe9 0 40%,#cfe3b5 40% 60%,#aad3df 60%)' }, gsat: { n: t('Satelit', 'Satellite'), tiles: ['https://mt0.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', 'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}'], attr: '© Google', max: 20, th: 'linear-gradient(135deg,#2e4a22,#56703a 45%,#7a6a4a)' }, esri: { n: 'Esri', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], attr: '© Esri, Maxar', max: 19, th: 'linear-gradient(135deg,#3b5130,#6b7d4c 50%,#4c6070)' }, topo: { n: 'Topo', tiles: ['https://tile.opentopomap.org/{z}/{x}/{y}.png'], attr: '© OpenTopoMap (CC-BY-SA)', max: 17, th: 'repeating-linear-gradient(160deg,#e9e4cf 0 6px,#d6cfae 6px 8px)' }, carto: { n: t('Terang', 'Light'), tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'], attr: '© CARTO, © OpenStreetMap', max: 19, th: 'linear-gradient(135deg,#f5f5f3,#e4e6e3)' }, none: { n: t('Kosong', 'None'), tiles: null, th: '#e6e9e3' } };
 const DEM = { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 14 };
-const MPAL = ['#2f6b4f', '#d08c2e', '#5c6b66', '#a7c957', '#8c4a2f', '#16302a', '#2a6fb4', '#777777'];
+const MPAL = ['#3f6f3a', '#d08c2e', '#626a5c', '#9bb86a', '#8c4a2f', '#1f2a1d', '#2a6fb4', '#777777'];
 const GROUPS = () => [['zonasi', 'shield', t('Kawasan dan zonasi', 'Areas and zoning')], ['tutupan', 'forest', t('Tutupan lahan dan hutan', 'Land and forest cover')], ['das', 'water', t('DAS dan lahan', 'Watersheds and land')], ['hayati', 'pets', t('Keanekaragaman hayati', 'Biodiversity')], ['bahaya', 'warning', t('Bahaya bencana (InaRISK)', 'Hazards (InaRISK)')], ['batas', 'border_outer', t('Batas wilayah (BIG)', 'Boundaries (BIG)')], ['lapangan', 'park', t('Data lapangan', 'Field data')], ['impor', 'upload_file', t('Impor dan tautan', 'Imports and links')]];
 const INR = { ls: [['#1a9641', t('Rendah (< 0,333)', 'Low (< 0.333)')], ['#ffff00', t('Sedang', 'Moderate')], ['#d7191c', t('Tinggi (> 0,666)', 'High (> 0.666)')]] };
 const LYRS = [
   { k: 'tngc', g: 'zonasi', n: ['Zonasi TN Gunung Ciremai', 'Mount Ciremai NP zoning'], c: '#1b4d2e', url: 'data/tngc_zonasi.geojson#.geojson', field: 'remark', colors: ZCOL, src: 'BIG Satu Peta' },
   { k: 'zkk', g: 'zonasi', n: ['Zonasi kawasan konservasi (nasional)', 'Conservation zoning (national)'], c: '#4f9d3a', url: agsExport(BIG_SDA, '33'), legend: BIG_SDA, src: 'BIG Satu Peta' },
-  { k: 'bkk', g: 'zonasi', n: ['Blok kawasan konservasi 1:50.000', 'Conservation blocks 1:50,000'], c: '#2f6b4f', url: agsExport(BIG_SDA, '34'), legend: BIG_SDA, src: 'BIG Satu Peta' },
+  { k: 'bkk', g: 'zonasi', n: ['Blok kawasan konservasi 1:50.000', 'Conservation blocks 1:50,000'], c: '#3f6f3a', url: agsExport(BIG_SDA, '34'), legend: BIG_SDA, src: 'BIG Satu Peta' },
   { k: 'kwh', g: 'zonasi', n: ['Kawasan hutan (Jun 2026)', 'Forest estate (Jun 2026)'], c: '#6F9A12', url: agsExport(`${KEMENHUT}/KWSHUTAN_AR_250K/MapServer`), legend: `${KEMENHUT}/KWSHUTAN_AR_250K/MapServer`, src: 'Kementerian Kehutanan' },
   { k: 'pip', g: 'zonasi', n: ['PIPPIB 2026 periode I', 'PIPPIB 2026 period I'], c: '#b3261e', url: agsExport(`${KEMENHUT}/PIPPIB_AR_250K/MapServer`), legend: `${KEMENHUT}/PIPPIB_AR_250K/MapServer`, src: 'Kementerian Kehutanan' },
   { k: 'piaps', g: 'zonasi', n: ['PIAPS revisi X', 'PIAPS revision X'], c: '#9a5b1c', url: agsExport(`${KEMENHUT}/PIAPS_AR_250K/MapServer`), legend: `${KEMENHUT}/PIAPS_AR_250K/MapServer`, src: 'Kementerian Kehutanan' },
@@ -1669,16 +1922,16 @@ const LYRS = [
   { k: 'das', g: 'das', n: ['Daerah aliran sungai 2025', 'Watersheds 2025'], c: '#2a6fb4', url: agsExport(`${KEMENHUT}/DAS_AR_50K/MapServer`), legend: `${KEMENHUT}/DAS_AR_50K/MapServer`, src: 'Kementerian Kehutanan' },
   { k: 'kritis', g: 'das', n: ['Lahan kritis', 'Critical land'], c: '#8c4a2f', url: agsExport(`${KEMENHUT}/LAHAN_KRITIS_AR_50K/MapServer`), legend: `${KEMENHUT}/LAHAN_KRITIS_AR_50K/MapServer`, src: 'Kementerian Kehutanan' },
   { k: 'erosi', g: 'das', n: ['Rawan erosi', 'Erosion risk'], c: '#c9a227', url: agsExport(`${KEMENHUT}/Rawan_Erosi_Skala_1_50_000/MapServer`), legend: `${KEMENHUT}/Rawan_Erosi_Skala_1_50_000/MapServer`, src: 'Kementerian Kehutanan' },
-  { k: 'satwa', g: 'hayati', n: ['Sebaran satwa dilindungi', 'Protected fauna'], c: '#5c6b66', url: agsExport(`${KEMENHUT}/SATWA_DILINDUNGI_AR_250K/MapServer`), legend: `${KEMENHUT}/SATWA_DILINDUNGI_AR_250K/MapServer`, src: 'Kementerian Kehutanan' },
+  { k: 'satwa', g: 'hayati', n: ['Sebaran satwa dilindungi', 'Protected fauna'], c: '#626a5c', url: agsExport(`${KEMENHUT}/SATWA_DILINDUNGI_AR_250K/MapServer`), legend: `${KEMENHUT}/SATWA_DILINDUNGI_AR_250K/MapServer`, src: 'Kementerian Kehutanan' },
   { k: 'gbif', g: 'hayati', n: ['Okurensi GBIF (kepadatan)', 'GBIF occurrences (density)'], c: '#d08c2e', url: 'https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?srs=EPSG:3857&style=classic.poly&bin=hex&hexPerTile=40', stat: [['#fed976', t('jarang', 'sparse')], ['#bd0026', t('padat', 'dense')]], src: 'GBIF.org' },
   { k: 'inat', g: 'hayati', n: ['iNaturalist: taksa terancam', 'iNaturalist: threatened taxa'], c: '#74ac00', url: 'https://api.inaturalist.org/v1/points/{z}/{x}/{y}.png?threatened=true', stat: [['#74ac00', t('pengamatan', 'observations')]], src: 'iNaturalist' },
   ...[['lsr', 'Tanah longsor', 'Landslide', 'layer_bahaya_tanah_longsor', 'layer_bahaya_tanah_longsor'], ['bdg', 'Banjir bandang', 'Flash flood', 'layer_bahaya_banjir_bandang', 'layer indeks bahaya banjir'], ['bjr', 'Banjir', 'Flood', 'layer_bahaya_banjir', 'index_bahaya_banjir'], ['gmp', 'Gempa bumi', 'Earthquake', 'layer_bahaya_gempabumi', 'layer_bahaya_gempabumi'], ['khl', 'Kebakaran hutan dan lahan', 'Forest and land fire', 'layer_bahaya_kebakaran_hutan_dan_lahan', 'layer_bahaya_kebakaran_hutan_dan_lahan'], ['kkr', 'Kekeringan', 'Drought', 'layer_bahaya_kekeringan', 'layer_bahaya_kekeringan'], ['cuc', 'Cuaca ekstrem', 'Extreme weather', 'layer_bahaya_cuaca_ekstrim', 'layer_bahaya_cuaca_ekstrim']].map(([k, a, b, l, rf]) => ({ k, g: 'bahaya', n: ['Bahaya ' + a.toLowerCase(), b + ' hazard'], c: '#d7191c', url: inarisk(l, rf), stat: INR.ls, src: 'InaRISK BNPB', op: .6 })),
   { k: 'kab', g: 'batas', n: ['Batas kabupaten/kota', 'District boundaries'], c: '#555555', url: agsExport(BIG_BATAS, '2'), legend: BIG_BATAS, src: 'BIG' },
   { k: 'kec', g: 'batas', n: ['Batas kecamatan', 'Sub-district boundaries'], c: '#777777', url: agsExport(BIG_BATAS, '3'), legend: BIG_BATAS, src: 'BIG' },
-  { k: 'pts', g: 'lapangan', n: ['Titik individu (lembar data)', 'Individual points (data sheet)'], c: '#2f6b4f', kind: 'points', src: t('Lembar data', 'Data sheet') }];
+  { k: 'pts', g: 'lapangan', n: ['Titik individu (lembar data)', 'Individual points (data sheet)'], c: '#3f6f3a', kind: 'points', src: t('Lembar data', 'Data sheet') }];
 try { JSON.parse(localStorage.getItem('eb-layers2') || '[]').forEach(v => { if (v && v.url && !LYRS.find(x => x.k === v.k)) LYRS.push({ k: v.k, g: 'impor', n: [v.name, v.name], c: v.c, url: v.url, src: t('Tautan', 'Link') }); }); } catch (e) { }
 const saveLinks = () => { try { localStorage.setItem('eb-layers2', JSON.stringify(LYRS.filter(l => l.g === 'impor' && !/^blob:/.test(l.url)).map(l => ({ k: l.k, name: l.n[0], c: l.c, url: l.url })))); } catch (e) { } };
-const ACTIVE = ['pts', 'tngc'], LST = { pts: { vis: true, op: 1 }, tngc: { vis: true, op: .7 } }, MST = { base: 'osm', tab: 'layer', by: null, size: 6, hs: true, d3: false, ex: 1.5, bld: false, globe: false, measure: false, legMin: false };
+const ACTIVE = ['pts', 'tngc'], LST = { pts: { vis: true, op: 1 }, tngc: { vis: true, op: 1 } }, MST = { base: 'hs', tab: 'layer', by: null, size: 6, hs: true, d3: false, ex: 1.5, bld: false, globe: false, measure: false, legMin: false };
 const lname = l => t(l.n[0], l.n[1]);
 function linkKind(u) { if (!u) return null; if (/\{bbox-epsg-3857\}|\{z\}.*\{x\}.*\{y\}|\{z\}.*\{y\}.*\{x\}/i.test(u)) return 'tile'; if (/\/FeatureServer\/\d+\/?$/i.test(u)) return 'fs'; if (/\/MapServer\/?$/i.test(u)) return 'ms'; if (/service=wms|\/wms\b|WMSServer/i.test(u)) return 'wms'; if (/\.(geo)?json(\?|#|$)/i.test(u) || /f=geojson/i.test(u)) return 'geojson'; return null; }
 const KIND_L = { tile: t('Tile raster', 'Raster tiles'), fs: 'ArcGIS FeatureServer', ms: 'ArcGIS MapServer', wms: 'WMS', geojson: t('Vektor', 'Vector'), points: t('Data lapangan', 'Field data') };
@@ -1708,7 +1961,7 @@ const TABS = () => [['cari', 'search', t('Cari', 'Search')], ['layer', 'stacks',
 function renderPanel() {
   const wp = $('#wp'); wp.classList.toggle('min', !!MST.min);
   wp.innerHTML = `<div class="wph"><span class="ms">eco</span><div class="t"><b>${esc(P.area || t('Peta kerja', 'Workspace'))}${P.short ? ' (' + esc(P.short) + ')' : ''}</b><small>${ACTIVE.length} ${t('layer aktif', 'active layers')} · ${t('peta dasar', 'basemap')} ${BASES[MST.base].n}</small></div><button id="wpMin" title="${t('Lipat panel', 'Collapse')}"><span class="ms">${MST.min ? 'chevron_right' : 'chevron_left'}</span></button></div><div class="wpt">${TABS().map(([k, ic, l]) => `<button class="${MST.tab === k ? 'on' : ''}" data-wt="${k}"><span class="ms">${ic}</span>${l}${k === 'layer' ? ` <i>${ACTIVE.length}</i>` : ''}</button>`).join('')}</div><div class="wpb" id="wpb"></div>`;
-  $('#wpMin').onclick = () => { MST.min = !MST.min; renderPanel(); };
+  $('#wpMin').onclick = () => { MST.min = !MST.min; renderPanel(); $('#mapView .gmap')?.classList.toggle('pmin', !!MST.min); setTimeout(() => MAP?.resize(), 220); };
   wp.querySelectorAll('[data-wt]').forEach(b => b.onclick = () => { MST.tab = b.dataset.wt; MST.min = false; renderPanel(); });
   ({ cari: tabSearch, layer: tabLayers, katalog: tabCatalog, impor: tabImport, analisis: tabAna })[MST.tab]();
 }
@@ -1746,7 +1999,7 @@ function tabLayers() {
   let dk = null; el.querySelectorAll('.lrow[draggable]').forEach(c => { c.ondragstart = () => { dk = c.dataset.k; }; c.ondragover = e => e.preventDefault(); c.ondrop = e => { e.preventDefault(); if (!dk || dk === c.dataset.k) return; ACTIVE.splice(ACTIVE.indexOf(dk), 1); ACTIVE.splice(ACTIVE.indexOf(c.dataset.k), 0, dk); applyOrder(); renderPanel(); renderLegendBox(); }; });
 }
 function tabCatalog() {
-  $('#wpb').innerHTML = `<div class="wps"><p>${t('Layer dari layanan resmi (Kemenhut, BIG, BNPB) dan sumber terbuka (GFW, GBIF, iNaturalist). Layanan pemerintah dapat membatasi akses dari luar Indonesia.', 'Layers from official services (Kemenhut, BIG, BNPB) and open sources (GFW, GBIF, iNaturalist). Government services may restrict access from outside Indonesia.')}</p></div><div class="wps">` + GROUPS().filter(g => g[0] !== 'impor' || LYRS.some(l => l.g === 'impor')).map(([g, ic, gl]) => { const items = LYRS.filter(l => l.g === g); return `<details class="catg" ${['zonasi', 'lapangan'].includes(g) ? 'open' : ''}><summary><span class="ms">${ic}</span>${gl}<small>${items.filter(l => ACTIVE.includes(l.k)).length}/${items.length}</small></summary>${items.map(l => `<div class="citem"><label class="sw2"><input type="checkbox" data-lt="${l.k}" ${ACTIVE.includes(l.k) ? 'checked' : ''} aria-label="${esc(lname(l))}"><span></span></label><div class="nm">${esc(lname(l))}<small>${KIND_L[kindOf(l)] || ''}${l.src ? ' · ' + esc(l.src) : ''}</small></div><button class="ginfo" data-li="${l.k}" title="Info" style="border:0;background:none;cursor:pointer;color:#8a978f"><span class="ms">info</span></button></div>`).join('')}</details>`; }).join('') + '</div>';
+  $('#wpb').innerHTML = `<div class="wps"><p>${t('Layer dari layanan resmi (Kemenhut, BIG, BNPB) dan sumber terbuka (GFW, GBIF, iNaturalist). Layanan pemerintah dapat membatasi akses dari luar Indonesia.', 'Layers from official services (Kemenhut, BIG, BNPB) and open sources (GFW, GBIF, iNaturalist). Government services may restrict access from outside Indonesia.')}</p></div><div class="wps">` + GROUPS().filter(g => g[0] !== 'impor' || LYRS.some(l => l.g === 'impor')).map(([g, ic, gl]) => { const items = LYRS.filter(l => l.g === g); return `<details class="catg" ${['zonasi', 'lapangan'].includes(g) ? 'open' : ''}><summary><span class="ms">${ic}</span>${gl}<small>${items.filter(l => ACTIVE.includes(l.k)).length}/${items.length}</small></summary>${items.map(l => `<div class="citem"><label class="sw2"><input type="checkbox" data-lt="${l.k}" ${ACTIVE.includes(l.k) ? 'checked' : ''} aria-label="${esc(lname(l))}"><span></span></label><div class="nm">${esc(lname(l))}<small>${KIND_L[kindOf(l)] || ''}${l.src ? ' · ' + esc(l.src) : ''}</small></div><button class="ginfo" data-li="${l.k}" title="Info" style="border:0;background:none;cursor:pointer;color:#8b927f"><span class="ms">info</span></button></div>`).join('')}</details>`; }).join('') + '</div>';
   $$('#wpb [data-lt]').forEach(c => c.onchange = () => toggleLayer(c.dataset.lt, c.checked));
   $$('#wpb [data-li]').forEach(b => b.onclick = () => { const l = LYRS.find(x => x.k === b.dataset.li); toast(l.kind === 'points' ? t('Titik dari kolom lintang dan bujur pada baris aktif.', 'Points from latitude and longitude of active rows.') : `${lname(l)} · ${l.src || ''}`); });
 }
@@ -1777,7 +2030,7 @@ function renderLegendBox() {
     if (kd === 'points') { const g = pointsGeo(); body = g && g.cats.length ? g.cats.slice(0, 8).map((c, i) => `<div class="it"><i class="c" style="background:${MPAL[i % MPAL.length]}"></i>${esc(stName(c))}</div>`).join('') : `<div class="it"><i class="c" style="background:${MPAL[0]}"></i>${t('Titik', 'Points')}</div>`; }
     else if (isVec(kd) && l.colors) body = Object.entries(l.colors).slice(0, 12).map(([v, c]) => `<div class="it"><i style="background:${c}"></i>${esc(v)}</div>`).join('');
     else if (l.stat) body = l.stat.map(([c, v]) => `<div class="it"><i style="background:${c}"></i>${esc(v)}</div>`).join('');
-    else if (l.legend) body = `<div data-agl="${l.k}"><div class="it" style="color:#8a978f">${t('memuat legenda…', 'loading legend…')}</div></div>`;
+    else if (l.legend) body = `<div data-agl="${l.k}"><div class="it" style="color:#8b927f">${t('memuat legenda…', 'loading legend…')}</div></div>`;
     else body = `<div class="it"><i style="background:${l.c}"></i>${esc(lname(l))}</div>`;
     return `<div class="gi"><b>${esc(lname(l))}</b>${body}</div>`; }).join('');
   $('#lgHead').onclick = () => { MST.legMin = !MST.legMin; renderLegendBox(); };
@@ -1812,7 +2065,7 @@ function setBuildings() {
   if (MST.bld) { if (!MAP.getSource('ofm')) MAP.addSource('ofm', { type: 'vector', url: 'https://tiles.openfreemap.org/planet' }); if (!MAP.getLayer('bld3d')) MAP.addLayer({ id: 'bld3d', type: 'fill-extrusion', source: 'ofm', 'source-layer': 'building', minzoom: 13, paint: { 'fill-extrusion-color': '#c9b9a0', 'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 6], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': .85 } }); if (MAP.getPitch() < 40) MAP.easeTo({ pitch: 55, zoom: Math.max(MAP.getZoom(), 15) }); }
   else if (MAP.getLayer('bld3d')) MAP.removeLayer('bld3d');
 }
-function set3d() { if (!mapReady) return; if (MST.d3) { MAP.setTerrain({ source: 'dem', exaggeration: MST.ex }); try { MAP.setSky({ 'sky-color': '#9cc3d8', 'horizon-color': '#e6efe9', 'fog-color': '#e6efe9', 'sky-horizon-blend': .6, 'horizon-fog-blend': .4, 'fog-ground-blend': .4 }); } catch (e) { } if (MAP.getPitch() < 30) MAP.easeTo({ pitch: 62, bearing: -25, duration: 900 }); } else { MAP.setTerrain(null); MAP.easeTo({ pitch: 0, bearing: 0 }); } setAttr(); }
+function set3d() { if (!mapReady) return; if (MST.d3) { MAP.setTerrain({ source: 'dem', exaggeration: MST.ex }); try { MAP.setSky({ 'sky-color': '#9cc3d8', 'horizon-color': '#eef2e6', 'fog-color': '#eef2e6', 'sky-horizon-blend': .6, 'horizon-fog-blend': .4, 'fog-ground-blend': .4 }); } catch (e) { } if (MAP.getPitch() < 30) MAP.easeTo({ pitch: 62, bearing: -25, duration: 900 }); } else { MAP.setTerrain(null); MAP.easeTo({ pitch: 0, bearing: 0 }); } setAttr(); }
 function setAttr() { $('#attr').textContent = [BASES[MST.base]?.attr, (MST.d3 || MST.hs) ? 'Terrarium (AWS)' : '', MST.bld ? 'OpenFreeMap' : '', ...ACTIVE.map(k => LYRS.find(x => x.k === k)?.src).filter(Boolean), 'MapLibre'].filter((v, i, a) => v && a.indexOf(v) === i).join(' · '); }
 const haversine = (a, b, c, d) => { const R = 6371000, r = x => x * Math.PI / 180, dl = r(c - a), dn = r(d - b); return 2 * R * Math.asin(Math.sqrt(Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dn / 2) ** 2)); };
 
@@ -1833,7 +2086,7 @@ async function addToMap(l) {
     const fillC = l.field && l.colors ? ['match', ['to-string', ['get', l.field]], ...Object.entries(l.colors).flat(), l.c] : l.c;
     MAP.addSource(sid, { type: 'geojson', data: fc });
     if (st.ext) MAP.addLayer({ id: 'ls-' + l.k + '-f', type: 'fill-extrusion', source: sid, filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-extrusion-color': fillC, 'fill-extrusion-height': ['*', ['match', ['to-string', ['get', l.field || '']], 'Inti', 5, 'Rimba', 4, 'Pemanfaatan', 2, 'Rehabilitasi', 3, 1], 120], 'fill-extrusion-opacity': st.op } });
-    else MAP.addLayer({ id: 'ls-' + l.k + '-f', type: 'fill', source: sid, filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': fillC, 'fill-opacity': st.op * .6 } });
+    else MAP.addLayer({ id: 'ls-' + l.k + '-f', type: 'fill', source: sid, filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': fillC, 'fill-opacity': st.op } });
     MAP.addLayer({ id: 'ls-' + l.k + '-l', type: 'line', source: sid, paint: { 'line-color': l.field ? '#ffffff' : l.c, 'line-width': 1.2, 'line-opacity': st.op } });
     MAP.addLayer({ id: 'ls-' + l.k + '-p', type: 'circle', source: sid, filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-radius': 5, 'circle-color': fillC, 'circle-stroke-color': '#fff', 'circle-stroke-width': 1 } });
     MAP.on('click', 'ls-' + l.k + '-f', e => popupProps(e, l)); MAP.on('click', 'ls-' + l.k + '-p', e => popupProps(e, l));
@@ -1843,10 +2096,10 @@ async function addToMap(l) {
 }
 function popupProps(e, l) { if (MST.measure) return; const p = e.features[0].properties || {}; new maplibregl.Popup({ maxWidth: '280px' }).setLngLat(e.lngLat).setHTML(`<b>${esc(lname(l))}</b><br>` + Object.entries(p).filter(([k, v]) => v !== '' && v != null && !/^shape|objectid/i.test(k)).slice(0, 10).map(([k, v]) => `<span style="color:#888">${esc(k)}</span>: ${esc(v)}`).join('<br>')).addTo(MAP); }
 function applyOrder() { if (!mapReady) return; [...ACTIVE].reverse().forEach(k => { const l = LYRS.find(x => x.k === k); if (l) layerIds(l).forEach(id => MAP.getLayer(id) && MAP.moveLayer(id)); }); ['measure-l', 'measure-p'].forEach(id => MAP.getLayer(id) && MAP.moveLayer(id)); }
-function setOpacity(l, v) { LST[l.k].op = v; if (!mapReady) return; const kd = kindOf(l); if (kd === 'points') MAP.setPaintProperty('ls-pts-c', 'circle-opacity', v); else if (isVec(kd)) { const f = MAP.getLayer('ls-' + l.k + '-f'); if (f) MAP.setPaintProperty(f.id, f.type === 'fill' ? 'fill-opacity' : 'fill-extrusion-opacity', f.type === 'fill' ? v * .6 : v); MAP.getLayer('ls-' + l.k + '-l') && MAP.setPaintProperty('ls-' + l.k + '-l', 'line-opacity', v); } else MAP.getLayer('ls-' + l.k) && MAP.setPaintProperty('ls-' + l.k, 'raster-opacity', v); }
+function setOpacity(l, v) { LST[l.k].op = v; if (!mapReady) return; const kd = kindOf(l); if (kd === 'points') MAP.setPaintProperty('ls-pts-c', 'circle-opacity', v); else if (isVec(kd)) { const f = MAP.getLayer('ls-' + l.k + '-f'); if (f) MAP.setPaintProperty(f.id, f.type === 'fill' ? 'fill-opacity' : 'fill-extrusion-opacity', v); MAP.getLayer('ls-' + l.k + '-l') && MAP.setPaintProperty('ls-' + l.k + '-l', 'line-opacity', v); } else MAP.getLayer('ls-' + l.k) && MAP.setPaintProperty('ls-' + l.k, 'raster-opacity', v); }
 function setVis(l, vis) { LST[l.k].vis = vis; const g = GEO.find(x => x.id === 'g-' + l.k); if (g) g.on = vis; if (mapReady) layerIds(l).forEach(id => MAP.getLayer(id) && MAP.setLayoutProperty(id, 'visibility', vis ? 'visible' : 'none')); }
 function initMap() {
-  MAP = new maplibregl.Map({ container: 'map', center: [108.40, -6.89], zoom: 11.6, maxPitch: 80, attributionControl: false, preserveDrawingBuffer: true, style: { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#e6e9e3' } }] } });
+  MAP = new maplibregl.Map({ container: 'map', center: [108.40, -6.89], zoom: 11.6, maxPitch: 80, attributionControl: false, preserveDrawingBuffer: true, style: { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#f3efe6' } }] } });
   MAP.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
   MAP.on('error', e => { if (e.sourceId || e.source) { const w = $('#mapWarn'); w.hidden = false; w.textContent = t('Sebagian ubin atau layanan tidak dapat dimuat (koneksi, CORS, atau pembatasan akses). Di pratinjau artifact semua ubin luar diblokir.', 'Some tiles or services could not load (connection, CORS or access limits). The artifact preview blocks all external tiles.'); clearTimeout(w._t); w._t = setTimeout(() => w.hidden = true, 7000); } });
   MAP.on('mousemove', e => { $('#gxy').textContent = `${dms(e.lngLat.lat, true)}  ${dms(e.lngLat.lng, false)}   ${e.lngLat.lat.toFixed(5)}, ${e.lngLat.lng.toFixed(5)}`; });
@@ -1856,7 +2109,7 @@ function initMap() {
   MAP.on('load', () => {
     mapReady = true;
     Object.entries(BASES).forEach(([k, b]) => { if (!b.tiles) return; MAP.addSource('b-' + k, { type: 'raster', tiles: b.tiles, tileSize: 256, maxzoom: b.max }); MAP.addLayer({ id: 'b-' + k, type: 'raster', source: 'b-' + k, layout: { visibility: k === MST.base ? 'visible' : 'none' } }); });
-    MAP.addSource('dem', DEM); MAP.addSource('dem-hs', { ...DEM }); MAP.addLayer({ id: 'hs', type: 'hillshade', source: 'dem-hs', layout: { visibility: MST.hs ? 'visible' : 'none' }, paint: { 'hillshade-exaggeration': .45 } });
+    MAP.addSource('dem', DEM); MAP.addSource('dem-hs', { ...DEM }); MAP.addLayer({ id: 'hs', type: 'hillshade', source: 'dem-hs', layout: { visibility: MST.hs ? 'visible' : 'none' }, paint: { 'hillshade-exaggeration': .6, 'hillshade-shadow-color': '#4a3a2a', 'hillshade-highlight-color': '#fffdf8', 'hillshade-accent-color': '#6b5640' } });
     MAP.addSource('measure', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }); MAP.addLayer({ id: 'measure-l', type: 'line', source: 'measure', paint: { 'line-color': '#d08c2e', 'line-width': 3, 'line-dasharray': [2, 1] } }); MAP.addLayer({ id: 'measure-p', type: 'circle', source: 'measure', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-radius': 5, 'circle-color': '#fff', 'circle-stroke-color': '#d08c2e', 'circle-stroke-width': 2 } });
     MAP.on('click', 'ls-pts-c', e => { if (!MST.measure) new maplibregl.Popup({ maxWidth: '260px' }).setLngLat(e.features[0].geometry.coordinates).setHTML(e.features[0].properties.html).addTo(MAP); });
     MAP.on('mouseenter', 'ls-pts-c', () => MAP.getCanvas().style.cursor = 'pointer'); MAP.on('mouseleave', 'ls-pts-c', () => MAP.getCanvas().style.cursor = MST.measure ? 'crosshair' : '');
@@ -1909,7 +2162,7 @@ function addGeo(f) { importFiles([f]); }
 // ===== tata letak cetak otomatis =====
 const PAPER = { a4p: [210, 297], a4l: [297, 210], a3l: [420, 297] };
 const dms = (v, lat) => { const a = Math.abs(v), d = Math.floor(a), m = Math.floor((a - d) * 60), s = Math.round(((a - d) * 60 - m) * 60); return `${d}°${String(m).padStart(2, '0')}′${String(s).padStart(2, '0')}″ ${lat ? (v < 0 ? 'S' : 'N') : (v < 0 ? 'W' : 'E')}`; };
-const LOGO_MARK = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s / 48})"><rect width="48" height="48" fill="#2f6b4f"/><path d="M7 41V22Q7 7 22 7H41V26Q41 41 26 41Z" fill="#fff"/><rect x="7" y="21" width="20" height="20" fill="#9a5b1c"/><rect x="7" y="30" width="11" height="11" fill="#fff"/><rect x="7" y="36" width="5" height="5" fill="#9a5b1c"/><path d="M27 21L37.5 10.5" stroke="#9a5b1c" stroke-width="3"/></g>`;
+const LOGO_MARK = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s / 48})"><rect width="48" height="48" fill="#3f6f3a"/><path d="M7 41V22Q7 7 22 7H41V26Q41 41 26 41Z" fill="#fff"/><rect x="7" y="21" width="20" height="20" fill="#9a5b1c"/><rect x="7" y="30" width="11" height="11" fill="#fff"/><rect x="7" y="36" width="5" height="5" fill="#9a5b1c"/><path d="M27 21L37.5 10.5" stroke="#9a5b1c" stroke-width="3"/></g>`;
 let LAYB = null;
 function renderSimpleLayout() {
   if (!$('#lyTitle').value) { $('#lyTitle').value = t('Sebaran plot dan tingkat pertumbuhan', 'Distribution of plots and growth stages'); $('#lySub').value = (P.area || '') + (P.year ? ' · ' + P.year : ''); $('#lyAuthor').value = P.author || ''; $('#lyDate').valueAsDate = new Date(); $('#lySrc').value = t('Survei lapangan; OpenStreetMap; EcoBiometrics', 'Field survey; OpenStreetMap; EcoBiometrics'); }
@@ -2010,6 +2263,7 @@ async function ensureMapForLayout() {
 async function seedTemplates() {
   try { const r = await fetch('vendor/layout-composer/eb-templates.json'); if (!r.ok) return; const tpl = await r.json(), cur = JSON.parse(localStorage.getItem('glc:templates:v1') || '{}'); let n = 0; Object.entries(tpl).forEach(([k, v]) => { if (!cur[k]) { cur[k] = v; n++; } }); if (n) localStorage.setItem('glc:templates:v1', JSON.stringify(cur));
     if (!localStorage.getItem('glc:layouts:v1') && tpl.tpl_eb_1) { const d = JSON.parse(JSON.stringify(tpl.tpl_eb_1.doc)); d.id = 'lay_eb_awal'; d.name = tpl.tpl_eb_1.name; d.updated = Date.now(); localStorage.setItem('glc:layouts:v1', JSON.stringify({ layouts: { [d.id]: d }, active: d.id })); }
+    if (!localStorage.getItem('glc:mt-dock')) localStorage.setItem('glc:mt-dock', JSON.stringify({ open: false, collapsed: false, tab: 'map' }));
     if (new URLSearchParams(location.search).has('notour')) localStorage.setItem('glc:tour', JSON.stringify({ layout: true, map: true, editor: true }));
   } catch (e) { }
 }
@@ -2069,7 +2323,7 @@ function sendToEditor(f) {
 function renderEditor() {
   $('#edPick').innerHTML = ED.lib.length ? ED.lib.map((x, i) => `<option value="${i}">${esc(x.cap.slice(0, 90))}</option>`).join('') : `<option>${t('Belum ada gambar. Klik "Editor plot" pada grafik mana pun.', 'No figure yet. Click "Plot editor" on any chart.')}</option>`;
   $('#edSend').disabled = !ED.lib.length;
-  if (!ED.frame) { ED.frame = document.createElement('iframe'); ED.frame.src = 'ploots/index.html'; ED.frame.title = 'Ploots Click'; ED.frame.style.cssText = 'width:100%;height:100%;border:0;display:block;background:#fff'; $('#edHost').appendChild(ED.frame); ED.frame.onload = () => { if (ED.pending != null) pushToPloots(ED.pending); }; }
+  if (!ED.frame) { ED.frame = document.createElement('iframe'); ED.frame.src = 'ploots/index.html'; ED.frame.title = 'Ploots Click'; ED.frame.style.cssText = 'width:100%;height:100%;border:0;display:block;background:#fff'; $('#edHost').appendChild(ED.frame); ED.frame.onload = () => { plootsSkin(); if (ED.pending != null) pushToPloots(ED.pending); }; }
   else if (ED.pending != null) pushToPloots(ED.pending);
 }
 $('#edSend').onclick = () => pushToPloots(+$('#edPick').value || 0);
@@ -2081,9 +2335,22 @@ function pushToPloots(i) {
     let nat = false; try { if (item.data && typeof w.applyTable === 'function') { nat = w.applyTable(item.data.head.map(String), item.data.rows.map(r => r.map(v => v == null ? '' : String(v)))) !== false; if (typeof w.refreshDataGrid === 'function') w.refreshDataGrid(item.data.head, item.data.rows); } } catch (e) { nat = false; }
     if (nat) { toast(t('Data gambar dikirim; grafik digambar ulang sebagai grafik Ploots Click yang dapat disunting penuh.', 'Figure data sent; the chart is redrawn as a fully editable Ploots Click chart.')); return; }
     w.fabric.loadSVGFromString(item.svg, (objs, opts) => { const g = w.fabric.util.groupSVGElements(objs, opts), c = w.fabricCanvas; const sc = Math.min((c.getWidth() * .8) / (g.width || 1), (c.getHeight() * .7) / (g.height || 1)); g.set({ left: 40, top: 40, scaleX: sc, scaleY: sc }); c.add(g); c.setActiveObject(g); c.requestRenderAll(); });
-    try { const tx = new w.fabric.IText(item.cap, { left: 40, top: 12, fontSize: 14, fontFamily: 'Arial', fill: '#1f2a25' }); w.fabricCanvas.add(tx); } catch (e) { }
+    try { const tx = new w.fabric.IText(item.cap, { left: 40, top: 12, fontSize: 14, fontFamily: 'Arial', fill: '#20261c' }); w.fabricCanvas.add(tx); } catch (e) { }
     toast(t('Gambar dan datanya dikirim ke Ploots Click.', 'Figure and its data sent to Ploots Click.'));
   }, 500);
+}
+
+// Ploots Click disematkan hanya sebagai editor grafik: layar Home, peta, katalog, GIS, Kobo, dan agroforestri disembunyikan; warna mengikuti palet EcoBiometrics.
+function plootsSkin() {
+  let w; try { w = ED.frame.contentWindow; w.document; } catch (e) { return; }
+  const d = w.document, dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+  try { d.documentElement.dataset.theme = dark ? 'dark' : 'light'; w.localStorage.setItem('ploots-theme', dark ? 'dark' : 'light'); } catch (e) { }
+  if (!d.getElementById('ebSkin')) { const st = d.createElement('style'); st.id = 'ebSkin'; st.textContent = `
+    html,html[data-theme=light]{--accent:#3f6f3a!important;--accent-strong:#2f5a2b!important;--accent-soft:rgba(63,111,58,.13)!important}
+    html[data-theme=dark]{--accent:#8fbf6a!important;--accent-strong:#a9d187!important;--accent-soft:rgba(143,191,106,.16)!important}
+    .home-screen,.nav-home,.brand-repo-link,button[data-panel="panel-map"],button[data-panel="panel-catalog"],button[data-panel^="panel-gis"],button[data-panel="panel-kobo"],[data-go^="map"],[data-go^="agro"]{display:none!important}
+    body{font-family:"Fira Sans","Segoe UI",system-ui,sans-serif}`; d.head.appendChild(st); }
+  let n = 0; const iv = setInterval(() => { n++; try { w.PlootsHome?.hide?.(); d.querySelector('button[data-panel="panel-chart"]')?.click(); } catch (e) { } if (n > 12 || w.fabricCanvas) { if (w.fabricCanvas) { try { w.PlootsHome?.hide?.(); } catch (e) { } } clearInterval(iv); } }, 250);
 }
 // ===== katalog pembelajaran =====
 const DUM = [['Puspa', 12], ['Saninten', 8], ['Rasamala', 5], ['Pinus', 3], ['Suren', 2]];
@@ -2106,14 +2373,13 @@ const LEARN = () => { const d = dumDiv(); return [
   { g: t('Statistik', 'Statistics'), id: 'regresi', ic: 'timeline', title: t('Regresi linear sederhana', 'Simple linear regression'), fx: 'ŷ = b₀ + b₁x', origin: t(`Metode kuadrat terkecil yang dikembangkan Legendre dan Gauss menjadi dasar regresi linear ${cite('montgomery18')}.`, `Least squares, developed by Legendre and Gauss, underlies linear regression ${cite('montgomery18')}.`), purpose: t('Memodelkan dan memprediksi satu variabel dari variabel lain.', 'Models and predicts one variable from another.'), formula: ['ŷ = b<sub>0</sub> + b<sub>1</sub>x;&nbsp;&nbsp; R<sup>2</sup> = 1 − JK<sub>sisa</sub>/JK<sub>total</sub>'], sym: [['b<sub>1</sub>', t('kemiringan', 'slope')], ['R<sup>2</sup>', t('proporsi keragaman yang dijelaskan', 'share of variance explained')]], read: t('Garis menunjukkan nilai dugaan; jarak titik ke garis adalah sisaan.', 'The line gives predicted values; the vertical distance of points from it is the residual.'), interp: t(`Pada data contoh diperoleh H′ = 11,2 − 0,0103 × elevasi (R² ≈ 0,98). Menurut ${citeT('essington21')}, kemiringan menyatakan laju perubahan respons; hal ini berarti setiap kenaikan 100 m elevasi menurunkan H′ sekitar 1,03.`, `The example gives H′ = 11.2 − 0.0103 × elevation (R² ≈ 0.98). According to ${citeT('essington21')}, the slope expresses the rate of change; this means each 100 m rise lowers H′ by about 1.03.`), concl: t('Periksa sisaan untuk memastikan hubungan memang linear.', 'Check residuals to confirm linearity.'), refs: ['montgomery18', 'essington21'], ex: () => '' },
   { g: t('Statistik', 'Statistics'), id: 'anova', ic: 'stacked_bar_chart', title: t('ANOVA satu arah', 'One-way ANOVA'), fx: 'F = KTₐₙₜₐᵣ / KTdₐₗₐₘ', origin: t(`Dikembangkan oleh Ronald A. Fisher pada awal abad ke-20 ${cite('montgomery18')}.`, `Developed by Ronald A. Fisher in the early twentieth century ${cite('montgomery18')}.`), purpose: t('Menguji apakah rata-rata beberapa kelompok (misalnya strata) sama.', 'Tests whether the means of several groups (such as strata) are equal.'), formula: ['F = KT<sub>antar</sub> / KT<sub>dalam</sub>;&nbsp;&nbsp; η<sup>2</sup> = JK<sub>antar</sub>/JK<sub>total</sub>'], sym: [['KT', t('kuadrat tengah', 'mean square')]], read: t('Garis hitam tebal adalah rata-rata kelompok dan garis vertikal adalah ± SD; kelompok yang garisnya tidak saling tumpang tindih cenderung berbeda nyata.', 'The thick bar is the group mean and the whiskers ± SD; groups whose ranges do not overlap tend to differ significantly.'), interp: t(`Pada data contoh tinggi semai, pancang, dan tiang diperoleh F yang sangat besar (p < 0,001). Menurut ${citeT('montgomery18')}, p < 0,05 berarti minimal satu kelompok berbeda; hal ini berarti tinggi berbeda nyata antartingkat pertumbuhan.`, `For example heights of seedlings, saplings and poles, F is very large (p < 0.001). According to ${citeT('montgomery18')}, p < 0.05 means at least one group differs; this means height differs significantly between growth stages.`), concl: t('Lanjutkan dengan uji Tukey HSD untuk menentukan pasangan yang berbeda.', 'Follow up with Tukey HSD to find which pairs differ.'), refs: ['montgomery18'], ex: () => { const s = strip([{ l: 'Semai', v: [1.2, 1.5, 1.1, 1.4] }, { l: 'Pancang', v: [3.2, 4, 3.6, 3.8] }, { l: 'Tiang', v: [8.1, 9.5, 7.9, 8.8] }], { yl: t('tinggi (m)', 'height (m)') }); LAST = null; return `<div class="chart">${s}</div>`; } },
   { g: t('Statistik', 'Statistics'), id: 'pca', ic: 'scatter_plot', title: t('Analisis Komponen Utama (PCA)', 'Principal Component Analysis (PCA)'), fx: 'R v = λ v', origin: t(`Dikembangkan oleh Karl Pearson (1901) dan Harold Hotelling (1933); penerapannya dalam ekologi diuraikan ${citeT('legendre12')}.`, `Developed by Karl Pearson (1901) and Harold Hotelling (1933); its ecological use is described by ${citeT('legendre12')}.`), purpose: t('Meringkas banyak variabel menjadi dua sumbu utama untuk melihat pengelompokan plot.', 'Summarises many variables into two main axes to reveal plot groupings.'), formula: ['R v = λ v;&nbsp;&nbsp; % varians = λ<sub>k</sub>/Σλ'], sym: [['λ, v', t('nilai dan vektor eigen', 'eigenvalue and eigenvector')]], read: t('Kuadran I (+,+), II (−,+), III (−,−), dan IV (+,−) mengelompokkan plot menurut tanda skor PC1 dan PC2. Panah menunjukkan arah peningkatan variabel; plot searah panah memiliki nilai variabel tersebut di atas rata-rata.', 'Quadrants I (+,+), II (−,+), III (−,−) and IV (+,−) group plots by the signs of PC1 and PC2. Arrows show the direction of increase; plots in an arrow direction have above-average values.'), interp: t(`Menurut ${citeT('mathai22')}, komponen dengan nilai eigen > 1 layak dipertahankan; hal ini berarti bila PC1 dan PC2 menjelaskan lebih dari 70% keragaman, biplot cukup mewakili pola data.`, `According to ${citeT('mathai22')}, components with eigenvalue > 1 are worth retaining; this means if PC1 and PC2 explain over 70% of variance, the biplot represents the data well.`), concl: t('Gunakan pembagian kuadran untuk menyusun tipologi plot.', 'Use quadrants to build a plot typology.'), refs: ['legendre12', 'mathai22'], ex: () => '' }]; };
-function renderLearn() {
-  $('#lIntro').innerHTML = t('Setiap metode disajikan berurutan: asal-usul rumus, fungsi, rumus, contoh data, cara membaca grafik, interpretasi, dan kesimpulan. Label <span class="src z">Zotero</span> menandai rujukan yang ada di pustaka Zotero pengguna.', 'Each method follows the same order: origin, purpose, formula, worked example, chart reading, interpretation and conclusion. <span class="src z">Zotero</span> marks references in the user’s Zotero library.');
+function buildLearnCards() {
+  if ($('#lIntro')) $('#lIntro').innerHTML = t('Setiap metode disajikan berurutan: asal-usul rumus, fungsi, rumus, contoh data, cara membaca grafik, interpretasi, dan kesimpulan. Label <span class="src z">Zotero</span> menandai rujukan yang ada di pustaka Zotero pengguna.', 'Each method follows the same order: origin, purpose, formula, worked example, chart reading, interpretation and conclusion. <span class="src z">Zotero</span> marks references in the user’s Zotero library.');
   if ($('#lcards').dataset.done) return;
   USED = new Set(); const L_ = LEARN(); let lastG = '';
-  $('#lcat').innerHTML = L_.map(x => { const head = x.g !== lastG ? `<div class="cgh">${x.g}</div>` : ''; lastG = x.g; return head + `<button class="ct" data-goto="L-${x.id}" data-txt="${esc((x.title + ' ' + x.purpose).toLowerCase())}"><small><span class="ms" style="font-size:16px;vertical-align:-3px">${x.ic}</span> ${x.g}</small><h3>${x.title}</h3><span class="fx">${x.fx}</span><span>${x.purpose}</span></button>`; }).join('');
+  if ($('#lcat')) $('#lcat').innerHTML = L_.map(x => { const head = x.g !== lastG ? `<div class="cgh">${x.g}</div>` : ''; lastG = x.g; return head + `<button class="ct" data-goto="L-${x.id}" data-txt="${esc((x.title + ' ' + x.purpose).toLowerCase())}"><small><span class="ms" style="font-size:16px;vertical-align:-3px">${x.ic}</span> ${x.g}</small><h3>${x.title}</h3><span class="fx">${x.fx}</span><span>${x.purpose}</span></button>`; }).join('');
   $('#lcards').innerHTML = L_.map((x, i) => { USED = new Set(x.refs); const ex = x.ex(); return `<section class="lx" id="L-${x.id}" data-txt="${esc((x.title + ' ' + x.purpose).toLowerCase())}"><div class="sech"><span class="no">${i + 1}</span><h2>${x.title}</h2></div><div class="secb"><h4>${t('Asal-usul', 'Origin')}</h4><p>${x.origin}</p><h4>${t('Fungsi', 'Purpose')}</h4><p>${x.purpose}</p><h4>${t('Rumus', 'Formula')}</h4>${x.formula.map(f => `<div class="formula">${LANG === 'en' ? f.replace('jumlah spesies berbeda', 'number of distinct species').replace(/JK<sub>sisa<\/sub>/g, 'SS<sub>res</sub>').replace(/JK<sub>total<\/sub>/g, 'SS<sub>total</sub>').replace(/KT<sub>antar<\/sub>/g, 'MS<sub>between</sub>').replace(/KT<sub>dalam<\/sub>/g, 'MS<sub>within</sub>').replace(/JK<sub>antar<\/sub>/g, 'SS<sub>between</sub>').replace('% varians', '% variance').replace('INP =', 'IVI =').replace(/KR/g, 'RD').replace(/FR/g, 'RF').replace(/DR/g, 'RDo') : f}</div>`).join('')}<dl>${x.sym.map(s => `<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join('')}</dl>${ex ? `<h4>${t('Contoh data', 'Worked example')}</h4><div class="tbl" style="margin:6px 0 10px"><div class="tblw">${ex}</div></div>` : ''}<h4>${t('Cara membaca grafik', 'How to read the chart')}</h4><p class="rd">${x.read}</p><h4>${t('Interpretasi', 'Interpretation')}</h4><p class="rd">${x.interp}</p>${concl(x.conclusion || x.concl)}<h4>${t('Referensi', 'References')}</h4><div class="dapus">${x.refs.map(k => refLine(k).replace(`id="R-${k}"`, '')).join('')}</div></div></section>`; }).join('');
   $$('#lcat .ct').forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.goto); el?.scrollIntoView({ behavior: 'smooth' }); });
-  $('#lq').oninput = e => { const q = e.target.value.toLowerCase(); $$('#lcards .lx, #lcat .ct').forEach(c => c.hidden = q && !c.dataset.txt.includes(q)); };
   $('#lcards').dataset.done = 1;
 }
 document.addEventListener('click', e => { const c = e.target.closest('#lcards [data-cite]'); if (!c) return; const box = c.closest('.lx').querySelector('.dapus'); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
@@ -2130,9 +2396,9 @@ document.addEventListener('click', e => {
 });
 
 // ===== mulai =====
-document.addEventListener('click', e => { if (!e.target.closest('[data-theme-t]')) return; const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('eb-theme', r.dataset.theme); } catch (er) { } });
+document.addEventListener('click', e => { if (!e.target.closest('[data-theme-t]')) return; const r = document.documentElement; r.classList.add('theme-anim'); clearTimeout(r._ta); r._ta = setTimeout(() => r.classList.remove('theme-anim'), 450); const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('eb-theme', r.dataset.theme); } catch (er) { } });
 { let th = null; try { th = localStorage.getItem('eb-theme'); } catch (e) { } document.documentElement.dataset.theme = th || 'light'; }
-(() => { const R = mulberry(7); let s = ''; for (let i = 0; i < 46; i++) { const x = 30 + R() * 360, y = 30 + R() * 360, c = x < 58 && y < 58 ? '#9a5b1c' : x < 115 && y < 115 ? '#4d4d4d' : x < 210 && y < 210 ? '#b08968' : '#2f6b4f'; s += `<rect x="${x}" y="${y}" width="${4 + R() * 5}" height="${4 + R() * 5}" fill="${c}"/>`; } $('#dots').innerHTML = s; })();
+(() => { const R = mulberry(7); let s = ''; for (let i = 0; i < 46; i++) { const x = 30 + R() * 360, y = 30 + R() * 360, c = x < 58 && y < 58 ? '#9a5b1c' : x < 115 && y < 115 ? '#4d4d4d' : x < 210 && y < 210 ? '#b08968' : '#3f6f3a'; s += `<rect x="${x}" y="${y}" width="${4 + R() * 5}" height="${4 + R() * 5}" fill="${c}"/>`; } if ($('#dots')) $('#dots').innerHTML = s; })();
 applyLang();
 function blankSheet() { const H = 'ABCDEFGHIJ'.split('').map(c => t('Kolom ', 'Column ') + c); loadTable([H, ...Array.from({ length: 40 }, () => H.map(() => ''))], t('Lembar kosong', 'Blank sheet')); S.types = S.hdr.map(() => 'text'); }
 const noData = () => !S.rows.some(r => r.v.some(v => v !== ''));
@@ -2142,4 +2408,111 @@ blankSheet();
 { const Q = new URLSearchParams(location.search); if (Q.get('demo') === '1') { const sd = makeSample(); loadTable([sd.hdr, ...sd.rows], sd.name, true); } if (Q.get('an')) SX.a = Q.get('an'); if (Q.get('level')) SX.level = Q.get('level'); if (Q.get('mapview')) S.mapView = Q.get('mapview'); if (Q.get('lang')) { LANG = Q.get('lang'); applyLang(); } if (Q.get('theme')) document.documentElement.dataset.theme = Q.get('theme'); }
 show(location.hash.slice(1) || 'landing');
 { const n = new URLSearchParams(location.search).get('toed'); if (n != null) setTimeout(() => { go('analisis'); setTimeout(() => { const f = document.querySelectorAll('#pg-analisis .fig')[+n || 0]; if (f) sendToEditor(f); }, 900); }, 600); }
+document.addEventListener('click', e => { if (e.target.closest('[data-theme-t]') && ED.frame) setTimeout(plootsSkin, 30); });
+// ===== Dock bagian: navigasi cepat antar-section bernomor di setiap halaman =====
+var DOCK = { io: null, mo: null, t: 0 };
+function buildDock() {
+  let dk = document.getElementById('secDock'); if (!dk) { dk = document.createElement('nav'); dk.id = 'secDock'; dk.setAttribute('aria-label', t('Navigasi bagian', 'Section navigation')); document.body.appendChild(dk); }
+  const pg = document.querySelector('.page.on'), secs = pg ? [...pg.querySelectorAll('.sec[id]')].filter(s => s.offsetParent) : [];
+  if (secs.length < 2 || curPage === 'peta' || curPage === 'editor') { dk.hidden = true; DOCK.io?.disconnect(); return; }
+  dk.hidden = false;
+  dk.innerHTML = `<div class="dk-h" title="${t('Bagian', 'Sections')}"><span class="ms">toc</span></div>` + secs.map(s => { const no = s.querySelector('.sech .no')?.textContent.trim() || '', h = s.querySelector('.sech h2')?.textContent.trim() || ''; return `<button data-dk="${s.id}"><span class="n">${esc(no)}</span><span class="l">${esc(h)}</span></button>`; }).join('') + `<button class="dk-top" data-dktop title="${t('Ke atas', 'Back to top')}"><span class="ms">vertical_align_top</span></button>`;
+  DOCK.io?.disconnect();
+  DOCK.io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { dk.querySelectorAll('[data-dk]').forEach(b => b.classList.toggle('on', b.dataset.dk === e.target.id)); } }); }, { rootMargin: '-35% 0px -55% 0px' });
+  secs.forEach(s => DOCK.io.observe(s));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('#secDock [data-dk]'); if (b) { document.querySelector('.page.on #' + CSS.escape(b.dataset.dk))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (e.target.closest('#secDock [data-dktop]')) window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+DOCK.mo = new MutationObserver(() => { clearTimeout(DOCK.t); DOCK.t = setTimeout(buildDock, 120); });
+document.querySelectorAll('.page').forEach(p => DOCK.mo.observe(p, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }));
+setTimeout(buildDock, 300);
+// Intro logo: tampil sekali per sesi peramban; dilewati dengan ?nointro atau klik
+{ const el = document.getElementById('intro'); let seen = false; try { seen = sessionStorage.getItem('eb-intro') === '1'; sessionStorage.setItem('eb-intro', '1'); } catch (e) { }
+  if (el) { if (seen || new URLSearchParams(location.search).has('nointro')) el.remove(); else { el.addEventListener('click', () => el.remove()); el.addEventListener('animationend', e => { if (e.animationName === 'inOut') el.remove(); }); } } }
+// ===== Pusat pembelajaran: katalog bergaya kursus (filter kiri, kartu bersampul, halaman materi) =====
+var LMETA = {
+  richness: ['dasar', 'indeks'], shannon: ['dasar', 'indeks'], simpson: ['dasar', 'indeks'], pielou: ['dasar', 'indeks'], margalef: ['dasar', 'indeks'], bergerparker: ['dasar', 'indeks'],
+  inp: ['dasar', 'indeks'], sorensen: ['menengah', 'indeks'], braycurtis: ['menengah', 'indeks'], specaccum: ['menengah', 'kurva'], rarefaksi: ['lanjut', 'kurva'],
+  korelasi: ['menengah', 'uji'], regresi: ['menengah', 'uji'], anova: ['menengah', 'uji'], pca: ['lanjut', 'ordinasi']
+};
+var LV = () => ({ dasar: t('Dasar', 'Basic'), menengah: t('Menengah', 'Intermediate'), lanjut: t('Lanjut', 'Advanced') });
+var LJ = () => ({ indeks: t('Indeks', 'Index'), kurva: t('Kurva', 'Curve'), uji: t('Uji statistik', 'Statistical test'), ordinasi: t('Ordinasi', 'Ordination') });
+var LST8 = { q: '', g: new Set(), lv: new Set(), j: new Set(), sort: 'urut', open: null };
+// Sampul: tiap kelompok punya rona hijau berbeda dan motif sendiri (daun, kontur, titik, batang)
+var LCOV = [['#2f5a2b', '#5d8f45'], ['#24493f', '#3f7a64'], ['#3b4a24', '#748a3a'], ['#2a3f2c', '#4f6f4a'], ['#3a5a3f', '#86a86a']];
+function lCover(x, gi) {
+  const [a, b] = LCOV[gi % LCOV.length], id = 'lc' + x.id, R = mulberry(x.id.length * 97 + gi * 13); let mot = '';
+  if (gi % 4 === 0) for (let i = 0; i < 7; i++) { const cx = 200 + R() * 160, cy = 10 + R() * 140, r = 16 + R() * 26, rot = R() * 360; mot += `<path d="M${cx - r} ${cy}C${cx - r} ${cy - r} ${cx} ${cy - r * 1.2} ${cx + r} ${cy - r}C${cx + r} ${cy} ${cx} ${cy + r * .9} ${cx - r} ${cy}Z" transform="rotate(${rot} ${cx} ${cy})" fill="#fff" opacity="${.05 + R() * .08}"/>`; }
+  else if (gi % 4 === 1) for (let i = 0; i < 9; i++) mot += `<ellipse cx="${300}" cy="${150}" rx="${30 + i * 22}" ry="${18 + i * 14}" fill="none" stroke="#fff" stroke-opacity="${.06 + (i % 3) * .03}" stroke-width="1.2"/>`;
+  else if (gi % 4 === 2) for (let i = 0; i < 70; i++) mot += `<circle cx="${190 + R() * 200}" cy="${R() * 160}" r="${1 + R() * 3.2}" fill="#fff" opacity="${.08 + R() * .15}"/>`;
+  else for (let i = 0; i < 12; i++) { const h = 20 + R() * 110; mot += `<rect x="${200 + i * 15}" y="${160 - h}" width="9" height="${h}" fill="#fff" opacity="${.06 + R() * .08}"/>`; }
+  return `<svg class="lcov" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="160" fill="url(#${id})"/>${mot}</svg>`;
+}
+var lYear = x => { const m = String(x.origin).replace(/<[^>]+>/g, ' ').match(/\b(1[89]\d\d|20[0-2]\d)\b/); return m ? m[1] : ''; };
+var lMin = x => Math.max(4, Math.round(String(x.origin + x.purpose + x.read + x.interp).replace(/<[^>]+>/g, '').split(/\s+/).length / 55) + 3);
+function renderLearn() {
+  if (!LST8) return;
+  if (!$('#lcards').dataset.done) buildLearnCards();
+  if (typeof pendingAnchor === 'string' && pendingAnchor.startsWith('L-')) LST8.open = pendingAnchor.slice(2);
+  const L_ = LEARN(), groups = [...new Set(L_.map(x => x.g))], gi = g => groups.indexOf(g);
+  const box = (key, title, opts) => `<details class="lf" open><summary>${title}<span class="ms">expand_more</span></summary>${opts.map(([v, lab, n]) => `<label><input type="checkbox" data-lf="${key}" value="${esc(v)}" ${LST8[key].has(v) ? 'checked' : ''}><span>${lab}</span><em>${n}</em></label>`).join('')}</details>`;
+  const cnt = f => L_.filter(f).length;
+  $('#lfil').innerHTML = `<div class="lfh"><span class="ms">tune</span>${t('Saring materi', 'Filter')}<button class="lclr" data-lclr>${t('Atur ulang', 'Reset')}</button></div>`
+    + box('g', t('Kelompok', 'Topic'), groups.map(g => [g, g, cnt(x => x.g === g)]))
+    + box('lv', t('Tingkat', 'Level'), Object.entries(LV()).map(([k, v]) => [k, v, cnt(x => LMETA[x.id]?.[0] === k)]))
+    + box('j', t('Jenis metode', 'Method type'), Object.entries(LJ()).map(([k, v]) => [k, v, cnt(x => LMETA[x.id]?.[1] === k)]));
+  const q = LST8.q.toLowerCase();
+  let list = L_.map((x, i) => ({ x, i })).filter(({ x }) => (!q || (x.title + ' ' + x.purpose + ' ' + x.g + ' ' + x.fx).toLowerCase().includes(q)) && (!LST8.g.size || LST8.g.has(x.g)) && (!LST8.lv.size || LST8.lv.has(LMETA[x.id]?.[0])) && (!LST8.j.size || LST8.j.has(LMETA[x.id]?.[1])));
+  if (LST8.sort === 'tahun') list.sort((a, b) => (+lYear(a.x) || 9999) - (+lYear(b.x) || 9999)); else if (LST8.sort === 'az') list.sort((a, b) => a.x.title.localeCompare(b.x.title));
+  $('#lbar').innerHTML = `<b>${list.length}</b>&nbsp;${t('materi', 'lessons')}<span class="sp"></span><label class="lsort">${t('Urutkan', 'Sort')} <select id="lsort"><option value="urut" ${LST8.sort === 'urut' ? 'selected' : ''}>${t('Urutan kurikulum', 'Curriculum order')}</option><option value="tahun" ${LST8.sort === 'tahun' ? 'selected' : ''}>${t('Tahun rumus', 'Year of formula')}</option><option value="az" ${LST8.sort === 'az' ? 'selected' : ''}>A–Z</option></select></label>`;
+  $('#lgrid').innerHTML = list.length ? list.map(({ x, i }) => { const [lv, j] = LMETA[x.id] || ['dasar', 'indeks'], y = lYear(x); return `<article class="lcard" data-lopen="${x.id}" tabindex="0">
+    <div class="lcv">${lCover(x, gi(x.g))}<span class="lno">${String(i + 1).padStart(2, '0')}</span><span class="ltag">${LV()[lv]}</span><div class="lfx">${x.fx}</div></div>
+    <div class="lcb"><div class="lico"><span class="ms">${x.ic}</span></div><h3>${x.title}</h3>
+      <ul class="lmeta"><li><span class="ms">category</span>${x.g}</li><li><span class="ms">functions</span>${LJ()[j]}</li>${y ? `<li><span class="ms">history_edu</span>${t('Rumus sejak', 'Formula since')} ${y}</li>` : ''}<li><span class="ms">schedule</span>${lMin(x)} ${t('menit baca', 'min read')}</li></ul>
+      <button class="lgo">${t('Pelajari materi', 'Start lesson')}<span class="ms">arrow_forward</span></button></div></article>`; }).join('')
+    : `<div class="lnone"><span class="ms">search_off</span>${t('Tidak ada materi yang cocok dengan pencarian atau saringan.', 'No lesson matches the search or filters.')}</div>`;
+  const open = LST8.open; $('#lbody').hidden = !!open; $('.lrhero').hidden = !!open; $('#ldet').hidden = !open;
+  if (open) {
+    const k = L_.findIndex(x => x.id === open), x = L_[k], pv = L_[k - 1], nx = L_[k + 1];
+    $$('#lcards .lx').forEach(s => s.hidden = s.id !== 'L-' + open);
+    $('#ldnav').innerHTML = `<button class="btn" data-lback><span class="ms">arrow_back</span>${t('Katalog', 'Catalogue')}</button><span class="crumb">${x.g} <span class="ms">chevron_right</span> <b>${x.title}</b></span><span class="sp"></span>${pv ? `<button class="btn sm" data-lopen="${pv.id}"><span class="ms">chevron_left</span>${t('Sebelumnya', 'Previous')}</button>` : ''}${nx ? `<button class="btn sm p" data-lopen="${nx.id}">${t('Berikutnya', 'Next')}<span class="ms">chevron_right</span></button>` : ''}`;
+  }
+  $('#lq').value = LST8.q; $('#lq').oninput = e => { LST8.q = e.target.value; renderLearn(); $('#lq').focus(); };
+  $('#lsort').onchange = e => { LST8.sort = e.target.value; renderLearn(); };
+}
+document.addEventListener('change', e => { const c = e.target.closest('[data-lf]'); if (!c) return; const s = LST8[c.dataset.lf]; c.checked ? s.add(c.value) : s.delete(c.value); renderLearn(); });
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-lclr]')) { LST8.g.clear(); LST8.lv.clear(); LST8.j.clear(); LST8.q = ''; renderLearn(); return; }
+  const o = e.target.closest('[data-lopen]'); if (o && curPage === 'belajar') { LST8.open = o.dataset.lopen; renderLearn(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (e.target.closest('[data-lback]')) { LST8.open = null; renderLearn(); window.scrollTo({ top: 0 }); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches?.('.lcard')) e.target.click(); });
+if (curPage === 'belajar') renderLearn();
+// ===== Set ikon EcoBiometrics (SVG buatan sendiri, garis 1,7 px, aksen oker) =====
+var EBI = {
+  menu: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path class="a" d="M14 20.5c0-4 2.6-6.6 6.5-6.6 0 4-2.6 6.6-6.5 6.6Z"/>',
+  data: '<rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M3.5 14.5h17M9.5 9v11"/><rect class="a" x="12" y="10.8" width="6" height="2.2" rx="1" stroke="none"/>',
+  analisis: '<path d="M12 21v-6.5"/><path d="M12 14.5c-4.4 0-7-2.4-7-5.6C5 5.6 8.1 3 12 3s7 2.6 7 5.9c0 3.2-2.6 5.6-7 5.6Z"/><path class="a" d="M9 11.5V9.8M12 11.5V7.5M15 11.5V8.6" stroke-width="2.2"/><path d="M8 21h8"/>',
+  eksplorasi: '<path d="M2.8 19.5 9 9.5l3.6 5.4 2.6-3.4 6 8Z"/><path d="M6.6 13.4c2.2-.8 3.6.6 5.6.1"/><circle class="a" cx="17.5" cy="5.5" r="2.2" stroke="none"/>',
+  statistik: '<path d="M3.5 20.5h17M3.5 20.5V3.5"/><path d="M5.5 18.5c2.6 0 3.2-11 7-11s4.4 11 7 11"/><path class="a" d="M12.5 7.5v11" stroke-dasharray="1.6 1.8"/>',
+  komunitas: '<path d="M4 15c0-5 3.3-8.5 8.3-8.5 0 5-3.3 8.5-8.3 8.5Z"/><path d="M20 15c0-5-3.3-8.5-8.3-8.5 0 5 3.3 8.5 8.3 8.5Z"/><path class="a" d="M12 20.5c-2.6 0-4.3-1.8-4.3-4.4 2.6 0 4.3 1.8 4.3 4.4Zm0 0c2.6 0 4.3-1.8 4.3-4.4-2.6 0-4.3 1.8-4.3 4.4Z" stroke="none"/>',
+  peta: '<path d="M3.5 6.5 9 4.5l6 2 5.5-2v13l-5.5 2-6-2-5.5 2Z"/><path d="M9 4.5v13M15 6.5v13"/><path class="a" d="M15 13.6c-1.6-1.6-2.4-2.8-2.4-3.8a2.4 2.4 0 0 1 4.8 0c0 1-.8 2.2-2.4 3.8Z" stroke="none"/>',
+  editor: '<path d="M4 20.5h16"/><path d="M6 17V12M10 17V9M14 17v-3"/><path class="a" d="m14.8 11.6 5-5a1.5 1.5 0 0 0-2.1-2.1l-5 5-.6 2.7Z" stroke="none"/>',
+  belajar: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5V20"/><path class="a" d="M15 13.5c0-2.6 1.6-4.3 4-4.3 0 2.6-1.6 4.3-4 4.3Z" stroke="none"/>',
+  cari: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path class="a" d="M8 10.5a2.5 2.5 0 0 1 2.5-2.5" stroke-width="2"/>',
+  layer: '<path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path class="a" d="m3.5 16 8.5 4.5 8.5-4.5" stroke-width="2"/>',
+  katalog: '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 8.5h8M8 12h8M8 15.5h4.5"/><circle class="a" cx="17" cy="16.5" r="2" stroke="none"/>',
+  impor: '<path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5Z"/><path d="M14 3.5v5h5"/><path class="a" d="M12 11v6m-2.6-2.6L12 17l2.6-2.6" stroke-width="2"/>',
+  analisa: '<path d="M3.5 20.5h17"/><rect x="5" y="12" width="3.2" height="6" rx="1"/><rect x="10.4" y="8" width="3.2" height="10" rx="1"/><rect class="a" x="15.8" y="4.5" width="3.2" height="13.5" rx="1" stroke="none"/>',
+};
+function ebIcon(n, cls) { const p = EBI[n]; return p ? `<svg class="ebi ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>` : ''; }
+// Sidebar: ganti ikon font dengan ikon SVG
+document.querySelectorAll('.side .nl').forEach(a => { const n = a.dataset.go, ms = a.querySelector('.ms'); if (ms && EBI[n]) ms.outerHTML = ebIcon(n); });
+// Kartu menu dan tab panel peta dirender ulang secara dinamis: ganti ikon setelah render
+var EBMAP = { dashboard: 'menu', table_chart: 'data', forest: 'analisis', landscape: 'eksplorasi', query_stats: 'statistik', eco: 'komunitas', map: 'peta', design_services: 'editor', menu_book: 'belajar', search: 'cari', layers: 'layer', stacks: 'layer', library_add: 'katalog', upload_file: 'impor', analytics: 'analisa', insights: 'analisa', monitoring: 'analisa' };
+function ebSwapIcons(root) { (root || document).querySelectorAll('#mods .ms, .wpt .ms, .mgrid .ms').forEach(s => { const n = EBMAP[s.textContent.trim()]; if (n && EBI[n]) s.outerHTML = ebIcon(n); }); }
+new MutationObserver(() => requestAnimationFrame(() => ebSwapIcons())).observe(document.querySelector('.main'), { childList: true, subtree: true });
+ebSwapIcons();
 </script>
