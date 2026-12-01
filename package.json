@@ -8,7 +8,7 @@
   "build": {
     "appId": "org.biomet.indeks",
     "productName": "Biomet Indeks",
-    "files": ["main.js", "index.html", "css/**/*", "js/**/*", "vendor/**/*", "samples/**/*"],
+    "files": ["main.js", "index.html", "*.jpg", "legacy/**/*", "vendor/**/*", "samples/**/*"],
     "directories": { "output": "dist" },
     "win": { "target": ["nsis", "portable"] }
   },
