@@ -16,6 +16,9 @@
 ![GitHub Pages](https://img.shields.io/badge/Hosting-GitHub_Pages-222?logo=github&logoColor=white)
 ![Bahasa](https://img.shields.io/badge/Bahasa-ID_%7C_EN-5a3d2b)
 ![License](https://img.shields.io/badge/License-MIT-blue)
+![Vercel](https://img.shields.io/badge/Live-Vercel-000?logo=vercel&logoColor=white)
+
+**🔗 Aplikasi: [ecobiometrics.vercel.app](https://ecobiometrics.vercel.app)**
 
 </div>
 
@@ -126,7 +129,7 @@ Tabel tanpa kolom spesies tetap dapat dianalisis; tingkat pertumbuhan dipakai se
 
 Shannon (1948), Simpson (1949), Pielou (1966), Margalef (1958), Berger dan Parker (1970), Hill (1973), Curtis dan McIntosh (1951), Mueller-Dombois dan Ellenberg (1974), Sørensen (1948), Bray dan Curtis (1957), Hurlbert (1971), Chao (1984), Gotelli dan Colwell (2001), Magurran (2004), Legendre dan Legendre (2012), Montgomery dan Runger (2018). Rujukan lengkap dengan DOI tersedia di katalog metode dalam aplikasi.
 
-## Hosting di GitHub Pages
+## Hosting
 
 ```bash
 git add .
@@ -134,7 +137,7 @@ git commit -m "EcoBiometrics"
 git push origin main
 ```
 
-Lalu aktifkan **Settings → Pages → Deploy from a branch → main / root**. Aplikasi tidak memerlukan Vercel atau server lain.
+Aplikasi dihosting di Vercel ([ecobiometrics.vercel.app](https://ecobiometrics.vercel.app)) dan otomatis ter-deploy setiap ada push ke `main`. Karena aplikasinya statis, GitHub Pages juga dapat dipakai.
 
 ## Materi presentasi
 
