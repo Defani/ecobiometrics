@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Jika memakai perangkat lunak ini, mohon kutip sebagai berikut."
+title: "EcoBiometrics: Aplikasi analisis vegetasi untuk indeks keanekaragaman dan grafik kualitas publikasi"
+type: software
+version: "2.0"
+date-released: 2026-12-01
+license: MIT
+repository-code: "https://github.com/Defani/ecobiometrics"
+url: "https://ecobiometrics.vercel.app"
+authors:
+  - family-names: Ismail
+    given-names: Agus Yadi
+  - family-names: Alfitriansyah
+    given-names: Defani Arman
