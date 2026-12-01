@@ -422,6 +422,89 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--acce
 }
 @media (max-width:560px){.para,.desc p,.lx p,.lsec p{text-align:left}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* WebGIS ala GFW: peta layar penuh, rel kategori, panel layer, kartu legenda, kontrol kanan bawah, bilah koordinat */
+.gmap{position:relative;height:calc(100vh - var(--top) - 45px - env(safe-area-inset-top,0px));min-height:520px;overflow:hidden;background:#d8ddd4}
+.gmap #map{position:absolute;inset:0;height:auto}
+.grail{position:absolute;left:0;top:0;bottom:28px;width:72px;z-index:6;background:#fff;border-right:1px solid #dcdcd6;display:flex;flex-direction:column;overflow-y:auto}
+.grail button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:0;border-bottom:1px solid #ececec;background:#fff;color:#555;cursor:pointer;font:500 9.5px/1.2 var(--f);text-transform:uppercase;letter-spacing:.03em}
+.grail button .ms{font-size:24px;color:#333}
+.grail button:hover,.grail button:hover .ms{color:var(--acc-tx)}
+.grail button.on{background:#f3f6ea;color:#333;box-shadow:inset 4px 0 0 var(--accent)}
+.grail button.on .ms{color:var(--acc-tx)}
+.grail button i{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--accent);color:#fff;font:700 10px var(--f);font-style:normal}
+.gcat{position:absolute;left:72px;top:0;bottom:28px;width:330px;z-index:5;background:#fff;color:#333;border-right:1px solid #dcdcd6;display:flex;flex-direction:column;box-shadow:4px 0 14px rgba(0,0,0,.12)}
+.gcat header{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid #e6e6e6}
+.gcat header h3{font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;flex:1}
+.gcat header button{border:0;background:none;cursor:pointer;color:#666}
+.gcat .bd{overflow-y:auto;padding:6px 0}
+.gcat .sub2{font:600 11px var(--f);text-transform:uppercase;letter-spacing:.06em;color:#888;padding:12px 16px 4px}
+.grow{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;padding:10px 16px;border-bottom:1px solid #f0f0f0}
+.grow .nm{font-size:13.5px;font-weight:500;line-height:1.3}
+.grow .nm small{display:block;font-size:11px;font-weight:400;color:#888}
+.grow .lk{grid-column:1/-1}
+.grow .lk input{width:100%;height:26px;font-size:11.5px;border:1px solid #ddd;padding:0 6px;background:#fafafa;color:#333}
+.grow .err{grid-column:1/-1;font-size:11px;color:#b3261e}
+.ginfo{border:0;background:none;cursor:pointer;color:#888;padding:2px}
+.ginfo:hover{color:var(--acc-tx)}
+.sw2{position:relative;width:34px;height:18px;flex:none}
+.sw2 input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;z-index:1}
+.sw2 span{position:absolute;inset:0;background:#ccc;border-radius:9px;transition:background .15s}
+.sw2 span::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
+.sw2 input:checked+span{background:var(--accent)}
+.sw2 input:checked+span::after{left:18px}
+.sw2 input:disabled+span{opacity:.4}
+.sw2 input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.gadd{display:flex;flex-direction:column;gap:6px;padding:12px 16px}
+.gadd input{height:30px;border:1px solid #ccc;padding:0 8px;font-size:12.5px;color:#333;background:#fff}
+.gnote{font-size:11.5px;color:#888;padding:10px 16px;line-height:1.5}
+.glegend{position:absolute;left:90px;top:16px;z-index:4;width:320px;max-height:calc(100% - 70px);display:flex;flex-direction:column;background:#fff;color:#333;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.gcat:not([hidden])~.glegend{left:418px}
+.glt{display:flex;border-bottom:1px solid #e6e6e6;flex:none}
+.glt button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border:0;background:#f4f4f4;cursor:pointer;font:500 12.5px var(--f);text-transform:uppercase;letter-spacing:.04em;color:#666}
+.glt button.on{background:#fff;color:#333;box-shadow:inset 0 -3px 0 var(--accent)}
+.glb{overflow-y:auto}
+.lcard{border-bottom:1px solid #e6e6e6}
+.lcard .lh{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#fff}
+.lcard .lh b{flex:1;font-size:13px;font-weight:600;line-height:1.25}
+.lcard .lh b small{display:block;font-size:10.5px;font-weight:400;color:#888}
+.lcard .lh button{border:0;background:none;cursor:pointer;color:#555;padding:2px;display:grid;place-items:center}
+.lcard .lh button:hover{color:var(--acc-tx)}
+.lcard .lh button:disabled{opacity:.25;cursor:default}
+.lcard .lh .ms{font-size:18px}
+.lcard .lb{padding:2px 12px 10px 12px;font-size:12px;color:#555;display:flex;flex-direction:column;gap:6px}
+.lcard .lb .row{display:flex;align-items:center;gap:8px}
+.lcard .lb input[type=range]{flex:1}
+.lcard .lb select{height:26px;font-size:12px;border:1px solid #ccc;background:#fff;color:#333}
+.lcard .lgi{display:flex;align-items:center;gap:8px}
+.lcard .lgi i{width:12px;height:12px;flex:none;border:1px solid rgba(0,0,0,.2)}
+.lcard .lgi i.c{border-radius:50%}
+.lcard.off .lh b{color:#aaa}
+.gfoot{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#333;color:#fff;font:500 11px var(--f);text-transform:uppercase;letter-spacing:.05em;flex:none}
+.gfoot button{border:0;background:none;color:#fff;cursor:pointer;display:flex;align-items:center;gap:4px;font:inherit}
+.gana{padding:12px 14px;font-size:12.5px;line-height:1.6}
+.gana h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#888;margin:10px 0 4px}
+.gana h4:first-child{margin-top:0}
+.gana .big{font-size:28px;font-weight:300;color:#333;line-height:1.1}
+.gbarc{display:flex;height:8px;background:#eee;margin:3px 0 1px}
+.gbarc i{display:block;height:100%}
+.gana .rw{display:flex;justify-content:space-between;gap:8px}
+.gctl{position:absolute;right:14px;bottom:44px;z-index:4;display:flex;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.3)}
+.gctl button{display:grid;place-items:center;width:36px;height:36px;border:0;background:#fff;color:#333;cursor:pointer}
+.gctl button+button{border-left:1px solid #e6e6e6}
+.gctl button:hover,.gctl button.on{color:var(--acc-tx);background:#f3f6ea}
+.gbase{position:absolute;right:14px;bottom:88px;z-index:5;width:320px;background:#fff;color:#333;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.gbase header{padding:10px 12px;font:600 11.5px var(--f);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid #eee}
+.gbase .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px}
+.bcard{display:flex;flex-direction:column;gap:4px;border:0;background:none;cursor:pointer;font:500 11px var(--f);color:#444;text-align:left;padding:0}
+.bcard span.th{height:52px;border:2px solid transparent;outline:1px solid #ddd}
+.bcard.on span.th{border-color:var(--accent);outline-color:var(--accent)}
+.gbase .opts{border-top:1px solid #eee;padding:8px 12px 12px;display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.gbase .opts label{display:flex;align-items:center;gap:10px}
+.gbar{position:absolute;left:0;right:0;bottom:0;height:28px;z-index:6;display:flex;align-items:center;gap:16px;padding:0 12px 0 84px;background:rgba(255,255,255,.95);border-top:1px solid #ddd;font:11.5px var(--mono);color:#444}
+.gbar #attr{position:static;background:none;font:11px var(--f);color:#666;padding:0}
+.gmap .maplibregl-ctrl-bottom-left{left:84px;bottom:30px}
+.gmap .mapwarn{bottom:44px}
+@media (max-width:1000px){.gcat{width:calc(100% - 72px)}.glegend{left:84px;width:calc(100% - 100px);max-height:45%;top:10px}.gcat:not([hidden])~.glegend{display:none}.gbase{width:calc(100% - 28px)}}
 </style>
 <header class="top">
   <button class="logo" data-go="landing" aria-label="EcoBiometrics"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41V22Q7 7 22 7H41V26Q41 41 26 41Z" fill="#fff"/><rect x="7" y="21" width="20" height="20" fill="#5a3d2b"/><rect x="7" y="30" width="11" height="11" fill="#fff"/><rect x="7" y="36" width="5" height="5" fill="#5a3d2b"/><path d="M27 21L37.5 10.5" stroke="#5a3d2b" stroke-width="3" stroke-linecap="square"/></svg><span class="wm"><small>Eco</small><span>Biometrics</span></span></button>
@@ -544,31 +627,18 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--acce
 </section>
 
 <section class="page" id="pg-peta">
-  <div class="sbar"><div class="wrap"><div class="tabs" id="mTabs"><button class="tab on" data-m="map" data-en="Interactive map">Peta interaktif</button><button class="tab" data-m="layout" data-en="Print layout">Tata letak cetak</button></div><span class="sp"></span></div></div>
+  <div class="sbar"><div class="wrap" style="max-width:none"><div class="tabs" id="mTabs"><button class="tab on" data-m="map" data-en="Interactive map">Peta interaktif</button><button class="tab" data-m="layout" data-en="Print layout">Tata letak cetak</button></div><span class="sp"></span><span class="hint" id="mapHint"></span></div></div>
+  <div class="gmap" id="mapView">
+    <div id="map"></div>
+    <nav class="grail" id="grail" aria-label="Kategori layer"></nav>
+    <div class="gcat" id="gcat" hidden></div>
+    <div class="glegend" id="glegend"></div>
+    <div class="gctl"><button id="mZin" title="Perbesar" aria-label="Perbesar"><span class="ms">add</span></button><button id="mZout" title="Perkecil" aria-label="Perkecil"><span class="ms">remove</span></button><button id="mFit" title="Paskan ke data" aria-label="Paskan"><span class="ms">fit_screen</span></button><button id="mTilt" title="Miringkan" aria-label="Miringkan"><span class="ms">3d_rotation</span></button><button id="mBase" title="Peta dasar" aria-label="Peta dasar"><span class="ms">layers</span></button></div>
+    <div class="gbase" id="gbase" hidden></div>
+    <div class="mapwarn" id="mapWarn" hidden></div>
+    <div class="gbar"><span id="gxy">–</span><span id="gzoom"></span><span class="sp"></span><span id="attr"></span></div>
+  </div>
   <div class="wrap" style="padding-top:18px">
-    <div class="mapl" id="mapView">
-      <aside class="mapside">
-        <div><h4 data-en="Basemap">Peta dasar</h4><div class="opt">
-          <label><input type="radio" name="base" value="osm" checked> OpenStreetMap</label>
-          <label><input type="radio" name="base" value="gsat"> <span data-en="Google Satellite">Google Satelit</span></label>
-          <label><input type="radio" name="base" value="esri"> Esri World Imagery</label>
-          <label><input type="radio" name="base" value="topo"> OpenTopoMap</label>
-          <label><input type="radio" name="base" value="none"> <span data-en="None">Tanpa peta dasar</span></label></div></div>
-        <div><h4 data-en="Terrain">Medan</h4><div class="opt">
-          <label><input type="checkbox" id="opt3d"> <span data-en="3D terrain">Medan 3D</span></label>
-          <label><input type="checkbox" id="optHs" checked> <span data-en="Hillshade">Bayangan lereng</span></label>
-          <label style="flex-direction:column;align-items:stretch"><span data-en="Vertical exaggeration">Pembesaran vertikal</span><input type="range" id="optEx" min="1" max="4" step=".5" value="1.5"></label></div></div>
-        <div><h4 data-en="Thematic layers">Layer tematik</h4><div class="opt" id="thLayers"></div>
-          <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px"><input class="in" id="lnkName" placeholder="Nama layer" data-en-ph="Layer name" style="height:28px;font-size:12px"><input class="in" id="lnkUrl" placeholder="https://…/MapServer, WMS, {z}/{x}/{y}, .geojson" style="height:28px;font-size:12px"><button class="btn sm p" id="lnkAdd" type="button"><span class="ms">add_link</span><span data-en="Add layer from link">Tambah layer dari tautan</span></button></div></div>
-        <div><h4 data-en="Points">Titik</h4><div class="opt">
-          <label style="flex-direction:column;align-items:stretch"><span data-en="Colour by">Warna menurut</span><select id="optColor" class="in"></select></label>
-          <label style="flex-direction:column;align-items:stretch"><span data-en="Point size">Ukuran titik</span><input type="range" id="optSize" min="3" max="12" value="6"></label></div></div>
-        <div id="mapStats"></div>
-      </aside>
-      <div id="map"><div class="maplegend" id="mapLegend"></div>
-        <div class="mapovl"><button id="mZin" aria-label="Perbesar"><span class="ms">add</span></button><button id="mZout" aria-label="Perkecil"><span class="ms">remove</span></button><button id="mFit" aria-label="Paskan"><span class="ms">fit_screen</span></button><button id="mTilt" aria-label="Miringkan"><span class="ms">3d_rotation</span></button></div>
-        <div class="mapwarn" id="mapWarn" hidden></div><div class="attr" id="attr"></div></div>
-    </div>
     <div class="lay" id="layView" hidden>
       <form id="layForm" onsubmit="return false">
         <label><span data-en="Map title">Judul peta</span><input class="in" id="lyTitle"></label>
@@ -1365,70 +1435,155 @@ function renderKom() {
     + concl(t(`Keragaman beta ${siteIn()} tergolong ${mBC > .7 ? 'tinggi' : mBC > .4 ? 'sedang' : 'rendah'} (Bray-Curtis ${fmt(mBC)}).`, `Beta diversity ${siteIn()} is ${mBC > .7 ? 'high' : mBC > .4 ? 'moderate' : 'low'} (Bray-Curtis ${fmt(mBC)}).`)) + '</div></section>';
   out.innerHTML = h + dapus(3);
 }
-// ===== peta interaktif =====
+// ===== WebGIS ala GFW =====
 let MAP = null, mapReady = false; const GEO = [];
-const BASES = { osm: { tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], attr: '© OpenStreetMap', max: 19 }, gsat: { tiles: ['https://mt0.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', 'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}'], attr: '© Google', max: 20 }, esri: { tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], attr: '© Esri, Maxar', max: 19 }, topo: { tiles: ['https://tile.opentopomap.org/{z}/{x}/{y}.png'], attr: '© OpenTopoMap (CC-BY-SA)', max: 17 } };
+const BASES = { osm: { n: 'OpenStreetMap', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], attr: '© OpenStreetMap', max: 19, th: 'linear-gradient(135deg,#f2efe9 0 40%,#cfe3b5 40% 60%,#aad3df 60%)' }, gsat: { n: t('Google Satelit', 'Google Satellite'), tiles: ['https://mt0.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', 'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}'], attr: '© Google', max: 20, th: 'linear-gradient(135deg,#2e4a22,#56703a 45%,#7a6a4a)' }, esri: { n: 'Esri Imagery', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], attr: '© Esri, Maxar', max: 19, th: 'linear-gradient(135deg,#3b5130,#6b7d4c 50%,#4c6070)' }, topo: { n: 'OpenTopoMap', tiles: ['https://tile.opentopomap.org/{z}/{x}/{y}.png'], attr: '© OpenTopoMap (CC-BY-SA)', max: 17, th: 'repeating-linear-gradient(160deg,#e9e4cf 0 6px,#d6cfae 6px 8px)' }, none: { n: t('Tanpa peta dasar', 'No basemap'), tiles: null, th: '#e6e9e3' } };
 const DEM = { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 14 };
-const TH = () => [['kh', t('Kawasan hutan (fungsi)', 'Forest estate (function)'), '#6F9A12'], ['kk', t('Kawasan konservasi', 'Conservation areas'), '#2f4f1f'], ['zn', t('Zonasi taman nasional', 'National park zoning'), '#c9a227'], ['tl', t('Tutupan lahan', 'Land cover'), '#b08968'], ['das', t('Batas DAS', 'Watershed boundary'), '#2a6fb4'], ['adm', t('Batas administrasi', 'Administrative boundary'), '#555555'], ['pip', 'PIPPIB', '#b3261e'], ['sg', t('Sungai', 'Rivers'), '#1f78b4']];
 const MPAL = ['#8ab31c', '#5a3d2b', '#4d4d4d', '#c9a227', '#b08968', '#2f4f1f', '#2a6fb4', '#777777'];
+const CATS = () => [['lapangan', 'park', t('Data lapangan', 'Field data')], ['kawasan', 'forest', t('Kawasan hutan', 'Forest estate')], ['konservasi', 'shield', t('Konservasi', 'Conservation')], ['tutupan', 'texture', t('Tutupan lahan', 'Land cover')], ['batas', 'border_outer', t('Batas wilayah', 'Boundaries')], ['tautan', 'add_link', t('Tautan saya', 'My links')]];
+const LYRS = [
+  { k: 'pts', cat: 'lapangan', n: ['Titik individu', 'Individual points'], c: '#8ab31c', kind: 'points' },
+  { k: 'kh', cat: 'kawasan', n: ['Kawasan hutan (KLHK)', 'Forest estate (KLHK)'], c: '#6F9A12', url: 'https://geoportal.menlhk.go.id/server/rest/services/SIGAP_AnalisisSpasial/kh/MapServer' },
+  { k: 'pkh', cat: 'kawasan', n: ['Penetapan kawasan hutan (KLHK)', 'Forest estate designation (KLHK)'], c: '#8ab31c', url: 'https://geoportal.menlhk.go.id/server/rest/services/SIGAP_Interaktif/Penetapan_Kawasan_Hutan/MapServer' },
+  { k: 'pip', cat: 'kawasan', n: ['PIPPIB (moratorium)', 'PIPPIB (moratorium)'], c: '#b3261e', url: '' },
+  { k: 'kk', cat: 'konservasi', n: ['Kawasan konservasi', 'Conservation areas'], c: '#2f4f1f', url: '' },
+  { k: 'zn', cat: 'konservasi', n: ['Zonasi taman nasional', 'National park zoning'], c: '#c9a227', url: '' },
+  { k: 'tl', cat: 'tutupan', n: ['Tutupan lahan', 'Land cover'], c: '#b08968', url: '' },
+  { k: 'das', cat: 'batas', n: ['Batas DAS', 'Watershed boundary'], c: '#2a6fb4', url: '' },
+  { k: 'adm', cat: 'batas', n: ['Batas administrasi', 'Administrative boundary'], c: '#555555', url: '' }];
+try { const sv = JSON.parse(localStorage.getItem('eb-layers') || '{}'); Object.entries(sv).forEach(([k, v]) => { const l = LYRS.find(x => x.k === k); if (l) l.url = v.url ?? v; else if (v && v.user) LYRS.push({ k, cat: 'tautan', n: [v.name, v.name], c: v.c, url: v.url }); }); } catch (e) { }
+const saveLayers = () => { try { localStorage.setItem('eb-layers', JSON.stringify(Object.fromEntries(LYRS.filter(l => l.kind !== 'points').map(l => [l.k, l.cat === 'tautan' ? { user: 1, name: l.n[0], c: l.c, url: l.url } : { url: l.url }])))); } catch (e) { } };
+const ACTIVE = []; const LST = {}; const MST = { base: 'osm', cat: null, tab: 'legend', by: null, size: 6 };
+const lname = l => t(l.n[0], l.n[1]);
+function linkKind(u) { if (!u) return null; if (/\{z\}.*\{x\}.*\{y\}|\{z\}.*\{y\}.*\{x\}/i.test(u)) return 'xyz'; if (/\/FeatureServer\/\d+\/?$/i.test(u)) return 'fs'; if (/\/MapServer\/?$/i.test(u)) return 'ms'; if (/service=wms|\/wms\b|WMSServer/i.test(u)) return 'wms'; if (/\.(geo)?json(\?|$)/i.test(u) || /f=geojson/i.test(u)) return 'geojson'; return null; }
+const KIND_L = { xyz: 'XYZ', fs: 'ArcGIS FeatureServer', ms: 'ArcGIS MapServer', wms: 'WMS', geojson: 'GeoJSON', points: t('Data lapangan', 'Field data') };
+const kindOf = l => l.kind === 'points' ? 'points' : linkKind(l.url);
+const isVector = k => ['fs', 'geojson'].includes(k);
+function tileUrl(u, kind) { const b = u.replace(/\/+$/, ''); if (kind === 'ms') return `${b}/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=256,256&format=png32&transparent=true&f=image`; if (kind === 'wms') return `${u}${u.includes('?') ? '&' : '?'}service=WMS&request=GetMap&version=1.1.1&format=image/png&transparent=true&srs=EPSG:3857&width=256&height=256&styles=&bbox={bbox-epsg-3857}`; return u; }
+const layerIds = l => { const k = kindOf(l); return k === 'points' ? ['pts'] : isVector(k) ? ['lv-' + l.k + '-f', 'lv-' + l.k + '-l'] : ['lr-' + l.k]; };
+
 function pointsGeo() {
   const m = S.map; if (m.lat == null || m.lon == null) return null;
-  const by = +($('#optColor').value ?? -1), rows = activeRows().filter(r => r[m.lat] !== '' && r[m.lon] !== '' && isFinite(+r[m.lat]) && isFinite(+r[m.lon]));
-  const cats = by >= 0 ? orderVals([...new Set(rows.map(r => String(r[by])))]) : [];
-  return { fc: { type: 'FeatureCollection', features: rows.map(r => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [+r[m.lon], +r[m.lat]] }, properties: { c: by >= 0 ? MPAL[cats.indexOf(String(r[by])) % MPAL.length] : MPAL[0], html: S.hdr.map((hh, i) => r[i] !== '' && !S.hidden.has(i) ? `<b>${esc(hh)}</b>: ${esc(r[i])}` : '').filter(Boolean).slice(0, 9).join('<br>') } })) }, cats, rows, by };
+  if (MST.by == null) MST.by = m.strata ?? -1; const by = MST.by;
+  const rows = activeRows().filter(r => r[m.lat] !== '' && r[m.lon] !== '' && isFinite(+r[m.lat]) && isFinite(+r[m.lon])), cats = by >= 0 ? orderVals([...new Set(rows.map(r => String(r[by])))]) : [];
+  return { fc: { type: 'FeatureCollection', features: rows.map((r, i) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [+r[m.lon], +r[m.lat]] }, properties: { i, c: by >= 0 ? MPAL[cats.indexOf(String(r[by])) % MPAL.length] : MPAL[0], g: by >= 0 ? String(r[by]) : '', html: S.hdr.map((hh, j) => r[j] !== '' && !S.hidden.has(j) ? `<b>${esc(hh)}</b>: ${esc(r[j])}` : '').filter(Boolean).slice(0, 9).join('<br>') } })) }, cats, rows, by };
 }
+
 function renderMap() {
   $$('#mTabs .tab').forEach(b => { b.classList.toggle('on', b.dataset.m === (S.mapView || 'map')); b.onclick = () => { S.mapView = b.dataset.m; renderMap(); }; });
   $('#mapView').hidden = (S.mapView || 'map') !== 'map'; $('#layView').hidden = S.mapView !== 'layout';
-  const m = S.map, sel = $('#optColor'), cands = S.hdr.map((hh, i) => [hh, i]).filter(([hh, i]) => S.types[i] === 'cat' || i === m.strata || i === m.species || i === m.plot), prev = sel.value;
-  sel.innerHTML = `<option value="-1">${t('Satu warna', 'Single colour')}</option>` + cands.map(([hh, i]) => `<option value="${i}">${esc(hh)}</option>`).join(''); sel.value = cands.some(c => String(c[1]) === prev) ? prev : String(m.strata ?? -1);
-  renderThLayers();
+  $('#mapHint').textContent = S.mapView === 'layout' ? '' : t('Klik kategori di kiri untuk menambah layer; atur urutan di panel Legenda.', 'Pick a category on the left to add layers; reorder them in the Legend panel.');
   if (S.mapView === 'layout') { renderLayout(); return; }
+  if (!ACTIVE.length) ACTIVE.push('pts');
+  renderRail(); renderCat(); renderLegend(); renderBase();
   if (!window.maplibregl) { $('#mapWarn').hidden = false; $('#mapWarn').textContent = t('Pustaka MapLibre gagal dimuat.', 'MapLibre failed to load.'); return; }
-  if (!MAP) initMap(); else { MAP.resize(); updatePoints(true); }
+  if (!MAP) initMap(); else { MAP.resize(); refreshPoints(); }
+}
+function renderRail() {
+  $('#grail').innerHTML = CATS().map(([k, ic, l]) => { const n = ACTIVE.filter(a => LYRS.find(x => x.k === a)?.cat === k).length; return `<button class="${MST.cat === k ? 'on' : ''}" data-cat="${k}"><span class="ms">${ic}</span>${l}${n ? `<i>${n}</i>` : ''}</button>`; }).join('');
+  $$('#grail [data-cat]').forEach(b => b.onclick = () => { MST.cat = MST.cat === b.dataset.cat ? null : b.dataset.cat; renderRail(); renderCat(); });
+}
+function renderCat() {
+  const el = $('#gcat'); if (!MST.cat) { el.hidden = true; return; } el.hidden = false;
+  const [k, ic, title] = CATS().find(c => c[0] === MST.cat), items = LYRS.filter(l => l.cat === k);
+  el.innerHTML = `<header><span class="ms" style="color:var(--acc-tx)">${ic}</span><h3>${title}</h3><button id="gcatX" aria-label="Tutup"><span class="ms">close</span></button></header><div class="bd">` + items.map(l => { const kd = kindOf(l), st = LST[l.k] || {}; return `<div class="grow"><label class="sw2"><input type="checkbox" data-lt="${l.k}" ${ACTIVE.includes(l.k) ? 'checked' : ''} ${kd ? '' : 'disabled'} aria-label="${esc(lname(l))}"><span></span></label><div class="nm">${esc(lname(l))}<small>${kd ? KIND_L[kd] : t('Belum ada tautan', 'No link yet')}</small></div><button class="ginfo" data-li="${l.k}" title="Info"><span class="ms">info</span></button>${l.kind === 'points' ? '' : `<div class="lk"><input data-lu="${l.k}" value="${esc(l.url || '')}" placeholder="${t('Tempel tautan MapServer, WMS, XYZ, atau GeoJSON', 'Paste a MapServer, WMS, XYZ or GeoJSON link')}"></div>`}${st.err ? `<div class="err">${esc(st.err)}</div>` : ''}</div>`; }).join('')
+    + (k === 'tautan' ? `<div class="gadd"><input id="lnkName" placeholder="${t('Nama layer', 'Layer name')}"><input id="lnkUrl" placeholder="https://…/MapServer, WMS, {z}/{x}/{y}, .geojson"><button class="btn sm p" id="lnkAdd" type="button"><span class="ms">add_link</span>${t('Tambah layer', 'Add layer')}</button></div>` : '')
+    + (['kawasan', 'konservasi', 'tutupan', 'batas'].includes(k) ? `<p class="gnote">${t('Tautan KLHK diambil dari direktori layanan publik dan belum diverifikasi dari pratinjau ini. Layanan dapat berubah alamat atau membatasi akses dari luar Indonesia.', 'KLHK links come from the public service directory and are not verified from this preview. Services may move or restrict access from outside Indonesia.')}</p>` : '') + '</div>';
+  $('#gcatX').onclick = () => { MST.cat = null; renderRail(); renderCat(); };
+  el.querySelectorAll('[data-lt]').forEach(c => c.onchange = () => toggleLayer(c.dataset.lt, c.checked));
+  el.querySelectorAll('[data-lu]').forEach(i => i.onchange = () => { const l = LYRS.find(x => x.k === i.dataset.lu); const was = ACTIVE.includes(l.k); if (was) removeFromMap(l); l.url = i.value.trim(); saveLayers(); if (was && kindOf(l)) addToMap(l); else if (was) { ACTIVE.splice(ACTIVE.indexOf(l.k), 1); } renderCat(); renderLegend(); renderRail(); });
+  el.querySelectorAll('[data-li]').forEach(b => b.onclick = () => { const l = LYRS.find(x => x.k === b.dataset.li); toast(l.kind === 'points' ? t('Titik dari kolom lintang dan bujur pada baris aktif.', 'Points from latitude and longitude of active rows.') : (l.url ? `${KIND_L[kindOf(l)] || '?'}: ${l.url}` : t('Tempel tautan layanan di kolom bawah nama layer.', 'Paste a service link under the layer name.'))); });
+  const add = $('#lnkAdd'); if (add) add.onclick = () => { const u = $('#lnkUrl').value.trim(), nm = $('#lnkName').value.trim() || t('Layer tautan', 'Linked layer'); if (!linkKind(u)) { toast(t('Format tautan tidak dikenali. Gunakan MapServer, FeatureServer/0, WMS, XYZ {z}/{x}/{y}, atau GeoJSON.', 'Unrecognised link. Use MapServer, FeatureServer/0, WMS, XYZ {z}/{x}/{y} or GeoJSON.')); return; } const l = { k: 'u' + Date.now(), cat: 'tautan', n: [nm, nm], c: MPAL[(LYRS.length + 2) % MPAL.length], url: u }; LYRS.push(l); saveLayers(); toggleLayer(l.k, true); };
+}
+function toggleLayer(k, on) {
+  const l = LYRS.find(x => x.k === k); if (!l) return;
+  if (on && !ACTIVE.includes(k)) { ACTIVE.unshift(k); LST[k] = { vis: true, op: l.kind === 'points' ? 1 : .7, err: '' }; addToMap(l); }
+  if (!on && ACTIVE.includes(k)) { ACTIVE.splice(ACTIVE.indexOf(k), 1); removeFromMap(l); }
+  renderCat(); renderLegend(); renderRail();
+}
+function removeFromMap(l) { const g = GEO.find(x => x.id === 'lv-' + l.k); if (g) g.on = false; if (!mapReady) return; layerIds(l).forEach(id => { if (MAP.getLayer(id)) MAP.removeLayer(id); }); ['ls-' + l.k].forEach(id => { if (MAP.getSource(id)) MAP.removeSource(id); }); }
+async function addToMap(l) {
+  const kd = kindOf(l), st = LST[l.k] = LST[l.k] || { vis: true, op: .7 }; if (!kd || !mapReady) return;
+  const sid = 'ls-' + l.k; layerIds(l).forEach(id => { if (MAP.getLayer(id)) MAP.removeLayer(id); }); if (MAP.getSource(sid)) MAP.removeSource(sid);
+  if (kd === 'points') { const g = pointsGeo(); MAP.addSource(sid, { type: 'geojson', data: g ? g.fc : { type: 'FeatureCollection', features: [] } }); MAP.addLayer({ id: 'pts', type: 'circle', source: sid, paint: { 'circle-radius': MST.size, 'circle-color': ['get', 'c'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.2, 'circle-opacity': st.op } }); }
+  else if (isVector(kd)) {
+    try { const q = kd === 'fs' ? `${l.url.replace(/\/+$/, '')}/query?where=1%3D1&outFields=*&outSR=4326&f=geojson` : l.url; const r = await fetch(q); if (!r.ok) throw new Error('HTTP ' + r.status); const fc = await r.json(), feats = fc.type === 'FeatureCollection' ? fc.features : [fc];
+      if (!ACTIVE.includes(l.k)) return; MAP.addSource(sid, { type: 'geojson', data: { type: 'FeatureCollection', features: feats } });
+      MAP.addLayer({ id: 'lv-' + l.k + '-f', type: 'fill', source: sid, filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': l.c, 'fill-opacity': st.op * .45 } }); MAP.addLayer({ id: 'lv-' + l.k + '-l', type: 'line', source: sid, paint: { 'line-color': l.c, 'line-width': 1.6, 'line-opacity': st.op } });
+      const g = { id: 'lv-' + l.k, kind: l.k, name: lname(l), color: l.c, fc: { type: 'FeatureCollection', features: feats }, on: true }, ix = GEO.findIndex(x => x.id === g.id); if (ix >= 0) GEO[ix] = g; else GEO.push(g);
+    } catch (er) { st.err = t('Gagal memuat: ', 'Failed to load: ') + er.message + t('. Periksa tautan, CORS, atau koneksi.', '. Check the link, CORS or connection.'); renderCat(); renderLegend(); return; }
+  } else { MAP.addSource(sid, { type: 'raster', tiles: [tileUrl(l.url, kd)], tileSize: 256 }); MAP.addLayer({ id: 'lr-' + l.k, type: 'raster', source: sid, paint: { 'raster-opacity': st.op } }); }
+  if (!st.vis) layerIds(l).forEach(id => MAP.getLayer(id) && MAP.setLayoutProperty(id, 'visibility', 'none'));
+  applyOrder();
+}
+function applyOrder() { if (!mapReady) return; [...ACTIVE].reverse().forEach(k => { const l = LYRS.find(x => x.k === k); if (l) layerIds(l).forEach(id => { if (MAP.getLayer(id)) MAP.moveLayer(id); }); }); }
+function setOpacity(l, v) { LST[l.k].op = v; if (!mapReady) return; const kd = kindOf(l); if (kd === 'points') MAP.getLayer('pts') && MAP.setPaintProperty('pts', 'circle-opacity', v); else if (isVector(kd)) { MAP.getLayer('lv-' + l.k + '-f') && MAP.setPaintProperty('lv-' + l.k + '-f', 'fill-opacity', v * .45); MAP.getLayer('lv-' + l.k + '-l') && MAP.setPaintProperty('lv-' + l.k + '-l', 'line-opacity', v); } else MAP.getLayer('lr-' + l.k) && MAP.setPaintProperty('lr-' + l.k, 'raster-opacity', v); }
+function setVis(l, vis) { LST[l.k].vis = vis; const g = GEO.find(x => x.id === 'lv-' + l.k); if (g) g.on = vis; if (mapReady) layerIds(l).forEach(id => MAP.getLayer(id) && MAP.setLayoutProperty(id, 'visibility', vis ? 'visible' : 'none')); }
+
+function renderLegend() {
+  const el = $('#glegend');
+  el.innerHTML = `<div class="glt"><button class="${MST.tab === 'legend' ? 'on' : ''}" data-gt="legend"><span class="ms">format_list_bulleted</span>${t('Legenda', 'Legend')}</button><button class="${MST.tab === 'ana' ? 'on' : ''}" data-gt="ana"><span class="ms">analytics</span>${t('Analisis', 'Analysis')}</button></div><div class="glb">${MST.tab === 'legend' ? legendCards() : `<div class="gana" id="gana"></div>`}</div><div class="gfoot"><span>${ACTIVE.length} ${t('layer aktif', 'active layers')}</span><button id="gBaseBtn"><span class="ms" style="font-size:16px">map</span>${BASES[MST.base].n}</button></div>`;
+  el.querySelectorAll('[data-gt]').forEach(b => b.onclick = () => { MST.tab = b.dataset.gt; renderLegend(); });
+  $('#gBaseBtn').onclick = () => { $('#gbase').hidden = !$('#gbase').hidden; };
+  if (MST.tab === 'ana') { renderAna(); return; }
+  el.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { const l = LYRS.find(x => x.k === b.dataset.lv); setVis(l, !LST[l.k].vis); renderLegend(); });
+  el.querySelectorAll('[data-lx]').forEach(b => b.onclick = () => toggleLayer(b.dataset.lx, false));
+  el.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { const [k, d] = b.dataset.mv.split(':'), i = ACTIVE.indexOf(k), j = i + +d; if (j < 0 || j >= ACTIVE.length) return; [ACTIVE[i], ACTIVE[j]] = [ACTIVE[j], ACTIVE[i]]; applyOrder(); renderLegend(); });
+  el.querySelectorAll('[data-op]').forEach(r => r.oninput = () => setOpacity(LYRS.find(x => x.k === r.dataset.op), +r.value / 100));
+  el.querySelectorAll('[data-lfit]').forEach(b => b.onclick = () => fitTo(b.dataset.lfit));
+  const by = $('#ptBy'); if (by) by.onchange = () => { MST.by = +by.value; refreshPoints(); renderLegend(); };
+  const sz = $('#ptSz'); if (sz) sz.oninput = () => { MST.size = +sz.value; if (mapReady && MAP.getLayer('pts')) MAP.setPaintProperty('pts', 'circle-radius', MST.size); };
+  let dragK = null; el.querySelectorAll('.lcard[draggable]').forEach(c => { c.ondragstart = () => { dragK = c.dataset.k; }; c.ondragover = e => e.preventDefault(); c.ondrop = e => { e.preventDefault(); if (!dragK || dragK === c.dataset.k) return; ACTIVE.splice(ACTIVE.indexOf(dragK), 1); ACTIVE.splice(ACTIVE.indexOf(c.dataset.k), 0, dragK); applyOrder(); renderLegend(); }; });
+}
+function legendCards() {
+  if (!ACTIVE.length) return `<p class="gnote">${t('Belum ada layer. Pilih kategori di rel kiri.', 'No layers yet. Pick a category on the left rail.')}</p>`;
+  return ACTIVE.map((k, i) => { const l = LYRS.find(x => x.k === k), st = LST[k] || {}, kd = kindOf(l); let body = '';
+    if (kd === 'points') { const g = pointsGeo(), cands = S.hdr.map((hh, j) => [hh, j]).filter(([hh, j]) => S.types[j] === 'cat' || j === S.map.strata || j === S.map.plot); body = `<div class="row">${t('Warna menurut', 'Colour by')}<select id="ptBy"><option value="-1">${t('Satu warna', 'Single')}</option>${cands.map(([hh, j]) => `<option value="${j}" ${j === MST.by ? 'selected' : ''}>${esc(hh)}</option>`).join('')}</select></div>${g && g.cats.length ? g.cats.slice(0, 10).map((c, ci) => `<div class="lgi"><i class="c" style="background:${MPAL[ci % MPAL.length]}"></i>${esc(stName(c))} <span style="margin-left:auto;color:#888">${g.rows.filter(r => String(r[g.by]) === c).length}</span></div>`).join('') : `<div class="lgi"><i class="c" style="background:${MPAL[0]}"></i>${fint(g?.rows.length || 0)} ${t('titik', 'points')}</div>`}<div class="row">${t('Ukuran', 'Size')}<input type="range" id="ptSz" min="3" max="12" value="${MST.size}"></div>`; }
+    else body = `<div class="lgi"><i style="background:${l.c};opacity:.8"></i>${esc(lname(l))}</div>${st.err ? `<div style="color:#b3261e;font-size:11px">${esc(st.err)}</div>` : ''}`;
+    return `<div class="lcard ${st.vis === false ? 'off' : ''}" draggable="true" data-k="${k}"><div class="lh"><span class="ms" style="color:#bbb;cursor:grab" title="${t('Seret untuk mengurutkan', 'Drag to reorder')}">drag_indicator</span><b>${esc(lname(l))}<small>${KIND_L[kd] || ''}</small></b><button data-mv="${k}:-1" ${i === 0 ? 'disabled' : ''} title="${t('Naikkan', 'Move up')}"><span class="ms">arrow_upward</span></button><button data-mv="${k}:1" ${i === ACTIVE.length - 1 ? 'disabled' : ''} title="${t('Turunkan', 'Move down')}"><span class="ms">arrow_downward</span></button><button data-lfit="${k}" title="${t('Perbesar ke layer', 'Zoom to layer')}"><span class="ms">zoom_in_map</span></button><button data-lv="${k}" title="${t('Tampilkan/sembunyikan', 'Show/hide')}"><span class="ms">${st.vis === false ? 'visibility_off' : 'visibility'}</span></button><button data-lx="${k}" title="${t('Hapus dari peta', 'Remove')}"><span class="ms">close</span></button></div><div class="lb">${body}<div class="row"><span class="ms" style="font-size:16px;color:#888">opacity</span><input type="range" data-op="${k}" min="0" max="100" value="${Math.round((st.op ?? .7) * 100)}" aria-label="Opasitas"></div></div></div>`; }).join('');
+}
+function renderAna() {
+  const el = $('#gana'); if (!el) return; const g = pointsGeo(), m = S.map;
+  if (!g || !mapReady) { el.innerHTML = `<p>${t('Analisis memerlukan kolom koordinat.', 'Analysis needs coordinate columns.')}</p>`; return; }
+  const b = MAP.getBounds(), inV = g.rows.filter(r => b.contains([+r[m.lon], +r[m.lat]])), plots = new Set(inV.map(r => r[m.plot])), el2 = m.elev != null ? inV.map(r => +r[m.elev]).filter(isFinite) : [];
+  const sp = catCol() != null ? new Set(inV.map(r => r[catCol()])).size : null, groups = g.cats.map((c, i) => [c, inV.filter(r => String(r[g.by]) === c).length, MPAL[i % MPAL.length]]), tot = inV.length || 1;
+  el.innerHTML = `<h4>${t('Dalam tampilan peta', 'In current view')}</h4><div class="big">${fint(inV.length)}</div>${t('titik', 'points')} · ${plots.size} plot${sp != null ? ` · ${sp} ${L()}` : ''}${el2.length ? `<h4>${t('Elevasi', 'Elevation')}</h4><div class="rw"><span>${fint(Math.min(...el2))}–${fint(Math.max(...el2))} m</span><span>${t('rata-rata', 'mean')} ${fint(mean(el2))} m</span></div>` : ''}${groups.length ? `<h4>${esc(S.hdr[g.by])}</h4><div class="gbarc">${groups.map(([c, n, col]) => `<i style="width:${n / tot * 100}%;background:${col}" title="${esc(c)}"></i>`).join('')}</div>${groups.map(([c, n, col]) => `<div class="rw"><span><i style="display:inline-block;width:9px;height:9px;background:${col};margin-right:6px"></i>${esc(stName(c))}</span><span>${n} (${fmt(n / tot * 100, 0)}%)</span></div>`).join('')}` : ''}<h4>${t('Layer aktif', 'Active layers')}</h4>${ACTIVE.map(k => esc(lname(LYRS.find(x => x.k === k)))).join(', ')}<p style="color:#888;margin:10px 0 0">${t('Angka diperbarui saat peta digeser atau diperbesar.', 'Figures update as you pan or zoom.')}</p>`;
+}
+function renderBase() {
+  $('#gbase').innerHTML = `<header>${t('Peta dasar', 'Basemap')}</header><div class="cards">${Object.entries(BASES).map(([k, b]) => `<button class="bcard ${MST.base === k ? 'on' : ''}" data-bm="${k}"><span class="th" style="background:${b.th}"></span>${b.n}</button>`).join('')}</div><div class="opts"><label><span class="sw2"><input type="checkbox" id="opt3d" ${MST.d3 ? 'checked' : ''}><span></span></span>${t('Medan 3D', '3D terrain')}</label><label><span class="sw2"><input type="checkbox" id="optHs" ${MST.hs !== false ? 'checked' : ''}><span></span></span>${t('Bayangan lereng', 'Hillshade')}</label><label>${t('Pembesaran vertikal', 'Exaggeration')}<input type="range" id="optEx" min="1" max="4" step=".5" value="${MST.ex || 1.5}" style="flex:1"></label></div>`;
+  $$('#gbase [data-bm]').forEach(b => b.onclick = () => { MST.base = b.dataset.bm; if (mapReady) Object.keys(BASES).forEach(k => MAP.getLayer('b-' + k) && MAP.setLayoutProperty('b-' + k, 'visibility', k === MST.base ? 'visible' : 'none')); setAttr(); renderBase(); renderLegend(); });
+  $('#opt3d').onchange = e => { MST.d3 = e.target.checked; set3d(); }; $('#optEx').oninput = e => { MST.ex = +e.target.value; if (MST.d3) set3d(); };
+  $('#optHs').onchange = e => { MST.hs = e.target.checked; if (mapReady) MAP.setLayoutProperty('hs', 'visibility', MST.hs ? 'visible' : 'none'); setAttr(); };
 }
 function initMap() {
-  const base = document.querySelector('[name=base]:checked').value;
-  MAP = new maplibregl.Map({ container: 'map', center: [108.437, -6.852], zoom: 15, maxPitch: 75, attributionControl: false, preserveDrawingBuffer: true, style: { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#dfe5da' } }] } });
+  MAP = new maplibregl.Map({ container: 'map', center: [108.437, -6.852], zoom: 15, maxPitch: 75, attributionControl: false, preserveDrawingBuffer: true, style: { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#e6e9e3' } }] } });
   MAP.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
-  MAP.on('error', e => { if (e.sourceId || e.source) { const w = $('#mapWarn'); w.hidden = false; w.textContent = t('Ubin peta dasar atau elevasi tidak dapat dimuat di pratinjau ini karena pembatasan keamanan. Di GitHub Pages atau berkas lokal, peta dasar dan medan 3D tampil normal.', 'Basemap or elevation tiles cannot load in this preview due to security restrictions. On GitHub Pages or a local file they display normally.'); } });
+  MAP.on('error', e => { if (e.sourceId || e.source) { const w = $('#mapWarn'); w.hidden = false; w.textContent = t('Sebagian ubin tidak dapat dimuat. Di pratinjau artifact semua ubin luar diblokir; di situs yang di-hosting, periksa tautan layer.', 'Some tiles could not load. The artifact preview blocks external tiles; on the hosted site, check the layer link.'); } });
+  MAP.on('mousemove', e => { $('#gxy').textContent = `${dms(e.lngLat.lat, true)}  ${dms(e.lngLat.lng, false)}  (${e.lngLat.lat.toFixed(5)}, ${e.lngLat.lng.toFixed(5)})`; });
+  MAP.on('moveend', () => { $('#gzoom').textContent = 'zoom ' + MAP.getZoom().toFixed(1); if (MST.tab === 'ana') renderAna(); });
   MAP.on('load', () => {
     mapReady = true;
-    Object.entries(BASES).forEach(([k, b]) => { MAP.addSource('b-' + k, { type: 'raster', tiles: b.tiles, tileSize: 256, maxzoom: b.max }); MAP.addLayer({ id: 'b-' + k, type: 'raster', source: 'b-' + k, layout: { visibility: k === base ? 'visible' : 'none' } }); });
-    MAP.addSource('dem', DEM); MAP.addSource('dem-hs', { ...DEM }); MAP.addLayer({ id: 'hs', type: 'hillshade', source: 'dem-hs', layout: { visibility: $('#optHs').checked ? 'visible' : 'none' }, paint: { 'hillshade-exaggeration': .45 } });
-    MAP.addSource('geo', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-    MAP.addLayer({ id: 'geo-fill', type: 'fill', source: 'geo', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': ['get', '_c'], 'fill-opacity': .28 } });
-    MAP.addLayer({ id: 'geo-line', type: 'line', source: 'geo', paint: { 'line-color': ['get', '_c'], 'line-width': 1.6 } });
-    MAP.addSource('pts', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-    MAP.addLayer({ id: 'pts', type: 'circle', source: 'pts', paint: { 'circle-radius': +$('#optSize').value, 'circle-color': ['get', 'c'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.2 } });
+    Object.entries(BASES).forEach(([k, b]) => { if (!b.tiles) return; MAP.addSource('b-' + k, { type: 'raster', tiles: b.tiles, tileSize: 256, maxzoom: b.max }); MAP.addLayer({ id: 'b-' + k, type: 'raster', source: 'b-' + k, layout: { visibility: k === MST.base ? 'visible' : 'none' } }); });
+    MAP.addSource('dem', DEM); MAP.addSource('dem-hs', { ...DEM }); MAP.addLayer({ id: 'hs', type: 'hillshade', source: 'dem-hs', layout: { visibility: MST.hs !== false ? 'visible' : 'none' }, paint: { 'hillshade-exaggeration': .45 } });
     MAP.on('click', 'pts', e => new maplibregl.Popup({ maxWidth: '260px' }).setLngLat(e.features[0].geometry.coordinates).setHTML(e.features[0].properties.html).addTo(MAP));
-    syncGeo(); THL.forEach(l => { if (LYR[l.k]?.on) addTh(l); }); updatePoints(true); setAttr();
+    MAP.on('mouseenter', 'pts', () => MAP.getCanvas().style.cursor = 'pointer'); MAP.on('mouseleave', 'pts', () => MAP.getCanvas().style.cursor = '');
+    ACTIVE.forEach(k => addToMap(LYRS.find(x => x.k === k))); fitTo('pts'); setAttr(); if (MST.d3) set3d();
   });
 }
-function syncGeo() { if (!mapReady) return; MAP.getSource('geo').setData({ type: 'FeatureCollection', features: GEO.filter(g => g.on).flatMap(g => g.fc.features.map(f => ({ ...f, properties: { ...f.properties, _c: g.color } }))) }); }
-function addGeo(f) {
-  const rd = new FileReader(); rd.onload = e => { try { const fc = JSON.parse(e.target.result); const feats = fc.type === 'FeatureCollection' ? fc.features : [fc]; const nm = f.name.replace(/\.(geo)?json$/i, ''); const th = TH().find(([k, l]) => new RegExp({ kh: 'hutan|forest', kk: 'konserv|conserv', zn: 'zona|zon', tl: 'tutup|cover|lahan', das: 'das|watershed', adm: 'admin|batas|desa|kec', pip: 'pippib|morator', sg: 'sungai|river' }[k], 'i').test(nm)); const kind = th ? th[0] : 'user'; const g = { id: th ? 'th-' + th[0] : 'u' + Date.now(), kind, name: nm, color: th ? th[2] : MPAL[(GEO.length + 3) % MPAL.length], fc: { type: 'FeatureCollection', features: feats.map(ft => ({ ...ft, geometry: ft.geometry?.type === 'MultiPolygon' ? ft.geometry : ft.geometry })) }, on: true }; const ix = GEO.findIndex(x => x.id === g.id); if (ix >= 0) GEO[ix] = g; else GEO.push(g); toast(t(`Layer "${nm}" ditambahkan`, `Layer "${nm}" added`)); renderMap(); syncGeo(); } catch (er) { toast(t('Berkas bukan GeoJSON yang valid.', 'Not a valid GeoJSON file.')); } }; rd.readAsText(f);
+function refreshPoints() { if (!mapReady) return; const g = pointsGeo(); if (MAP.getSource('ls-pts') && g) MAP.getSource('ls-pts').setData(g.fc); if (MST.tab === 'ana') renderAna(); }
+function fitTo(k) {
+  if (!mapReady) return; let pts = [];
+  if (k === 'pts') { const g = pointsGeo(); if (g) pts = g.rows.map(r => [+r[S.map.lon], +r[S.map.lat]]); }
+  else { const g = GEO.find(x => x.id === 'lv-' + k); if (g) g.fc.features.forEach(f => { const w = c => typeof c[0] === 'number' ? pts.push(c) : c.forEach(w); if (f.geometry) w(f.geometry.coordinates); }); else { toast(t('Batas layer raster tidak diketahui; peta tidak dipindahkan.', 'Raster layer bounds are unknown; the map was not moved.')); return; } }
+  if (!pts.length) return; const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); MAP.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: { top: 60, bottom: 60, left: 440, right: 60 }, maxZoom: 17, duration: 600 });
 }
-function setAttr() { const b = document.querySelector('[name=base]:checked').value; $('#attr').textContent = [BASES[b]?.attr, ($('#opt3d').checked || $('#optHs').checked) ? 'Terrarium (AWS)' : '', 'MapLibre'].filter(Boolean).join(' · '); }
+function setAttr() { $('#attr').textContent = [BASES[MST.base]?.attr, (MST.d3 || MST.hs !== false) ? 'Terrarium (AWS)' : '', 'MapLibre'].filter(Boolean).join(' · '); }
 const haversine = (a, b, c, d) => { const R = 6371000, r = x => x * Math.PI / 180, dl = r(c - a), dn = r(d - b); return 2 * R * Math.asin(Math.sqrt(Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dn / 2) ** 2)); };
-function updatePoints(fit) {
-  if (!mapReady) return; const g = pointsGeo();
-  if (!g) { $('#mapLegend').textContent = t('Tidak ada kolom koordinat', 'No coordinate columns'); return; }
-  MAP.getSource('pts').setData(g.fc); const m = S.map;
-  $('#mapLegend').innerHTML = `<b>${g.by >= 0 ? esc(S.hdr[g.by]) : t('Titik', 'Points')}</b><br>` + (g.cats.length ? g.cats.slice(0, 10).map((c, i) => `<i style="background:${MPAL[i % MPAL.length]}"></i>${esc(stName(c))}`).join('<br>') : `<i style="background:${MPAL[0]}"></i>${fint(g.rows.length)}`);
-  if (!g.rows.length) return; const lats = g.rows.map(r => +r[m.lat]), lons = g.rows.map(r => +r[m.lon]);
-  if (fit) MAP.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: 60, maxZoom: 17, duration: 0 });
-  const el = m.elev != null ? g.rows.map(r => +r[m.elev]).filter(isFinite) : [];
-  $('#mapStats').innerHTML = `<h4>${t('Ringkasan', 'Summary')}</h4><div style="font-size:12.5px;line-height:1.7">${fint(g.rows.length)} ${t('titik', 'points')} · ${new Set(g.rows.map(r => r[m.plot])).size} plot${el.length ? `<br>${t('Elevasi', 'Elevation')} ${fint(Math.min(...el))}–${fint(Math.max(...el))} m` : ''}<br>${t('Bentang', 'Extent')} ${fmt(haversine(Math.min(...lats), Math.min(...lons), Math.max(...lats), Math.max(...lons)), 0)} m</div>`;
-}
-function set3d() { if (!mapReady) return; if ($('#opt3d').checked) { MAP.setTerrain({ source: 'dem', exaggeration: +$('#optEx').value }); if (MAP.getPitch() < 30) MAP.easeTo({ pitch: 60, bearing: -20, duration: 800 }); } else MAP.setTerrain(null); setAttr(); }
-$$('[name=base]').forEach(r => r.onchange = () => { if (!mapReady) return; Object.keys(BASES).forEach(k => MAP.setLayoutProperty('b-' + k, 'visibility', r.value === k ? 'visible' : 'none')); setAttr(); });
-$('#opt3d').onchange = set3d; $('#optEx').oninput = () => { if ($('#opt3d').checked) set3d(); };
-$('#optHs').onchange = e => { if (mapReady) MAP.setLayoutProperty('hs', 'visibility', e.target.checked ? 'visible' : 'none'); };
-$('#optColor').onchange = () => updatePoints(false); $('#optSize').oninput = e => { if (mapReady) MAP.setPaintProperty('pts', 'circle-radius', +e.target.value); };
-$('#mZin').onclick = () => MAP?.zoomIn(); $('#mZout').onclick = () => MAP?.zoomOut(); $('#mFit').onclick = () => updatePoints(true);
+function set3d() { if (!mapReady) return; if (MST.d3) { MAP.setTerrain({ source: 'dem', exaggeration: MST.ex || 1.5 }); if (MAP.getPitch() < 30) MAP.easeTo({ pitch: 60, bearing: -20, duration: 800 }); } else MAP.setTerrain(null); setAttr(); }
+$('#mZin').onclick = () => MAP?.zoomIn(); $('#mZout').onclick = () => MAP?.zoomOut(); $('#mFit').onclick = () => fitTo('pts');
 $('#mTilt').onclick = () => MAP && MAP.easeTo({ pitch: MAP.getPitch() > 10 ? 0 : 60, bearing: MAP.getPitch() > 10 ? 0 : -20, duration: 600 });
-
+$('#mBase').onclick = () => { $('#gbase').hidden = !$('#gbase').hidden; $('#mBase').classList.toggle('on', !$('#gbase').hidden); };
+function addGeo(f) { const rd = new FileReader(); rd.onload = e => { try { const fc = JSON.parse(e.target.result), feats = fc.type === 'FeatureCollection' ? fc.features : [fc], nm = f.name.replace(/\.(geo)?json$/i, ''), url = URL.createObjectURL(new Blob([JSON.stringify({ type: 'FeatureCollection', features: feats })], { type: 'application/json' })) + '#.geojson'; const l = { k: 'u' + Date.now(), cat: 'tautan', n: [nm, nm], c: MPAL[(LYRS.length + 2) % MPAL.length], url }; LYRS.push(l); toggleLayer(l.k, true); } catch (er) { toast(t('Berkas bukan GeoJSON yang valid.', 'Not a valid GeoJSON file.')); } }; rd.readAsText(f); }
 // ===== tata letak cetak otomatis =====
 const PAPER = { a4p: [210, 297], a4l: [297, 210], a3l: [420, 297] };
 const dms = (v, lat) => { const a = Math.abs(v), d = Math.floor(a), m = Math.floor((a - d) * 60), s = Math.round(((a - d) * 60 - m) * 60); return `${d}°${String(m).padStart(2, '0')}′${String(s).padStart(2, '0')}″ ${lat ? (v < 0 ? 'S' : 'N') : (v < 0 ? 'W' : 'E')}`; };
@@ -1514,60 +1669,6 @@ $('#lyPdf').onclick = async () => {
   const xref = len; push(`xref\n0 9\n0000000000 65535 f \n${offs.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size 9 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
   save(new Blob(parts, { type: 'application/pdf' }), fileBase() + '_geo.pdf');
 };
-// ===== layer tematik dari tautan =====
-const THL = [
-  { k: 'kh', id: ['Kawasan hutan (KLHK)', 'Forest estate (KLHK)'], c: '#6F9A12', url: 'https://geoportal.menlhk.go.id/server/rest/services/SIGAP_AnalisisSpasial/kh/MapServer' },
-  { k: 'pkh', id: ['Penetapan kawasan hutan (KLHK)', 'Forest estate designation (KLHK)'], c: '#8ab31c', url: 'https://geoportal.menlhk.go.id/server/rest/services/SIGAP_Interaktif/Penetapan_Kawasan_Hutan/MapServer' },
-  { k: 'kk', id: ['Kawasan konservasi', 'Conservation areas'], c: '#2f4f1f', url: '' },
-  { k: 'zn', id: ['Zonasi taman nasional', 'National park zoning'], c: '#c9a227', url: '' },
-  { k: 'tl', id: ['Tutupan lahan', 'Land cover'], c: '#b08968', url: '' },
-  { k: 'das', id: ['Batas DAS', 'Watershed boundary'], c: '#2a6fb4', url: '' },
-  { k: 'adm', id: ['Batas administrasi', 'Administrative boundary'], c: '#555555', url: '' },
-  { k: 'pip', id: ['PIPPIB', 'PIPPIB'], c: '#b3261e', url: '' }];
-try { const sv = JSON.parse(localStorage.getItem('eb-layers') || '{}'); THL.forEach(l => { if (sv[l.k] != null) l.url = sv[l.k]; }); } catch (e) { }
-const saveLayers = () => { try { localStorage.setItem('eb-layers', JSON.stringify(Object.fromEntries(THL.map(l => [l.k, l.url])))); } catch (e) { } };
-function linkKind(u) {
-  if (/\{z\}.*\{x\}.*\{y\}|\{z\}.*\{y\}.*\{x\}/i.test(u)) return 'xyz';
-  if (/\/FeatureServer\/\d+\/?$/i.test(u)) return 'fs';
-  if (/\/MapServer\/?$/i.test(u)) return 'ms';
-  if (/service=wms|\/wms\b|WMSServer/i.test(u)) return 'wms';
-  if (/\.(geo)?json(\?|$)/i.test(u) || /f=geojson/i.test(u)) return 'geojson';
-  return null;
-}
-const KIND_L = () => ({ xyz: 'XYZ', fs: 'ArcGIS FeatureServer', ms: 'ArcGIS MapServer', wms: 'WMS', geojson: 'GeoJSON' });
-function tileUrl(u, kind) {
-  const base = u.replace(/\/+$/, '');
-  if (kind === 'ms') return `${base}/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=256,256&format=png32&transparent=true&f=image`;
-  if (kind === 'wms') return `${u}${u.includes('?') ? '&' : '?'}service=WMS&request=GetMap&version=1.1.1&format=image/png&transparent=true&srs=EPSG:3857&width=256&height=256&styles=&bbox={bbox-epsg-3857}`;
-  return u;
-}
-const LYR = {}; // k -> {on, kind}
-function renderThLayers() {
-  const box = $('#thLayers');
-  box.innerHTML = THL.map(l => { const kind = l.url ? linkKind(l.url) : null, st = LYR[l.k] || {}; return `<div style="padding:4px 0;border-bottom:1px solid var(--line)"><label><input type="checkbox" data-thk="${l.k}" ${st.on ? 'checked' : ''} ${kind ? '' : 'disabled'}><span class="sw" style="background:${l.c}"></span>${t(...l.id)}<small>${kind ? KIND_L()[kind] : t('belum ada tautan', 'no link')}</small></label><input class="in" data-thu="${l.k}" value="${esc(l.url)}" placeholder="${t('Tempel tautan MapServer, WMS, XYZ, atau GeoJSON', 'Paste a MapServer, WMS, XYZ or GeoJSON link')}" style="width:100%;height:26px;font-size:11.5px">${st.err ? `<small style="color:var(--bad);font-size:11px">${esc(st.err)}</small>` : ''}</div>`; }).join('')
-    + GEO.filter(g => g.kind === 'user').map(g => `<label><input type="checkbox" data-gu="${g.id}" ${g.on ? 'checked' : ''}><span class="sw" style="background:${g.color}"></span>${esc(g.name)}</label>`).join('')
-    + `<p class="hint" style="margin:8px 0 0">${t('Tautan KLHK di atas diperoleh dari direktori layanan publik dan belum diverifikasi dari pratinjau ini. Layanan pemerintah dapat berubah alamat atau membatasi akses dari luar Indonesia.', 'The KLHK links above come from the public service directory and are not verified from this preview. Government services may change address or restrict access from outside Indonesia.')}</p>`;
-  box.querySelectorAll('[data-thu]').forEach(i => i.onchange = () => { const l = THL.find(x => x.k === i.dataset.thu); l.url = i.value.trim(); saveLayers(); if (LYR[l.k]?.on) { removeTh(l.k); addTh(l); } renderThLayers(); });
-  box.querySelectorAll('[data-thk]').forEach(c => c.onchange = () => { const l = THL.find(x => x.k === c.dataset.thk); if (c.checked) addTh(l); else removeTh(l.k); });
-  box.querySelectorAll('[data-gu]').forEach(c => c.onchange = () => { const g = GEO.find(x => x.id === c.dataset.gu); if (g) { g.on = c.checked; syncGeo(); } });
-}
-function removeTh(k) { LYR[k] = { ...(LYR[k] || {}), on: false }; if (mapReady) { ['th-' + k, 'th-' + k + '-l'].forEach(id => { if (MAP.getLayer(id)) MAP.removeLayer(id); }); if (MAP.getSource('th-' + k)) MAP.removeSource('th-' + k); } const g = GEO.find(x => x.id === 'th-' + k); if (g) { g.on = false; syncGeo(); } }
-async function addTh(l) {
-  const kind = linkKind(l.url); LYR[l.k] = { on: true, kind, err: '' };
-  if (!kind) return;
-  if (kind === 'geojson' || kind === 'fs') {
-    const q = kind === 'fs' ? `${l.url.replace(/\/+$/, '')}/query?where=1%3D1&outFields=*&outSR=4326&f=geojson` : l.url;
-    try { const r = await fetch(q); if (!r.ok) throw new Error('HTTP ' + r.status); const fc = await r.json(); const feats = fc.type === 'FeatureCollection' ? fc.features : [fc]; const g = { id: 'th-' + l.k, kind: l.k, name: t(...l.id), color: l.c, fc: { type: 'FeatureCollection', features: feats }, on: true }; const ix = GEO.findIndex(x => x.id === g.id); if (ix >= 0) GEO[ix] = g; else GEO.push(g); syncGeo(); toast(t(`Layer "${g.name}" dimuat (${feats.length} fitur)`, `Layer "${g.name}" loaded (${feats.length} features)`)); }
-    catch (er) { LYR[l.k].err = t('Gagal memuat: ', 'Failed to load: ') + er.message + t(' (periksa tautan, CORS, atau koneksi)', ' (check the link, CORS or connection)'); renderThLayers(); }
-    return;
-  }
-  if (!mapReady) return;
-  const id = 'th-' + l.k; if (MAP.getSource(id)) { MAP.removeLayer(id); MAP.removeSource(id); }
-  MAP.addSource(id, { type: 'raster', tiles: [tileUrl(l.url, kind)], tileSize: 256 });
-  MAP.addLayer({ id, type: 'raster', source: id, paint: { 'raster-opacity': .65 } }, 'geo-fill');
-  toast(t(`Layer "${t(...l.id)}" ditambahkan sebagai ${KIND_L()[kind]}`, `Layer "${t(...l.id)}" added as ${KIND_L()[kind]}`));
-}
-$('#lnkAdd').onclick = () => { const u = $('#lnkUrl').value.trim(), nm = $('#lnkName').value.trim() || t('Layer tautan', 'Linked layer'); if (!linkKind(u)) { toast(t('Format tautan tidak dikenali. Gunakan MapServer, FeatureServer/0, WMS, XYZ {z}/{x}/{y}, atau GeoJSON.', 'Unrecognised link. Use MapServer, FeatureServer/0, WMS, XYZ {z}/{x}/{y} or GeoJSON.')); return; } const k = 'u' + Date.now(); THL.push({ k, id: [nm, nm], c: MPAL[THL.length % MPAL.length], url: u }); saveLayers(); renderThLayers(); addTh(THL[THL.length - 1]); $('#lnkUrl').value = ''; $('#lnkName').value = ''; };
 // ===== ekspor gambar =====
 function inlineSvg(src, extraH = 0, caption = '') {
   const clone = src.cloneNode(true), a = src.querySelectorAll('*'), b = clone.querySelectorAll('*');
