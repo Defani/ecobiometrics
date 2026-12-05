@@ -25,7 +25,7 @@
 ![Material Symbols](https://img.shields.io/badge/Ikon-Material_Symbols-4285F4?logo=googlefonts&logoColor=white)
 ![Fira Sans](https://img.shields.io/badge/Huruf-Fira_Sans-4285F4?logo=googlefonts&logoColor=white)
 
-**[Buka aplikasi](https://ecobiometrics.vercel.app)** · [Fitur](#fitur) · [Tangkapan layar](#tangkapan-layar) · [Arsitektur](#arsitektur-teknologi) · [Sitasi](#cara-mengutip)
+**[Buka aplikasi](https://ecobiometrics.vercel.app)** · **[Buku panduan](https://ecobiometrics.vercel.app/panduan.html)** ([PDF](docs/Buku-Panduan-EcoBiometrics.pdf)) · **[Ebook tutorial](docs/Ebook-Tutorial-EcoBiometrics.pdf)** · [Fitur](#fitur) · [Tangkapan layar](#tangkapan-layar) · [Arsitektur](#arsitektur-teknologi) · [Sitasi](#cara-mengutip)
 
 ![Beranda EcoBiometrics](docs/screenshots/01-beranda.png)
 
@@ -81,7 +81,7 @@ Saat proyek dimulai, pengguna mengisi judul penelitian, nama wilayah, singkatan 
 Sebaran setiap strata terhadap elevasi, suhu, atau variabel numerik lain: rata-rata ± SD per strata, ANOVA, histogram per kelas lingkungan, dan kalimat seperti "semai paling banyak dijumpai pada ketinggian 880–900 m, sedangkan pancang pada …".
 
 ### 5. Statistik seperti perangkat lunak statistik
-Antarmuka tiga panel: menu analisis berkategori, panel variabel dengan **seret dan lepas** ke kotak peran (Dependen, Faktor, Kovariat), dan panel hasil berisi tabel, grafik, serta insight.
+Tata letak seperti aplikasi statistik desktop: **ribbon menu** berkategori di atas (Deskriptif, Uji beda rata-rata, Nonparametrik, Korelasi dan regresi, Multivariat), **panel dialog** variabel dengan seret dan lepas ke kotak peran (Dependen, Faktor, Kovariat), **jendela keluaran** bertabel gaya APA dengan tombol Salin dan Cetak, serta **bilah status** (data, jumlah baris, tingkat analisis).
 
 | Kategori | Analisis |
 |---|---|
@@ -97,7 +97,7 @@ Analisis dapat dijalankan pada tingkat baris (individu) atau tingkat plot (agreg
 Kurva akumulasi spesies dengan pita 95%, penduga kekayaan Chao1, ACE, dan Jackknife, rarefaksi Hurlbert per strata, matriks ketidakmiripan Bray-Curtis, ordinasi, dan pengelompokan plot.
 
 ### 7. Grafik kualitas publikasi
-- Latar selalu putih, sudut tegas, dan sumbu berbentuk L dengan tick.
+- Gaya perangkat lunak grafik ilmiah: latar putih, bingkai sumbu penuh, tick mayor dan minor mengarah ke dalam, huruf Arial hitam, batang bergaris tepi tipis, tanpa garis kisi (dapat dinyalakan).
 - Setiap gambar memiliki tab **Grafik | Tabel** dan pilihan jenis grafik (batang, garis, titik-batang, batang horizontal).
 - Ringkasan di bawah grafik menyebut entitasnya, misalnya "Paling sedikit: 4 spesies, Plot P20".
 - Penyunting cepat: keterangan, huruf, ukuran teks, garis kisi, 12 palet dengan gambar mini, ukuran dalam mm, dan **ekspor PNG 600 dpi** (metadata dpi tertanam) atau SVG.
@@ -108,6 +108,7 @@ Editor kanvas berbasis Fabric.js dari [Ploots Click](https://github.com/Defani/P
 
 ### 9. WebGIS MapLibre
 - Tampilan awal: zonasi resmi TN Gunung Ciremai (BIG Satu Peta) dan titik plot dari lembar data.
+- Ruang kerja berpanel: panel kiri membulat terpisah dari peta berbingkai; legenda, bilah alat, koordinat, dan pita peta dasar melayang di dalam peta.
 - Panel bertab **Cari · Layer · Katalog · Impor · Analisis** dengan legenda yang membaca legenda layanan ArcGIS secara langsung.
 - Katalog layer dari tautan layanan: kawasan hutan dan PIPPIB (Kemenhut), zonasi dan batas kawasan konservasi (BIG), batas administrasi, tutupan pohon dan kehilangan hutan (GFW), tujuh indeks bahaya InaRISK, serta okurensi GBIF dan iNaturalist.
 - Susunan layer dapat diubah (naik, turun, seret), dengan opasitas, simbologi per atribut, dan zoom ke layer.
@@ -118,11 +119,22 @@ Editor kanvas berbasis Fabric.js dari [Ploots Click](https://github.com/Defani/P
 ### 10. Tata letak peta (Layout Composer)
 [Layout Composer](https://github.com/Defani/Layout-Composer) disematkan dengan seluruh fiturnya: elemen peta, inset, legenda, arah utara, skala batang dan numerik, grid koordinat, teks, tabel, LaTeX, Mermaid, gambar, simbol, dan bentuk. Semua elemen dapat digeser dan diubah ukurannya. Tersedia lima template EcoBiometrics (A4 lanskap panel kanan, A4 potret panel bawah, A3 poster, A4 judul atas, dan A3 potret adaptasi FOLUR) dengan logo dan tanda **Built with EcoBiometrics**. Ekspor **PNG, JPG, PDF, GeoPDF**, dan SVG.
 
-### 11. Katalog metode
-Setiap metode disajikan berurutan: asal-usul rumus (penemu dan tahun), fungsi, rumus dan simbol, contoh data dummy yang dihitung langsung, cara membaca grafik, interpretasi bergaya "Menurut …, hal ini berarti …", kesimpulan, dan referensi berlabel Zotero atau Standar.
+### 11. Pusat pembelajaran
+Katalog materi bergaya kursus: pencarian, filter kelompok/tingkat/jenis metode, dan kartu bersampul. Setiap materi disajikan berurutan: asal-usul rumus (penemu dan tahun), fungsi, rumus dan simbol, contoh data dummy yang dihitung langsung, cara membaca grafik, interpretasi bergaya "Menurut …, hal ini berarti …", kesimpulan, dan referensi berlabel Zotero atau Standar.
 
-### 12. Dua bahasa dan tema
-Seluruh antarmuka dan teks hasil tersedia dalam Bahasa Indonesia baku dan bahasa Inggris. Tema terang dan gelap tersedia; latar grafik tetap putih untuk keperluan jurnal.
+### 12. Dua bahasa, tema, dan tampilan ponsel
+Seluruh antarmuka dan teks hasil tersedia dalam Bahasa Indonesia baku dan bahasa Inggris melalui toggle ID/EN. Toggle tema terang/gelap memakai peralihan halus; latar grafik tetap putih untuk keperluan jurnal. Tata letak menyesuaikan layar ponsel.
+
+### 13. Buku panduan
+[Buku panduan](https://ecobiometrics.vercel.app/panduan.html) memuat langkah penggunaan setiap menu, landasan teori indeks dan uji statistik, tabel pemilihan uji, cara menulis hasil, pertanyaan umum, glosarium, dan daftar pustaka. Versi cetak tersedia sebagai [PDF](docs/Buku-Panduan-EcoBiometrics.pdf).
+
+
+### 14. Ebook tutorial dan data dummy
+[Ebook tutorial](docs/Ebook-Tutorial-EcoBiometrics.pdf) (PDF A4, ±120 halaman, juga tersedia sebagai [halaman web](https://ecobiometrics.vercel.app/tutorial.html)) memandu dari mengunggah data sampai menyusun bab hasil: konsep inventarisasi, aturan menyiapkan tabel, unggah dan pemetaan kolom, lembar data, setiap bagian analisis beserta rumus dan contoh hitung, 17 uji statistik satu per satu (tujuan, asumsi, langkah, hasil, cara membaca, contoh kalimat laporan), analisis komunitas, WebGIS dan tata letak, editor plot, studi kasus, pemecahan masalah, glosarium, rangkuman rumus, dan daftar pustaka ber-DOI.
+
+Seluruh contoh memakai data dummy (fiktif) 40 plot, 1.009 baris, 30 spesies di sekitar TN Gunung Ciremai:
+- [data_tutorial_ciremai.xlsx](data/tutorial/data_tutorial_ciremai.xlsx) · [CSV](data/tutorial/data_tutorial_ciremai.csv) · [data_latihan_kotor.csv](data/tutorial/data_latihan_kotor.csv) (untuk latihan pembersihan data)
+- Buka langsung di aplikasi: `https://ecobiometrics.vercel.app/?data=data/tutorial/data_tutorial_ciremai.xlsx#analisis`
 
 ## Tangkapan layar
 
@@ -138,7 +150,7 @@ Seluruh antarmuka dan teks hasil tersedia dalam Bahasa Indonesia baku dan bahasa
 | **WebGIS** | ![Peta](docs/screenshots/09-peta.png) |
 | **Tata letak peta** | ![Tata letak](docs/screenshots/10-tata-letak.png) |
 | **Editor plot** | ![Editor plot](docs/screenshots/11-editor-plot.png) |
-| **Katalog metode** | ![Katalog metode](docs/screenshots/12-katalog-metode.png) |
+| **Pusat pembelajaran** | ![Katalog metode](docs/screenshots/12-katalog-metode.png) |
 
 ## Arsitektur teknologi
 
@@ -195,6 +207,7 @@ Struktur berkas:
 
 ```text
 index.html                    aplikasi (HTML, CSS, dan JavaScript dalam satu berkas)
+panduan.html                  buku panduan (versi PDF di docs/)
 logo.svg                      logo EcoBiometrics
 data/tngc_zonasi.geojson      zonasi TN Gunung Ciremai (BIG Satu Peta)
 vendor/layout-composer/       Layout Composer (MIT) dan template EcoBiometrics
@@ -215,7 +228,7 @@ legacy/                       versi lama Biomet Indeks
 | Impor spasial | shpjs, @tmcw/togeojson, JSZip, sql.js (GeoPackage) |
 | Tata letak peta | Layout Composer, penulis GeoPDF dengan kamus `Viewport`/`Measure` GEO |
 | Editor plot | Ploots Click (Fabric.js) |
-| Huruf dan ikon | Fira Sans, Material Symbols Outlined |
+| Huruf dan ikon | Fira Sans; set ikon garis tipis satu warna buatan sendiri (navigasi, ribbon statistik, panel peta) dan Material Symbols Outlined untuk ikon kecil |
 | Hosting | Vercel (deploy otomatis dari `main`); kompatibel dengan GitHub Pages |
 
 ## Cara memakai
@@ -264,7 +277,7 @@ Setiap push ke `main` ter-deploy otomatis ke Vercel.
 | 4 | Desain petak bersarang | Petak 2 × 2, 5 × 5, 10 × 10, dan 20 × 20 m serta alasan analisis per strata |
 | 5 | Lembar data | Lembar seperti Excel, Enter menambah baris, tempel, filter, pivot, peran kolom |
 | 6 | Bab hasil otomatis | Paragraf dengan sitasi, insight, kesimpulan, dan daftar pustaka |
-| 7 | Grafik publikasi | Latar putih, sumbu L, tab tabel, jenis grafik, 12 palet, ekspor 600 dpi |
+| 7 | Grafik publikasi | Bingkai penuh, tick ke dalam dan minor, Arial, tab tabel, jenis grafik, 12 palet, ekspor 600 dpi |
 | 8 | Editor plot | Ploots Click: grafik yang dapat disunting penuh di kanvas Fabric.js |
 | 9 | Eksplorasi lingkungan | Strata terhadap elevasi dan suhu |
 | 10 | Statistik | Antarmuka seret dan lepas, 17 analisis dalam 5 kategori |
@@ -295,4 +308,4 @@ Jika EcoBiometrics dipakai dalam penelitian atau publikasi, kutip sebagai beriku
 
 Kode EcoBiometrics dirilis di bawah [Lisensi MIT](LICENSE), © 2026 Agus Yadi Ismail dan Defani Arman Alfitriansyah.
 
-Komponen pihak ketiga tetap mengikuti lisensinya masing-masing: Layout Composer (MIT), Ploots Click (MIT), MapLibre GL JS (BSD-3-Clause), SheetJS Community Edition (Apache-2.0), shpjs (MIT), @tmcw/togeojson (BSD-2-Clause), JSZip (MIT), sql.js (MIT), Material Symbols (Apache-2.0), dan Fira Sans (OFL). Data peta dasar © kontributor OpenStreetMap (ODbL); zonasi TNGC dari BIG Satu Peta. Foto beranda: Tni_fans111, *Hutan di Taman Nasional Gunung Gede Pangrango*, CC BY-SA 4.0, Wikimedia Commons.
+Komponen pihak ketiga tetap mengikuti lisensinya masing-masing: Layout Composer (MIT), Ploots Click (MIT), MapLibre GL JS (BSD-3-Clause), SheetJS Community Edition (Apache-2.0), shpjs (MIT), @tmcw/togeojson (BSD-2-Clause), JSZip (MIT), sql.js (MIT), Material Symbols (Apache-2.0), dan Fira Sans (OFL). Data peta dasar © kontributor OpenStreetMap (ODbL); zonasi TNGC dari BIG Satu Peta. Foto beranda: BastianKyle, *Taman Nasional Gunung Ciremai Jawa Barat*, CC BY-SA 4.0, Wikimedia Commons; foto hutan: Tni_fans111, CC BY-SA 4.0, Wikimedia Commons.

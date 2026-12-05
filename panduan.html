@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buku Panduan EcoBiometrics</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+:root{--bg:#f4f5ef;--paper:#fff;--ink:#20261c;--mute:#5f6656;--line:#d9ddcf;--soft:#ecefe5;--accent:#3f6f3a;--acc-tx:#2f5a2b;--och:#b0782a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1e1e;--paper:#2c2c2c;--ink:#ececec;--mute:#b3b3b3;--line:#3a3a3a;--soft:#252525;--accent:#7fb45c;--acc-tx:#a9cf8c;--och:#e0be78}}
+:root[data-theme="dark"]{--bg:#1e1e1e;--paper:#2c2c2c;--ink:#ececec;--mute:#b3b3b3;--line:#3a3a3a;--soft:#252525;--accent:#7fb45c;--acc-tx:#a9cf8c;--och:#e0be78}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.75 "Fira Sans","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc-tx)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;height:56px;padding:0 20px;background:var(--paper);border-bottom:1px solid var(--line)}
+.top img{width:30px;height:30px}
+.top b{font-size:15px;letter-spacing:.02em}
+.top b small{display:block;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--acc-tx)}
+.top .sp{flex:1}
+.top a.btn{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-size:13px;font-weight:600}
+.top button{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 13px inherit;cursor:pointer}
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1280px;margin:0 auto;gap:36px;padding:28px 24px 80px}
+nav.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;font-size:13.5px}
+nav.toc h4{margin:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+nav.toc a{display:block;padding:5px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+nav.toc a:hover{background:var(--soft);color:var(--ink)}
+nav.toc a.sub{padding-left:24px;font-size:12.5px}
+main{min-width:0}
+.cover{border-radius:18px;overflow:hidden;color:#fff;background:#1d2a1a url("https://commons.wikimedia.org/wiki/Special:FilePath/Taman%20Nasional%20Gunung%20Ciremai%20Jawa%20Barat.jpg?width=1800") center 35%/cover;position:relative;margin-bottom:28px}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,20,12,.85),rgba(12,20,12,.35))}
+.cover>div{position:relative;padding:56px 44px}
+.cover small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#bcd99f;font-weight:600}
+.cover h1{font-size:40px;line-height:1.1;margin:10px 0 12px;max-width:16ch}
+.cover p{max-width:56ch;margin:0;color:#e4eadc}
+.cover .meta{margin-top:22px;font-size:13px;color:#cfd8c4}
+section.ch{background:var(--paper);border-radius:16px;padding:30px 34px;margin-bottom:22px;box-shadow:0 1px 2px rgba(20,32,18,.05),0 6px 20px rgba(20,32,18,.05)}
+:root[data-theme="dark"] section.ch{box-shadow:0 0 0 1px var(--line)}
+h2{display:flex;align-items:center;gap:12px;font-size:24px;line-height:1.25;margin:0 0 14px}
+h2 .no{display:grid;place-items:center;min-width:38px;height:38px;border-radius:11px;background:rgba(63,111,58,.12);color:var(--acc-tx);font-size:16px}
+h3{font-size:17.5px;margin:24px 0 6px}
+p{margin:0 0 12px;text-align:justify;hyphens:auto}
+ol,ul{margin:0 0 14px;padding-left:22px}
+li{margin:3px 0}
+.f{font:italic 19px/1.6 "Cambria Math","Times New Roman",serif;background:var(--soft);border-radius:12px;padding:12px 18px;margin:8px 0 12px;overflow-x:auto;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+figure{margin:14px 0 18px}
+figure img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.note{background:rgba(176,120,42,.1);border-radius:12px;padding:12px 16px;margin:10px 0 14px;font-size:14.5px}
+.note b{color:var(--och)}
+.ref p{text-align:left;padding-left:2em;text-indent:-2em;font-size:14px}
+kbd{font:12px Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+@media (max-width:900px){.shell{grid-template-columns:1fr;padding:16px}nav.toc{position:static;max-height:none}.cover>div{padding:34px 22px}.cover h1{font-size:30px}section.ch{padding:22px 18px}}
+@media print{
+  @page{size:A4;margin:16mm 15mm}
+  :root{--bg:#fff;--paper:#fff;--ink:#111;--mute:#444;--line:#ccc;--soft:#f2f4ee}
+  body{font-size:11pt;line-height:1.6}
+  .top,nav.toc{display:none}
+  .shell{display:block;padding:0;max-width:none}
+  .cover{border-radius:0;min-height:250mm;display:flex;align-items:flex-end;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cover h1{font-size:34pt}
+  section.ch{box-shadow:none;padding:0;margin:0 0 10mm;page-break-before:always;border-radius:0}
+  h2 .no{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  figure,table,.f,.note{page-break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><img src="logo.svg" alt=""><b><small>Eco</small>Biometrics</b><span class="sp"></span><a href="docs/Ebook-Tutorial-EcoBiometrics.pdf" style="font-size:13px;font-weight:600">Ebook tutorial</a><a href="docs/Buku-Panduan-EcoBiometrics.pdf" download style="font-size:13px;font-weight:600">Unduh PDF</a><button onclick="print()">Cetak</button><a class="btn" href="./">Buka aplikasi</a></header>
+<div class="shell">
+<nav class="toc" aria-label="Daftar isi"><h4>Daftar isi</h4>
+<a href="#bab1">1. Pendahuluan</a><a href="#bab2">2. Memulai</a><a href="#bab3">3. Menyiapkan data</a><a href="#bab4">4. Lembar data</a><a href="#bab5">5. Analisis keanekaragaman dan struktur</a><a class="sub" href="#bab5a">Teori indeks</a><a href="#bab6">6. Eksplorasi lingkungan</a><a href="#bab7">7. Statistik</a><a class="sub" href="#bab7a">Memilih uji</a><a href="#bab8">8. Analisis komunitas</a><a href="#bab9">9. Grafik dan Editor plot</a><a href="#bab10">10. WebGIS</a><a href="#bab11">11. Tata letak peta</a><a href="#bab12">12. Pusat pembelajaran</a><a href="#bab13">13. Menulis hasil penelitian</a><a href="#bab14">14. Pertanyaan umum</a><a href="#bab15">15. Glosarium</a><a href="#pustaka">Daftar pustaka</a></nav>
+<main>
+<div class="cover"><div><small>Buku panduan pengguna · Versi 2.0</small><h1>Buku Panduan EcoBiometrics</h1><p>Panduan lengkap penggunaan aplikasi analisis vegetasi, disertai landasan teori setiap indeks dan uji statistik, cara membaca grafik, serta cara menuliskan hasilnya dalam naskah ilmiah.</p><div class="meta">Agus Yadi Ismail dan Defani Arman Alfitriansyah · 2026 · ecobiometrics.vercel.app</div></div></div>
+
+<section class="ch" id="bab1"><h2><span class="no">1</span>Pendahuluan</h2>
+<p>EcoBiometrics adalah aplikasi web untuk mengolah data inventarisasi vegetasi menjadi indeks keanekaragaman, parameter struktur tegakan, uji statistik, analisis komunitas, peta, dan grafik kualitas publikasi. Aplikasi berjalan sepenuhnya di peramban sehingga data lapangan tidak dikirim ke server. Seluruh hasil disusun dalam bentuk bab hasil artikel ilmiah: paragraf dengan angka yang mengikuti data, rujukan silang ke gambar dan tabel, sitasi yang tertaut ke daftar pustaka, insight, dan kesimpulan.</p>
+<h3>Untuk siapa aplikasi ini</h3>
+<p>Aplikasi ditujukan bagi peneliti, dosen, mahasiswa, dan pengelola kawasan yang melakukan inventarisasi vegetasi dengan unit contoh berupa plot atau petak, baik pada tingkat semai, pancang, tiang, maupun pohon.</p>
+<h3>Kebutuhan sistem</h3>
+<ul><li>Peramban modern (Chrome, Edge, Firefox, atau Safari versi terbaru) di komputer atau ponsel.</li><li>Koneksi internet untuk memuat aplikasi, peta dasar, dan layer layanan peta. Perhitungan analisis tidak memerlukan internet setelah aplikasi termuat.</li><li>Layar minimal 1280 px disarankan untuk tata letak peta dan Editor plot.</li></ul>
+<h3>Struktur menu</h3>
+<table><tr><th>Menu</th><th>Fungsi</th></tr>
+<tr><td>Menu</td><td>Ringkasan proyek dan pintu masuk ke seluruh modul.</td></tr>
+<tr><td>Lembar data</td><td>Memasukkan, menempel, membuka, membersihkan, dan menyaring data.</td></tr>
+<tr><td>Analisis</td><td>Kekayaan, keanekaragaman, kemerataan, komposisi, INP, struktur diameter, perbandingan strata.</td></tr>
+<tr><td>Eksplorasi</td><td>Sebaran strata terhadap elevasi, suhu, dan variabel lingkungan lain.</td></tr>
+<tr><td>Statistik</td><td>Uji deskriptif, beda, nonparametrik, korelasi, regresi, dan multivariat.</td></tr>
+<tr><td>Komunitas</td><td>Akumulasi spesies, penduga kekayaan, rarefaksi, ketidakmiripan, klaster.</td></tr>
+<tr><td>Peta</td><td>WebGIS interaktif dan tata letak peta cetak.</td></tr>
+<tr><td>Editor plot</td><td>Menyunting grafik lebih lanjut di kanvas.</td></tr>
+<tr><td>Pembelajaran</td><td>Katalog materi setiap metode beserta teori dan contoh.</td></tr></table>
+</section>
+
+<section class="ch" id="bab2"><h2><span class="no">2</span>Memulai</h2>
+<ol><li>Buka <a href="https://ecobiometrics.vercel.app">ecobiometrics.vercel.app</a>. Animasi logo tampil sekali pada setiap sesi peramban.</li>
+<li>Pilih <b>Mulai proyek</b> pada beranda, lalu isi profil proyek: judul penelitian, nama wilayah, singkatan wilayah (misalnya TNGC), jenis kawasan, tahun survei, dan nama peneliti.</li>
+<li>Profil proyek dipakai di seluruh kalimat hasil, keterangan gambar, dan judul peta. Profil dapat diubah kapan saja melalui tombol profil di bilah atas.</li>
+<li>Gunakan toggle <b>ID/EN</b> untuk mengganti bahasa seluruh antarmuka dan teks hasil, serta toggle matahari/bulan untuk tema terang atau gelap. Latar grafik tetap putih pada kedua tema karena ditujukan untuk publikasi.</li></ol>
+<figure><img src="docs/screenshots/02-menu.png" alt="Menu utama"><figcaption>Gambar 2.1. Menu utama berisi ringkasan proyek dan kartu modul.</figcaption></figure>
+<div class="note"><b>Catatan.</b> Data disimpan di memori peramban selama halaman terbuka. Simpan hasil kerja dengan mengekspor tabel ke CSV/XLSX sebelum menutup halaman.</div>
+</section>
+
+<section class="ch" id="bab3"><h2><span class="no">3</span>Menyiapkan data</h2>
+<p>EcoBiometrics menerima data dalam <b>format panjang</b>: satu baris untuk satu catatan (satu individu atau satu kelompok individu spesies yang sama di satu plot). Nama kolom bebas karena peran kolom ditetapkan di dalam aplikasi.</p>
+<table><tr><th>Kolom</th><th>Isi</th><th>Wajib</th></tr>
+<tr><td>Kode plot</td><td>Identitas unit contoh, misalnya P01</td><td>Ya</td></tr>
+<tr><td>Spesies</td><td>Nama ilmiah atau nama lokal</td><td>Disarankan</td></tr>
+<tr><td>Strata / tingkat</td><td>Semai, Pancang, Tiang, atau Pohon</td><td>Disarankan</td></tr>
+<tr><td>Jumlah individu</td><td>Bilangan bulat; bila kosong setiap baris dihitung satu individu</td><td>Tidak</td></tr>
+<tr><td>Diameter, tinggi</td><td>Dalam cm dan m; dipakai untuk dominansi dan struktur</td><td>Tidak</td></tr>
+<tr><td>Lintang, bujur</td><td>Derajat desimal WGS 84; dipakai di peta</td><td>Tidak</td></tr>
+<tr><td>Elevasi, suhu, dan lainnya</td><td>Variabel lingkungan numerik</td><td>Tidak</td></tr></table>
+<h3>Ukuran plot</h3>
+<p>Ukuran subplot yang lazim dipakai di Indonesia adalah 2 × 2 m untuk semai, 5 × 5 m untuk pancang, 10 × 10 m untuk tiang, dan 20 × 20 m untuk pohon. Karena luas subplot berbeda, kerapatan per hektare dan INP dihitung per strata, bukan untuk gabungan strata.</p>
+<h3>Format berkas</h3>
+<p>Berkas CSV, TSV, XLS, dan XLSX dapat dibuka langsung. Desimal koma (34,2) maupun titik (34.2) dikenali otomatis. Tabel juga dapat ditempel langsung dari Excel atau Google Sheets.</p>
+</section>
+
+<section class="ch" id="bab4"><h2><span class="no">4</span>Lembar data</h2>
+<figure><img src="docs/screenshots/03-lembar-data.png" alt="Lembar data"><figcaption>Gambar 4.1. Lembar data dengan bilah alat, filter, dan tampilan strata.</figcaption></figure>
+<h3>Mengisi data</h3>
+<ul><li>Lembar dibuka kosong. Klik <b>Muat data contoh</b> untuk mencoba data 20 plot di TN Gunung Ciremai.</li>
+<li>Klik sel untuk menyunting. Tekan <kbd>Enter</kbd> pada baris terakhir untuk menambah baris baru.</li>
+<li>Tempel blok sel dengan <kbd>Ctrl</kbd>+<kbd>V</kbd>; kolom baru dibuat bila tempelan lebih lebar dari tabel.</li></ul>
+<h3>Merapikan data</h3>
+<ul><li><b>Tipe kolom</b>: Teks, Numerik, Kategori, atau Tanggal. Sel numerik yang tidak valid ditandai.</li>
+<li><b>Filter</b> per kolom menerima teks, kategori, atau ekspresi angka seperti <code>&gt;10</code> dan <code>5..20</code>.</li>
+<li><b>Pencarian</b> global dan <b>pengurutan</b> dengan klik judul kolom.</li>
+<li><b>Pilih baris</b> untuk dikecualikan dari analisis atau dihapus.</li>
+<li><b>Pivot</b> menyusun baris × kolom dengan agregasi hitung, jumlah, rata-rata, minimum, atau maksimum.</li></ul>
+<h3>Baris aktif</h3>
+<p>Seluruh modul memakai <b>baris aktif</b> yang sama, yaitu baris yang lolos filter, tidak dikecualikan, dan berada dalam strata yang dipilih (Semua, Semai, Pancang, Tiang, Pohon).</p>
+<h3>Peran kolom</h3>
+<p>Aplikasi menebak peran setiap kolom dari nama dan isinya. Periksa bilah <b>Kolom yang dianalisis</b> di setiap halaman analisis; ubah bila tebakan keliru. Kolom jumlah yang sebenarnya nomor urut (1, 2, 3, …) dikenali dan tidak dipakai sebagai jumlah.</p>
+</section>
+
+<section class="ch" id="bab5"><h2><span class="no">5</span>Analisis keanekaragaman dan struktur</h2>
+<figure><img src="docs/screenshots/04-analisis.png" alt="Analisis"><figcaption>Gambar 5.1. Halaman Analisis dengan bagian bernomor dan dock navigasi di kanan.</figcaption></figure>
+<p>Halaman Analisis tersusun atas bagian bernomor: ringkasan hasil, kekayaan dan kelimpahan per plot, keanekaragaman dan kemerataan, komposisi, struktur vegetasi, perbandingan antarstrata, dan daftar pustaka. Setiap bagian memuat pengantar metode dengan sitasi, paragraf hasil, gambar, tabel, interpretasi, dan kesimpulan. Dock di kanan layar menampilkan nomor bagian untuk berpindah cepat.</p>
+<h3 id="bab5a">Teori indeks</h3>
+<p><b>Kekayaan spesies (S)</b> adalah banyaknya spesies berbeda dalam unit contoh, sedangkan <b>kelimpahan (N)</b> adalah jumlah individu. Nilai S sangat dipengaruhi jumlah individu yang tercatat sehingga perbandingan S antarplot hanya sahih bila upaya sampling setara (Gotelli dan Colwell, 2001).</p>
+<p><b>Indeks Shannon-Wiener (H′)</b> diturunkan dari teori informasi Shannon (1948). Indeks ini menggabungkan kekayaan dan kemerataan.</p>
+<div class="f">H′ = −Σ p<sub>i</sub> ln p<sub>i</sub>,&nbsp;&nbsp; p<sub>i</sub> = n<sub>i</sub> / N</div>
+<p>Kriteria yang lazim dipakai: H′ &lt; 1 rendah, 1 ≤ H′ ≤ 3 sedang, H′ &gt; 3 tinggi (Magurran, 2004).</p>
+<p><b>Indeks Simpson</b> (Simpson, 1949) menyatakan peluang dua individu yang diambil acak berasal dari spesies yang sama (D). Keanekaragaman dinyatakan sebagai 1 − D; nilai mendekati 1 menunjukkan keanekaragaman tinggi.</p>
+<div class="f">D = Σ p<sub>i</sub><sup>2</sup>,&nbsp;&nbsp; keanekaragaman = 1 − D</div>
+<p><b>Kemerataan Pielou (E)</b> (Pielou, 1966) membandingkan H′ dengan nilai maksimumnya. Nilai mendekati 1 berarti individu tersebar merata antarspesies.</p>
+<div class="f">E = H′ / ln S</div>
+<p><b>Indeks Margalef (D<sub>mg</sub>)</b> (Margalef, 1958) mengoreksi kekayaan terhadap jumlah individu, dan <b>indeks Berger-Parker</b> (Berger dan Parker, 1970) menyatakan proporsi spesies paling melimpah sebagai ukuran dominansi.</p>
+<div class="f">D<sub>mg</sub> = (S − 1) / ln N,&nbsp;&nbsp; d = N<sub>max</sub> / N</div>
+<p><b>Indeks Nilai Penting (INP)</b> (Curtis dan McIntosh, 1951; Mueller-Dombois dan Ellenberg, 1974) menggabungkan kerapatan relatif (KR), frekuensi relatif (FR), dan dominansi relatif (DR). Pada semai dan pancang INP = KR + FR (maksimum 200%), sedangkan pada tiang dan pohon INP = KR + FR + DR (maksimum 300%).</p>
+<div class="f">KR = K<sub>i</sub>/ΣK × 100%,&nbsp; FR = F<sub>i</sub>/ΣF × 100%,&nbsp; DR = D<sub>i</sub>/ΣD × 100%,&nbsp; D<sub>i</sub> = Σ ¼πd²</div>
+<p><b>Sebaran kelas diameter</b> yang membentuk huruf J terbalik menandakan regenerasi berjalan baik: jumlah individu berdiameter kecil jauh lebih banyak daripada individu besar.</p>
+<p><b>Indeks kesamaan Sørensen</b> (Sørensen, 1948) membandingkan komposisi spesies dua komunitas, misalnya semai dan pohon, sebagai indikator kesinambungan regenerasi.</p>
+<div class="f">IS = 2C / (A + B)</div>
+</section>
+
+<section class="ch" id="bab6"><h2><span class="no">6</span>Eksplorasi lingkungan</h2>
+<figure><img src="docs/screenshots/05-eksplorasi.png" alt="Eksplorasi"><figcaption>Gambar 6.1. Sebaran strata terhadap variabel lingkungan.</figcaption></figure>
+<p>Pilih variabel lingkungan (elevasi, suhu, atau kolom numerik lain). Aplikasi menyajikan rata-rata ± simpangan baku per strata, ANOVA antarstrata, histogram per kelas lingkungan, dan kalimat interpretasi seperti "semai paling banyak dijumpai pada ketinggian 880–900 m". Hasil ini membantu menunjukkan zona tempat regenerasi terkonsentrasi.</p>
+</section>
+
+<section class="ch" id="bab7"><h2><span class="no">7</span>Statistik</h2>
+<figure><img src="docs/screenshots/06-statistik-regresi.png" alt="Statistik"><figcaption>Gambar 7.1. Modul Statistik: menu analisis, panel variabel, dan panel hasil.</figcaption></figure>
+<ol><li>Pilih analisis dari ribbon menu di bagian atas: Deskriptif, Uji beda rata-rata, Nonparametrik, Korelasi dan regresi, serta Multivariat. Setiap tombol membuka daftar uji.</li>
+<li>Pilih tingkat data: <b>per baris</b> (individu) atau <b>per plot</b> (agregat per plot).</li>
+<li>Seret variabel dari daftar ke kotak peran (Dependen, Faktor, Kovariat), atau pilih lalu klik tombol panah.</li>
+<li>Hasil tampil di jendela Keluaran di kanan: tabel bergaya APA, grafik, dan interpretasi dalam kalimat. Tombol Salin dan Cetak ada di kepala jendela; bilah status di bawah menampilkan data, jumlah baris, dan tingkat analisis.</li></ol>
+<h3 id="bab7a">Memilih uji yang tepat</h3>
+<table><tr><th>Pertanyaan</th><th>Data memenuhi normalitas</th><th>Data tidak normal</th></tr>
+<tr><td>Rata-rata satu kelompok vs nilai acuan</td><td>Uji t satu sampel</td><td>Wilcoxon bertanda</td></tr>
+<tr><td>Dua kelompok bebas</td><td>Uji t sampel bebas (Welch bila varians berbeda)</td><td>Mann-Whitney U</td></tr>
+<tr><td>Dua pengukuran berpasangan</td><td>Uji t berpasangan</td><td>Wilcoxon bertanda</td></tr>
+<tr><td>Tiga kelompok atau lebih</td><td>ANOVA satu arah + post hoc Holm</td><td>Kruskal-Wallis</td></tr>
+<tr><td>Dua faktor</td><td>ANOVA dua arah</td><td>Transformasi data atau analisis terpisah</td></tr>
+<tr><td>Hubungan dua variabel numerik</td><td>Pearson</td><td>Spearman atau Kendall</td></tr>
+<tr><td>Hubungan dua variabel kategori</td><td colspan="2">Khi-kuadrat dengan Cramér's V</td></tr>
+<tr><td>Memprediksi variabel dari variabel lain</td><td colspan="2">Regresi linear (periksa residu)</td></tr>
+<tr><td>Meringkas banyak variabel</td><td colspan="2">PCA; pengelompokan dengan k-means atau klaster Ward</td></tr></table>
+<p><b>Normalitas</b> diuji dengan Shapiro-Wilk (Shapiro dan Wilk, 1965; Royston, 1995) dan <b>homogenitas varians</b> dengan uji Levene (Levene, 1960). Nilai p &lt; 0,05 menandakan perbedaan atau hubungan yang signifikan pada taraf 5%. Laporkan juga besaran efek (misalnya η², r, atau Cramér's V) karena signifikansi tidak sama dengan besarnya pengaruh (Cohen, 1988).</p>
+<figure><img src="docs/screenshots/07-statistik-anova.png" alt="ANOVA"><figcaption>Gambar 7.2. Contoh hasil ANOVA satu arah dengan tabel dan diagram kotak.</figcaption></figure>
+</section>
+
+<section class="ch" id="bab8"><h2><span class="no">8</span>Analisis komunitas</h2>
+<figure><img src="docs/screenshots/08-komunitas.png" alt="Komunitas"><figcaption>Gambar 8.1. Kurva akumulasi spesies dan penduga kekayaan.</figcaption></figure>
+<p><b>Kurva akumulasi spesies</b> menunjukkan pertambahan spesies seiring bertambahnya plot. Kurva yang melandai menandakan upaya sampling sudah memadai. <b>Penduga Chao1, ACE, dan Jackknife</b> memperkirakan kekayaan sebenarnya termasuk spesies yang belum tercatat (Chao, 1984). <b>Rarefaksi Hurlbert</b> (Hurlbert, 1971) menyetarakan kekayaan pada jumlah individu yang sama agar strata dapat dibandingkan. <b>Ketidakmiripan Bray-Curtis</b> (Bray dan Curtis, 1957) mengukur perbedaan komposisi antarplot dengan nilai 0 (identik) sampai 1 (tidak ada spesies bersama).</p>
+<div class="f">BC<sub>jk</sub> = Σ|x<sub>ij</sub> − x<sub>ik</sub>| / Σ(x<sub>ij</sub> + x<sub>ik</sub>)</div>
+</section>
+
+<section class="ch" id="bab9"><h2><span class="no">9</span>Grafik dan Editor plot</h2>
+<p>Setiap gambar memiliki tab <b>Grafik</b> dan <b>Tabel</b>, pilihan jenis grafik, serta ringkasan di bawahnya yang menyebut plot atau kelas dengan nilai terendah dan tertinggi. Penyunting cepat mengatur keterangan, huruf, ukuran teks, garis kisi, palet (12 pilihan), dan ukuran gambar dalam mm. Ekspor bawaan adalah <b>PNG 600 dpi</b> dengan metadata dpi tertanam, atau SVG untuk grafik vektor.</p>
+<p>Tombol <b>Editor plot</b> mengirim data gambar ke Ploots Click. Grafik digambar ulang sebagai objek kanvas yang dapat disunting penuh: jenis grafik, palet, sumbu, legenda, anotasi, bentuk, LaTeX, lapisan, dan ekspor.</p>
+<figure><img src="docs/screenshots/11-editor-plot.png" alt="Editor plot"><figcaption>Gambar 9.1. Editor plot berbasis kanvas.</figcaption></figure>
+<p>Setiap paragraf dan tabel memiliki tombol <b>Salin</b>. Tabel tersalin sebagai TSV dan HTML sehingga langsung rapi saat ditempel ke Excel atau Word.</p>
+</section>
+
+<section class="ch" id="bab10"><h2><span class="no">10</span>WebGIS</h2>
+<figure><img src="docs/screenshots/09-peta.png" alt="WebGIS"><figcaption>Gambar 10.1. WebGIS dengan sidebar panel, legenda, dan peta dasar hillshade.</figcaption></figure>
+<p>Tampilan awal memuat zonasi resmi TN Gunung Ciremai (BIG Satu Peta) dan titik plot dari lembar data, di atas peta dasar hillshade. Sidebar kiri berisi lima tab:</p>
+<ul><li><b>Cari</b>: tempat (Nominatim), kode plot, atribut zona, atau koordinat seperti <code>-6.89, 108.40</code>.</li>
+<li><b>Layer</b>: susunan layer (atas = paling atas di peta), naik/turun, visibilitas, opasitas, simbologi per atribut, ekstrusi 3D.</li>
+<li><b>Katalog</b>: kawasan hutan dan PIPPIB (Kemenhut), batas kawasan konservasi dan administrasi (BIG), tutupan dan kehilangan hutan (GFW), indeks bahaya InaRISK, okurensi GBIF dan iNaturalist.</li>
+<li><b>Impor</b>: GeoJSON, Shapefile (.zip), KML/KMZ/GPX, dan GeoPackage; koordinat UTM dan Web Mercator diproyeksikan ulang otomatis.</li>
+<li><b>Analisis</b>: jumlah titik, plot, dan spesies dalam tampilan peta, ringkasan elevasi, serta sebaran plot per zona.</li></ul>
+<p>Bilah alat kanan menyediakan zoom, kompas, medan 3D, bangunan 3D, hillshade, globe, pengukuran jarak dan luas, lokasi saya, layar penuh, dan tangkapan peta.</p>
+<div class="note"><b>Catatan.</b> Layanan pemerintah dapat membatasi akses dari luar Indonesia atau saat pemeliharaan; layer yang gagal dimuat diberi tanda di panel Layer.</div>
+</section>
+
+<section class="ch" id="bab11"><h2><span class="no">11</span>Tata letak peta</h2>
+<figure><img src="docs/screenshots/10-tata-letak.png" alt="Tata letak"><figcaption>Gambar 11.1. Layout Composer dengan template EcoBiometrics.</figcaption></figure>
+<p>Tab <b>Tata letak cetak</b> membuka Layout Composer dengan template EcoBiometrics (A4 lanskap panel kanan, A4 potret panel bawah, A3 poster, A4 judul atas, dan A3 potret). Seluruh elemen (peta, inset, legenda, arah utara, skala, grid koordinat, teks, tabel, gambar) dapat digeser dan diubah ukurannya. Ekspor tersedia dalam PNG, JPG, PDF, GeoPDF, dan SVG. Tanda <b>Built with EcoBiometrics</b> tercantum pada setiap template.</p>
+</section>
+
+<section class="ch" id="bab12"><h2><span class="no">12</span>Pusat pembelajaran</h2>
+<figure><img src="docs/screenshots/12-katalog-metode.png" alt="Pembelajaran"><figcaption>Gambar 12.1. Katalog materi dengan filter kelompok, tingkat, dan jenis metode.</figcaption></figure>
+<p>Setiap materi disajikan berurutan: asal-usul rumus (penemu dan tahun), fungsi, rumus dan simbol, contoh data yang dihitung langsung, cara membaca grafik, interpretasi bergaya "Menurut …, hal ini berarti …", kesimpulan, dan rujukan. Gunakan filter untuk memilih materi tingkat Dasar, Menengah, atau Lanjut.</p>
+</section>
+
+<section class="ch" id="bab13"><h2><span class="no">13</span>Menulis hasil penelitian</h2>
+<p>Paragraf yang dihasilkan aplikasi mengikuti pola artikel bereputasi: <i>pernyataan hasil → rujukan gambar/tabel → angka kunci → pembanding pustaka → makna ekologis</i>. Gunakan langkah berikut:</p>
+<ol><li>Salin paragraf dan tabel, lalu sesuaikan nomor gambar dan tabel dengan naskah.</li>
+<li>Pertahankan sitasi dan lengkapi daftar pustaka dari bagian Daftar pustaka di halaman yang sama.</li>
+<li>Tambahkan pembahasan dengan membandingkan hasil terhadap penelitian lain di lokasi atau tipe hutan yang serupa.</li>
+<li>Ekspor gambar dalam PNG 600 dpi atau SVG sesuai ketentuan jurnal.</li></ol>
+<div class="note"><b>Contoh.</b> "Indeks keanekaragaman Shannon-Wiener gabungan sebesar 2,75 tergolong sedang menurut kriteria Magurran (2004) (Gambar 3). Nilai tertinggi dijumpai pada plot P05, sedangkan terendah pada plot P20."</div>
+</section>
+
+<section class="ch" id="bab14"><h2><span class="no">14</span>Pertanyaan umum</h2>
+<h3>Apakah data saya tersimpan di server?</h3><p>Tidak. Seluruh perhitungan berjalan di peramban. Data hanya ada di komputer Anda.</p>
+<h3>Mengapa kerapatan per hektare tidak muncul?</h3><p>Kerapatan memerlukan luas subplot, sehingga hanya dihitung bila satu strata dipilih.</p>
+<h3>Mengapa layer peta tidak muncul?</h3><p>Layanan peta pemerintah kadang tidak dapat diakses. Coba muat ulang atau gunakan layer lain dari katalog.</p>
+<h3>Bagaimana mengutip aplikasi ini?</h3><p>Ismail, A. Y., &amp; Alfitriansyah, D. A. (2026). <i>EcoBiometrics: Aplikasi analisis vegetasi untuk indeks keanekaragaman dan grafik kualitas publikasi</i> (Versi 2.0) [Perangkat lunak]. https://github.com/Defani/ecobiometrics</p>
+</section>
+
+<section class="ch" id="bab15"><h2><span class="no">15</span>Glosarium</h2>
+<table><tr><th>Istilah</th><th>Pengertian</th></tr>
+<tr><td>Semai</td><td>Permudaan setinggi kurang dari 1,5 m</td></tr>
+<tr><td>Pancang</td><td>Permudaan setinggi ≥ 1,5 m dengan diameter &lt; 10 cm</td></tr>
+<tr><td>Tiang</td><td>Pohon muda berdiameter 10–19 cm</td></tr>
+<tr><td>Pohon</td><td>Pohon berdiameter ≥ 20 cm</td></tr>
+<tr><td>Keanekaragaman alfa</td><td>Keanekaragaman di dalam satu unit contoh</td></tr>
+<tr><td>Keanekaragaman beta</td><td>Perbedaan komposisi antarunit contoh</td></tr>
+<tr><td>Dominansi</td><td>Luas bidang dasar suatu spesies per satuan luas</td></tr>
+<tr><td>Rarefaksi</td><td>Penyetaraan kekayaan pada ukuran sampel yang sama</td></tr>
+<tr><td>Nilai p</td><td>Peluang memperoleh hasil seekstrem pengamatan bila hipotesis nol benar</td></tr></table>
+</section>
+
+<section class="ch ref" id="pustaka"><h2><span class="no">P</span>Daftar pustaka</h2>
+<p>Berger, W. H., &amp; Parker, F. L. (1970). Diversity of planktonic Foraminifera in deep-sea sediments. <i>Science, 168</i>(3937), 1345–1347.</p>
+<p>Bray, J. R., &amp; Curtis, J. T. (1957). An ordination of the upland forest communities of southern Wisconsin. <i>Ecological Monographs, 27</i>(4), 325–349.</p>
+<p>Chao, A. (1984). Nonparametric estimation of the number of classes in a population. <i>Scandinavian Journal of Statistics, 11</i>(4), 265–270.</p>
+<p>Cohen, J. (1988). <i>Statistical power analysis for the behavioral sciences</i> (2nd ed.). Lawrence Erlbaum.</p>
+<p>Curtis, J. T., &amp; McIntosh, R. P. (1951). An upland forest continuum in the prairie-forest border region of Wisconsin. <i>Ecology, 32</i>(3), 476–496.</p>
+<p>Gotelli, N. J., &amp; Colwell, R. K. (2001). Quantifying biodiversity: procedures and pitfalls in the measurement and comparison of species richness. <i>Ecology Letters, 4</i>(4), 379–391.</p>
+<p>Hurlbert, S. H. (1971). The nonconcept of species diversity: a critique and alternative parameters. <i>Ecology, 52</i>(4), 577–586.</p>
+<p>Levene, H. (1960). Robust tests for equality of variances. Dalam I. Olkin (Ed.), <i>Contributions to probability and statistics</i> (hlm. 278–292). Stanford University Press.</p>
+<p>Magurran, A. E. (2004). <i>Measuring biological diversity</i>. Blackwell.</p>
+<p>Margalef, R. (1958). Information theory in ecology. <i>General Systems, 3</i>, 36–71.</p>
+<p>Mueller-Dombois, D., &amp; Ellenberg, H. (1974). <i>Aims and methods of vegetation ecology</i>. John Wiley &amp; Sons.</p>
+<p>Pielou, E. C. (1966). The measurement of diversity in different types of biological collections. <i>Journal of Theoretical Biology, 13</i>, 131–144.</p>
+<p>Royston, P. (1995). Remark AS R94: a remark on algorithm AS 181. <i>Applied Statistics, 44</i>(4), 547–551.</p>
+<p>Shannon, C. E. (1948). A mathematical theory of communication. <i>Bell System Technical Journal, 27</i>(3), 379–423.</p>
+<p>Shapiro, S. S., &amp; Wilk, M. B. (1965). An analysis of variance test for normality (complete samples). <i>Biometrika, 52</i>(3–4), 591–611.</p>
+<p>Simpson, E. H. (1949). Measurement of diversity. <i>Nature, 163</i>, 688.</p>
+<p>Sørensen, T. (1948). A method of establishing groups of equal amplitude in plant sociology based on similarity of species content. <i>Kongelige Danske Videnskabernes Selskab, Biologiske Skrifter, 5</i>(4), 1–34.</p>
+</section>
+</main></div>
+<script>try{var th=localStorage.getItem('eb-theme');if(th)document.documentElement.dataset.theme=th}catch(e){}</script>
+</body></html>
