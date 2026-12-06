@@ -2492,6 +2492,17 @@ table.xsheet td.tot{border-top:3px double var(--ink)}
 table.xsheet td.sel{outline:2px solid var(--xsel);outline-offset:-2px}
 table.xsheet td.xi:focus-within{outline:2px solid var(--xsel);outline-offset:-2px}
 @media (max-width:760px){.smpb{grid-template-columns:1fr}.smpnav{display:flex;overflow-x:auto;padding:0;border-right:0;border-bottom:1px solid var(--gL)}.smpg{display:none}.smpnav button{width:auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent}.smpnav button.on{border-bottom-color:var(--xsel)}}
+
+/* katalog sampel data */
+.mbox.scat{width:min(760px,100%)}
+.scl{display:flex;flex-direction:column;gap:8px;padding:10px 20px}
+.sci{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:start;border:1px solid var(--line);padding:10px 12px;background:var(--surface)}
+.sci>.ms{font-size:26px;color:var(--accent);margin-top:2px}
+.sct b{display:block;font-size:14.5px}.sct .hint{font-size:12px}
+.sct p{margin:4px 0 6px;font-size:13px;line-height:1.45;color:var(--ink)}
+.scu{display:flex;flex-wrap:wrap;gap:4px}.scu i{font-style:normal;font-size:11px;padding:1px 7px;border:1px solid var(--line);color:var(--mute);border-radius:10px}
+.sci .btn{align-self:center;text-decoration:none}
+@media (max-width:600px){.sci{grid-template-columns:28px 1fr}.sci .btn{grid-column:2;justify-self:start}}
 </style>
 <div id="intro" aria-hidden="true"><div class="in-mark"><svg viewBox="0 0 48 48"><defs><clipPath id="inlf"><path d="M11 37C11 20 22 9 40 9C40 27 29 37 11 37Z"/></clipPath></defs><path class="lg-leaf" d="M11 37C11 20 22 9 40 9C40 27 29 37 11 37Z" fill="#fff"/><g clip-path="url(#inlf)" fill="#d9e8c4"><rect class="lg-b1" x="17" y="27" width="4.4" height="12"/><rect class="lg-b2" x="23.4" y="21" width="4.4" height="18"/><rect class="lg-b3" x="29.8" y="14.5" width="4.4" height="24"/></g><path class="lg-stem" d="M12.5 35.5L6.5 41.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="in-wm"><small>Eco</small><b>Biometrics</b><span data-en="Vegetation analysis · publication-quality graphics">Analisis vegetasi · grafik kualitas publikasi</span></div></div>
 <header class="top">
@@ -2544,7 +2555,7 @@ table.xsheet td.xi:focus-within{outline:2px solid var(--xsel);outline-offset:-2p
         <button class="btn p" id="bStart"><span data-en="Start a project">Mulai proyek</span></button>
         <button class="btn" data-go="menu"><span data-en="Open the app">Buka aplikasi</span></button>
       </div>
-      <div class="lp-links"><a href="panduan.html" target="_blank" rel="noopener" data-en="User guide">Buku panduan</a><a href="ebook.html" target="_blank" rel="noopener" data-en="Tutorial ebook (PDF)">Ebook tutorial (PDF)</a><a data-go="belajar" data-en="Methods catalogue">Katalog metode</a></div>
+      <div class="lp-links"><a href="panduan.html" target="_blank" rel="noopener" data-en="User guide">Buku panduan</a><a href="ebook.html" target="_blank" rel="noopener" data-en="Tutorial ebook (PDF)">Ebook tutorial (PDF)</a><a data-go="belajar" data-en="Methods catalogue">Katalog metode</a><a href="#" data-samp data-en="Download sample data">Unduh sampel data</a></div>
     </div>
     <figure class="lp-fig"><img src="img/illus/workflow.svg" alt="" loading="eager"><figcaption data-en="Workflow: field data → column roles → indices and tests → report and figures.">Alur kerja: data lapangan → peran kolom → indeks dan uji → laporan dan gambar.</figcaption></figure>
   </div></div>
@@ -2564,7 +2575,7 @@ table.xsheet td.xi:focus-within{outline:2px solid var(--xsel);outline-offset:-2p
     <dl class="lp-meta">
       <dt data-en="Authors">Penulis</dt><dd>Agus Yadi Ismail · Defani Arman Alfitriansyah</dd>
       <dt data-en="How to cite">Cara mengutip</dt><dd>Ismail, A. Y., &amp; Alfitriansyah, D. A. (2026). <i>EcoBiometrics: aplikasi analisis vegetasi</i>. https://ecobiometrics.vercel.app</dd>
-      <dt data-en="Documentation">Dokumentasi</dt><dd><a href="panduan.html" target="_blank" rel="noopener" data-en="User guide">Buku panduan</a> · <a href="ebook.html" target="_blank" rel="noopener" data-en="Tutorial ebook (PDF)">Ebook tutorial (PDF)</a></dd>
+      <dt data-en="Documentation">Dokumentasi</dt><dd><a href="panduan.html" target="_blank" rel="noopener" data-en="User guide">Buku panduan</a> · <a href="ebook.html" target="_blank" rel="noopener" data-en="Tutorial ebook (PDF)">Ebook tutorial (PDF)</a> · <a href="#" data-samp data-en="Sample data">Sampel data</a></dd>
       <dt data-en="Privacy">Privasi</dt><dd data-en="No server, no account, no tracking of data.">Tanpa server, tanpa akun, tanpa pelacakan data.</dd>
     </dl>
   </div></div>
@@ -2583,6 +2594,7 @@ table.xsheet td.xi:focus-within{outline:2px solid var(--xsel);outline-offset:-2p
     <select id="sheet" class="in" hidden aria-label="Sheet"></select>
     <label class="btn sm p" for="file"><span class="ms">upload_file</span><span data-en="Open file">Buka berkas</span></label><input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden>
     <button class="btn sm" id="bSample"><span class="ms">dataset</span><span data-en="Example data">Data contoh</span></button>
+    <button class="btn sm" id="bSampDl"><span class="ms">download</span><span data-en="Sample data">Sampel data</span></button>
     <span class="vs"></span>
     <div class="seg" id="dView"><button data-v="sheet" class="on" data-en="Sheet">Lembar</button><button data-v="pivot" data-en="Pivot">Pivot</button></div>
     <span class="sp"></span>
@@ -4807,7 +4819,7 @@ function BIO() {
 function gsMenus() {
   const B = BIO(), sort = dir => { if (GSCOL == null) return toast(t('Pilih sel pada kolom yang akan diurutkan.', 'Select a cell in the column to sort.')); S.sort = { c: GSCOL, dir }; renderData(); };
   return [
-    [t('Berkas', 'File'), [[t('Lembar baru', 'New sheet'), 'note_add', shAdd], [t('Buka…', 'Open…'), 'folder_open', () => document.getElementById('file').click(), 'Ctrl+O'], [t('Muat data contoh', 'Load example data'), 'dataset', () => document.getElementById('bSample').click()], 0, [t('Unduh sebagai CSV (lembar aktif)', 'Download as CSV (active sheet)'), 'download', () => gsDownload(gsBase() + '.csv', gsCSV(), 'text/csv')], [t('Unduh sebagai XLSX (semua lembar)', 'Download as XLSX (all sheets)'), 'download', gsXLSX], 0, [t('Cetak', 'Print'), 'print', () => window.print(), 'Ctrl+P']]],
+    [t('Berkas', 'File'), [[t('Lembar baru', 'New sheet'), 'note_add', shAdd], [t('Buka…', 'Open…'), 'folder_open', () => document.getElementById('file').click(), 'Ctrl+O'], [t('Muat data contoh', 'Load example data'), 'dataset', () => document.getElementById('bSample').click()], [t('Unduh sampel data…', 'Download sample data…'), 'download_for_offline', () => window.sampleCat?.open()], 0, [t('Unduh sebagai CSV (lembar aktif)', 'Download as CSV (active sheet)'), 'download', () => gsDownload(gsBase() + '.csv', gsCSV(), 'text/csv')], [t('Unduh sebagai XLSX (semua lembar)', 'Download as XLSX (all sheets)'), 'download', gsXLSX], 0, [t('Cetak', 'Print'), 'print', () => window.print(), 'Ctrl+P']]],
     [t('Edit', 'Edit'), [[t('Cari', 'Find'), 'search', () => document.getElementById('q').focus(), 'Ctrl+F'], 0, [t('Hapus baris terpilih', 'Delete selected rows'), 'delete', () => { if (!S.sel.size) return toast(t('Belum ada baris yang dipilih.', 'No rows selected.')); if (!confirm(t(`Hapus ${S.sel.size} baris?`, `Delete ${S.sel.size} rows?`))) return; S.rows = S.rows.filter(r => !S.sel.has(r.id)); S.sel = new Set(); renderData(); }], [t('Hapus filter dan urutan', 'Clear filters and sorting'), 'filter_alt_off', () => document.getElementById('bClearF').click()]]],
     [t('Tampilan', 'View'), [[t('Lembar', 'Sheet'), 'table', () => document.querySelector('#dView [data-v="sheet"]').click()], [t('Pivot', 'Pivot'), 'pivot_table_chart', () => document.querySelector('#dView [data-v="pivot"]').click()], 0, [t('Tampilkan semua kolom', 'Show all columns'), 'visibility', () => { S.hidden = new Set(); renderData(); }], [t('Peran dan tipe kolom', 'Column roles and types'), 'tune', () => document.getElementById('maps')?.scrollIntoView({ behavior: 'smooth' })]]],
     [t('Sisipkan', 'Insert'), [[t('Baris', 'Row'), 'add_row_below', () => document.getElementById('bAddRow').click()], [t('Kolom', 'Column'), 'add_column_right', () => gsAddCol(t('Kolom ', 'Column ') + (S.hdr.length + 1), [])], [t('Lembar', 'Sheet'), 'note_add', shAdd]]],
@@ -5080,7 +5092,7 @@ const UNIT = { mm: ['L', .001], cm: ['L', .01], m: ['L', 1], km: ['L', 1000], in
 
 // ---------- pustaka fungsi ----------
 const FX = {};
-const fxMin = sig => { const m = /\((.*)\)/.exec(sig); if (!m || !m[1].trim()) return 0; return m[1].split(',').filter(p => p.trim() && !p.includes('[') && !p.includes(']') && !p.includes('…') && !p.includes('...')).length; };
+const fxMin = sig => { const m = /\((.*)\)/.exec(sig); if (!m || !m[1].trim()) return 0; return m[1].split('[')[0].split(',').filter(p => p.trim() && !p.includes('…') && !p.includes('...')).length; };
 function def(name, cat, sig, desc, ex, f, o) { FX[name] = Object.assign({ name, cat, sig, desc, ex, f, min: fxMin(sig) }, o || {}); }
 const a0 = f => a => f(fxN(a[0])), a01 = f => a => f(fxN(a[0]), fxN(a[1]));
 const C = { m: 'Math', s: 'Statistics', d: 'Distributions', l: 'Logical', t: 'Text', k: 'Lookup', dt: 'Date & time', i: 'Information', e: 'Ecology & diversity', f: 'Forestry & carbon', r: 'Remote sensing', u: 'Units' };
@@ -5889,7 +5901,7 @@ window.fxRowNo = fxRowNo; window.FXCAT = FXCAT; window.fxDict = fxDict; window.F
         [t('Perhitungan', 'Calculation'), [big('refresh', t('Hitung ulang', 'Calculate now'), () => { fxRecalc(); renderData(); toast(t('Semua rumus dihitung ulang.', 'All formulas recalculated.')); }), sm('school', t('Dasar rumus', 'Formula basics'), () => fxDict('guide'))]]
       ],
       data: [
-        [t('Ambil data', 'Get data'), [big('upload_file', t('Buka berkas', 'Open file'), () => document.getElementById('file').click()), sm('dataset', t('Data contoh', 'Example data'), () => document.getElementById('bSample').click()), sm('download', 'CSV', () => gsDownload(gsBase() + '.csv', gsCSV(), 'text/csv')), sm('download', 'XLSX', gsXLSX)]],
+        [t('Ambil data', 'Get data'), [big('upload_file', t('Buka berkas', 'Open file'), () => document.getElementById('file').click()), sm('dataset', t('Data contoh', 'Example data'), () => document.getElementById('bSample').click()), sm('download_for_offline', t('Unduh sampel data', 'Download sample data'), () => window.sampleCat?.open()), sm('download', 'CSV', () => gsDownload(gsBase() + '.csv', gsCSV(), 'text/csv')), sm('download', 'XLSX', gsXLSX)]],
         [t('Urut & saring', 'Sort & Filter'), [sm('arrow_upward', 'A → Z', () => sort(1)), sm('arrow_downward', 'Z → A', () => sort(-1)), big('filter_alt_off', t('Hapus filter', 'Clear'), () => document.getElementById('bClearF').click())]],
         [t('Alat data', 'Data tools'), [big('splitscreen', t('Pisah strata', 'Split by'), () => document.getElementById('splitCol').focus()), sm('layers_clear', t('Hapus ganda', 'Remove duplicates'), dedupe), sm('block', t('Kecualikan', 'Exclude rows'), () => { S.sel.forEach(id => S.excl.add(id)); S.sel = new Set(); renderData(); }), sm('done_all', t('Sertakan semua', 'Include all'), () => { S.excl = new Set(); renderData(); })]],
         [t('Analisis', 'Analysis'), [big('analytics', t('Analisis data', 'Data analysis'), () => toolDlg()), sm('stacked_bar_chart', 'ANOVA', () => toolDlg('anova')), sm('diversity_3', t('Keanekaragaman', 'Diversity'), () => toolDlg('div')), sm('query_stats', t('Regresi', 'Regression'), () => toolDlg('reg'))]],
@@ -8155,5 +8167,42 @@ setTimeout(() => { try { if (typeof curPage !== 'undefined' && curPage !== 'land
     else if (a === 'sheet') toSheet(aoa(), C.n.replace(/\s*\(.*\)/, ''));
   }
   window.smpTool = { open, CALCS, P };
+})();
+// ===== Katalog sampel data: daftar berkas latihan yang diunduh (tidak dimuat otomatis) =====
+window.sampleCat = (() => {
+  const U = {
+    sh: () => t('Shannon & keanekaragaman', 'Shannon & diversity'), c: () => t('Biomassa & karbon', 'Biomass & carbon'),
+    r: () => t('Regresi & korelasi', 'Regression & correlation'), i: () => t('INP & struktur', 'IVI & structure'), m: () => t('Peta & sampling', 'Maps & sampling'), d: () => t('Membersihkan data', 'Data cleaning')
+  };
+  const L = () => [
+    { f: 'data/sampel/data_dummy_mangrove_segara.xlsx', ic: 'water', n: t('Mangrove laguna pesisir', 'Coastal lagoon mangrove'), m: t('34 plot · 487 baris · 13 spesies', '34 plots · 487 rows · 13 species'),
+      d: t('Empat zona dari laut ke darat termasuk bekas tambak. Kolom salinitas, pH air, substrat, lama genangan, dan kerapatan kayu.', 'Four zones from sea to land including former fish ponds. Salinity, water pH, substrate, inundation and wood density columns.'), u: ['sh', 'c', 'i'] },
+    { f: 'data/sampel/data_dummy_agroforestri_das.xlsx', ic: 'agriculture', n: t('Agroforestri dan restorasi DAS', 'Watershed agroforestry and restoration'), m: t('37 plot · 549 baris · 18 spesies', '37 plots · 549 rows · 18 species'),
+      d: t('Agroforestri kopi, kebun campur, hutan rakyat, dan lahan restorasi muda. Kolom kemiringan, pH tanah, C-organik, jarak ke jalan.', 'Coffee agroforestry, mixed gardens, community forest and young restoration. Slope, soil pH, organic C and road distance columns.'), u: ['c', 'r', 'sh'] },
+    { f: 'data/sampel/data_dummy_dipterokarpa_kalimantan.xlsx', ic: 'forest', n: t('Hutan dipterokarpa dataran rendah', 'Lowland dipterocarp forest'), m: t('36 plot · 776 baris · 22 spesies', '36 plots · 776 rows · 22 species'),
+      d: t('Hutan primer, bekas tebangan, sekunder muda, dan belukar. Kolom kemiringan, jarak ke sungai, liana, dan tahun tebang.', 'Primary, logged, young secondary forest and scrub. Slope, river distance, liana and logging year columns.'), u: ['sh', 'c', 'i'] },
+    { f: 'data/sampel/data_dummy_gradien_elevasi.xlsx', ic: 'landscape', n: t('Gradien elevasi pegunungan', 'Mountain elevation gradient'), m: t('35 plot · 654 baris · 18 spesies', '35 plots · 654 rows · 18 species'),
+      d: t('Empat sabuk elevasi 1.000–3.000 m. Suhu, kekayaan, tinggi pohon, dan biomassa menurun dengan elevasi; cocok untuk latihan regresi.', 'Four elevation belts 1,000–3,000 m. Temperature, richness, tree height and biomass decline with elevation; built for regression practice.'), u: ['r', 'sh', 'c'] },
+    { f: 'data/sampel/data_dummy_hutan_kota.xlsx', ic: 'park', n: t('Hutan kota dan RTH', 'Urban forest and green space'), m: t('33 plot · 470 baris · 18 spesies', '33 plots · 470 rows · 18 species'),
+      d: t('Taman kota, jalur hijau jalan, arboretum, dan permukiman. Kolom jarak ke jalan, suhu permukaan, kebisingan, dan pengelola.', 'City parks, roadside green belts, arboretum and settlements. Road distance, surface temperature, noise and manager columns.'), u: ['c', 'r', 'sh'] },
+    { f: 'data/tutorial/data_tutorial_ciremai.xlsx', ic: 'menu_book', n: t('Data tutorial (dipakai di ebook)', 'Tutorial data (used in the ebook)'), m: t('40 plot · 1.009 baris', '40 plots · 1,009 rows'),
+      d: t('Hutan pegunungan rekaan di sekitar Gunung Ciremai, empat zona dan empat arah lereng. Semua contoh di ebook memakai data ini.', 'Fictional montane forest around Mount Ciremai, four zones and four aspects. Every ebook example uses this file.'), u: ['sh', 'i', 'm'] },
+    { f: 'data/tutorial/data_latihan_kotor.csv', ic: 'cleaning_services', n: t('Data latihan kotor (CSV)', 'Messy practice data (CSV)'), m: t('160 baris', '160 rows'),
+      d: t('Sengaja berisi salah ketik, satuan campur, dan sel kosong untuk latihan membersihkan data.', 'Deliberately contains typos, mixed units and blanks for data-cleaning practice.'), u: ['d'] },
+  ];
+  let el;
+  function open() {
+    if (!el) { el = document.createElement('div'); el.className = 'modal'; el.id = 'sampModal'; document.body.appendChild(el); el.onclick = e => { if (e.target === el || e.target.closest('[data-x]')) el.hidden = true; }; }
+    el.innerHTML = `<div class="mbox scat" role="dialog" aria-labelledby="scT"><header><h2 id="scT">${t('Unduh sampel data', 'Download sample data')}</h2>
+      <p class="hint" style="margin:6px 0 0">${t('Data FIKTIF untuk latihan. Klik Unduh untuk menyimpan berkas, lalu buka lewat Buka berkas di halaman Data. Kolom sama dengan format EcoBiometrics (A No … X kerapatan kayu).', 'FICTIONAL data for practice. Click Download to save a file, then open it with Open file on the Data page. Columns follow the EcoBiometrics format (A No … X wood density).')}</p></header>
+      <div class="scl">${L().map(x => `<div class="sci"><span class="ms">${x.ic}</span><div class="sct"><b>${x.n}</b><span class="hint">${x.m}</span><p>${x.d}</p><div class="scu">${x.u.map(k => `<i>${U[k]()}</i>`).join('')}</div></div>
+        <a class="btn sm p" href="${x.f}" download="${x.f.split('/').pop()}"><span class="ms">download</span><span>${t('Unduh', 'Download')}</span></a></div>`).join('')}</div>
+      <footer><button class="btn" data-x>${t('Tutup', 'Close')}</button></footer></div>`;
+    el.hidden = false;
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && el && !el.hidden) el.hidden = true; });
+  document.getElementById('bSampDl')?.addEventListener('click', open);
+  document.querySelectorAll('[data-samp]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(); }));
+  return { open, list: L };
 })();
 </script>
