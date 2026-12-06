@@ -1,0 +1,30 @@
+/* EcoBiometrics: samakan tampilan Ploots Click dengan aplikasi utama (fungsi tidak diubah) */
+:root,html:not([data-theme=dark]){--accent:#3f7fc1;--accent-soft:#e6f0fb;--accent-strong:#1f5c99;--ink:#18181b;--ink-soft:#5c6470;--line:#e4e4e7;--line-strong:#d4d4d8;--bg:#ffffff;--panel:#ffffff;--panel-2:#f4f5f7;--shadow:rgba(0,0,0,.06);--stage-bg:#f4f4f5}
+html[data-theme=dark]{--accent:#7fb0e6;--accent-soft:rgba(127,176,230,.16);--accent-strong:#a9cbf0}
+body,button,input,select,textarea,.topbar,.brand{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif!important}
+.glass{background:var(--panel)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+.topbar{height:48px!important;border-bottom:1px solid var(--line)!important}
+/* tombol: sudut 4px, tinggi 32px, seperti aplikasi */
+button,.btn,select,input[type=text],input[type=number]{border-radius:4px!important}
+.btn-primary,.tb-export{background:#4f8f47!important;border-color:#4f8f47!important;color:#fff!important;border-radius:4px!important;height:32px!important;box-shadow:none!important;font-weight:600}
+.btn-primary:hover,.tb-export:hover{background:#467f3f!important;filter:none!important}
+/* status aktif: biru lembut tanpa blok tebal */
+.nav-btn{border-radius:0!important;color:#5c6470!important}
+.nav-btn:hover{background:transparent!important;color:#1f5c99!important}
+.nav-btn.active,.nav-btn.active .material-symbols-outlined,.nav-btn.active .material-symbols-rounded{background:transparent!important;color:#1f5c99!important;font-weight:600}
+.tool-btn.on,.tool-btn.active,button.active{background:#e6f0fb!important;color:#1f5c99!important;border-color:#cfe0f3!important;box-shadow:none!important}
+.tool-btn:hover{background:#f2f7fd!important}
+/* kartu pilihan grafik: datar, garis tipis */
+[class*=card],[class*=tile]{box-shadow:none!important}
+[class*=card].active,[class*=tile].active,[class*=card].selected,[class*=tile].selected{border-color:#5b9bd8!important;background:#f2f7fd!important}
+/* panel dan pembatas */
+aside,[class*=sidebar],[class*=panel]{box-shadow:none!important}
+[class*=pill],[class*=chip]{border-radius:4px!important}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#d4d4d8;border-radius:5px;border:2px solid #fff}
+/* variabel glass: datar, putih, sudut 4px, tanpa blur/bayangan */
+html:not([data-theme=dark]) body,html:not([data-theme=dark]){--g-glass:#ffffff;--g-glass-strong:#ffffff;--g-edge:#e4e4e7;--g-field:#ffffff;--g-hover:#f2f7fd;--g-input:#ffffff;--g-line:#e4e4e7;--g-line-strong:#d4d4d8;--g-shadow:0 4px 14px rgba(0,0,0,.08);--g-shadow-float:0 6px 18px rgba(0,0,0,.10)}
+html,body{--g-blur:0px;--g-radius:4px;--g-radius-sm:4px;--g-radius-lg:6px}
+html body .tool-group{background:transparent!important;border:0!important;border-radius:0!important;padding:0 2px!important}
+html body .tool-btn{border-radius:4px!important}
+html body .ruler,html body .ruler-corner{background:#f7f8f9!important}
+html body *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
