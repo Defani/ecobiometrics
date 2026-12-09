@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..400,0..1,0&display=block">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<link rel="stylesheet" href="app/ebproj.css">
+<link rel="stylesheet" href="app/flow.css">
 <style>
 /* EcoBiometrics. Palet hijau lumut: rel hijau zaitun gelap, aksen lumut, sorotan oker. Grafik selalu di atas putih, siku tegas, sumbu L. */
 :root{
@@ -3182,7 +3184,8 @@ function renderMaps() {
   $('#ready').innerHTML = need.map(([k, req]) => { const on = S.map[k] != null; return `<span class="pill ${on ? 'ok' : req ? 'warn' : ''}"><span class="ms" style="font-size:16px">${on ? 'check_circle' : req ? 'error' : 'radio_button_unchecked'}</span>${rl[k]}${on ? ': ' + esc(S.hdr[S.map[k]]) : ''}</span>`; }).join('') + (cm === 'strata' ? `<span class="pill warn">${t('Tanpa kolom spesies: tingkat pertumbuhan dipakai sebagai kategori', 'No species column: growth stage used as category')}</span>` : '');
 }
 function renderTabs(sel, cb) {
-  const vals = splitValues(), el = $(sel); if (!vals.length) { el.innerHTML = ''; return; }
+  let vals = splitValues(); const el = $(sel); if (!vals.length) { el.innerHTML = ''; return; }
+  { const RK = { pohon: 0, tree: 0, tiang: 1, pole: 1, pancang: 2, sapling: 2, semai: 3, seedling: 3 }; if (vals.every(v => String(v[0]).toLowerCase() in RK)) vals = [...vals].sort((a, b) => RK[String(a[0]).toLowerCase()] - RK[String(b[0]).toLowerCase()]); }
   if (S.splitVal !== '__all' && !vals.some(v => v[0] === S.splitVal)) S.splitVal = '__all';
   const tot = vals.reduce((a, v) => a + v[1], 0);
   el.innerHTML = `<button class="tab ${S.splitVal === '__all' ? 'on' : ''}" data-v="__all">${t('Semua', 'All')} <small>${fint(tot)}</small></button>` + vals.map(([v, n]) => `<button class="tab ${S.splitVal === v ? 'on' : ''}" data-v="${esc(v)}">${esc(stName(v))} <small>${fint(n)}</small></button>`).join('');
@@ -8283,3 +8286,7 @@ window.sampleCat = (() => {
   return { open, list: L };
 })();
 </script>
+<script src="app/config.js"></script>
+<script src="app/icons.js"></script>
+<script src="app/ebproj.js"></script>
+<script src="app/flow.js"></script>

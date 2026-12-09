@@ -1,0 +1,48 @@
+// ===== Ikon bergradasi berlapis EcoBiometrics (gaya ikon aplikasi modern; desain sendiri) =====
+(() => {
+  const lg = (id, a, b, x2 = 1, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  const rg = (id, a, b) => `<radialGradient id="${id}" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+  const sh = id => `<filter id="${id}" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0b2a12" flood-opacity=".18"/></filter>`;
+  // setiap ikon digambar dalam kotak 100×100; dipusatkan di kanvas kartu
+  const G = {
+    data: p => ({ bg: ['#eef8ea', '#dff1d6'], defs: lg(p + 'a', '#7ccf5d', '#2f7d32') + lg(p + 'b', '#ffffff', '#e6f4df', 0, 1) + lg(p + 'c', '#c6ef6a', '#3fa34d'),
+      body: `<rect x="22" y="10" width="62" height="74" rx="10" fill="url(#${p}a)" opacity=".55" transform="rotate(8 53 47)"/><rect x="14" y="14" width="62" height="74" rx="10" fill="url(#${p}b)" stroke="#b8deaa" stroke-width="1.5"/><rect x="14" y="14" width="62" height="16" rx="10" fill="url(#${p}a)"/><rect x="14" y="24" width="62" height="6" fill="url(#${p}a)"/><g stroke="#d4ebc9" stroke-width="1.6">${[42, 54, 66, 78].map(y => `<path d="M14 ${y}h62"/>`).join('')}<path d="M36 30v58M56 30v58"/></g><circle cx="76" cy="78" r="17" fill="url(#${p}c)"/><path d="M68 84c2-10 9-15 17-15-1 9-7 15-17 15z" fill="#fff"/><path d="M68 85l9-8" stroke="#2f7d32" stroke-width="1.6"/>` }),
+    analisis: p => ({ bg: ['#eaf6ee', '#e3f0f8'], defs: rg(p + 'a', '#9be26f', '#2e7d32') + lg(p + 'b', '#a8714a', '#6d4325', 1, 0) + lg(p + 'c', '#ffb74d', '#f4511e', 0, 1),
+      body: `<rect x="43" y="52" width="10" height="36" rx="4" fill="url(#${p}b)"/><circle cx="48" cy="38" r="30" fill="url(#${p}a)"/><circle cx="36" cy="30" r="10" fill="#fff" opacity=".22"/><rect x="62" y="56" width="34" height="34" rx="9" fill="#fff" filter="url(#${p}s)"/><rect x="68" y="74" width="5" height="10" rx="1.5" fill="url(#${p}c)"/><rect x="76.5" y="66" width="5" height="18" rx="1.5" fill="url(#${p}c)"/><rect x="85" y="70" width="5" height="14" rx="1.5" fill="url(#${p}c)"/>` }),
+    eksplorasi: p => ({ bg: ['#fff5e6', '#e6f4ef'], defs: lg(p + 'a', '#4dd0b5', '#1e7b74', 0, 1) + lg(p + 'b', '#9be26f', '#3f8f3a', 0, 1) + rg(p + 'c', '#ffe082', '#ff9800'),
+      body: `<circle cx="74" cy="26" r="13" fill="url(#${p}c)"/><path d="M6 88L38 34l22 30 12-14 22 38z" fill="url(#${p}a)"/><path d="M38 34l9 15-9-3-7 7z" fill="#fff" opacity=".85"/><path d="M30 88l26-34 34 34z" fill="url(#${p}b)" opacity=".92"/><path d="M14 74q20-8 36 2t36-4" stroke="#fff" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round" fill="none" opacity=".9"/>` }),
+    statistik: p => ({ bg: ['#f1effd', '#ece8fb'], defs: lg(p + 'a', '#a78bfa', '#5b3fd1') + lg(p + 'b', '#ffffff', '#ece6ff', 0, 1),
+      body: `<rect x="10" y="10" width="80" height="80" rx="20" fill="url(#${p}a)"/><rect x="10" y="10" width="80" height="40" rx="20" fill="#fff" opacity=".1"/><path d="M18 74q14-1 20-24t12-24 12 24 20 24" stroke="url(#${p}b)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 26v48" stroke="#fff" stroke-width="2" stroke-dasharray="2 4" opacity=".8"/><path d="M18 80h64" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>` }),
+    komunitas: p => ({ bg: ['#e8f7f4', '#eef4fd'], defs: lg(p + 'a', '#4dd0e1', '#1e88a8') + lg(p + 'b', '#9be26f', '#2e8b57') + lg(p + 'c', '#8ab4ff', '#4f5fd9'),
+      body: `<circle cx="38" cy="40" r="26" fill="url(#${p}a)" opacity=".9"/><circle cx="62" cy="40" r="26" fill="url(#${p}c)" opacity=".8"/><circle cx="50" cy="62" r="26" fill="url(#${p}b)" opacity=".8"/><circle cx="50" cy="48" r="7" fill="#fff"/>` }),
+    peta: p => ({ bg: ['#e7f3fb', '#ecf7e6'], defs: lg(p + 'a', '#7cc8f2', '#2f86c6', 0, 1) + lg(p + 'b', '#9be26f', '#3f8f3a', 0, 1) + lg(p + 'c', '#ff8a65', '#e53935', 0, 1),
+      body: `<path d="M8 26l28-10v66L8 92z" fill="url(#${p}a)"/><path d="M36 16l28 10v66L36 82z" fill="url(#${p}b)"/><path d="M64 26l28-10v66L64 92z" fill="url(#${p}a)" opacity=".85"/><path d="M14 60q14-8 26 0t26 0 22-6" stroke="#fff" stroke-width="2.4" fill="none" opacity=".75"/><path d="M60 8c-11 0-19 8-19 18 0 14 19 32 19 32s19-18 19-32c0-10-8-18-19-18z" fill="url(#${p}c)" filter="url(#${p}s)"/><circle cx="60" cy="26" r="7" fill="#fff"/>` }),
+    editor: p => ({ bg: ['#fff1e8', '#f3f0fb'], defs: lg(p + 'a', '#ffffff', '#f1ece6', 0, 1) + lg(p + 'b', '#ffb74d', '#f4511e') + lg(p + 'c', '#a78bfa', '#5b3fd1') + lg(p + 'd', '#7ccf5d', '#2f7d32'),
+      body: `<rect x="10" y="14" width="66" height="66" rx="12" fill="url(#${p}a)" stroke="#e8ddd2" stroke-width="1.5"/><rect x="20" y="52" width="10" height="18" rx="2.5" fill="url(#${p}d)"/><rect x="34" y="38" width="10" height="32" rx="2.5" fill="url(#${p}b)"/><rect x="48" y="46" width="10" height="24" rx="2.5" fill="url(#${p}c)"/><g transform="rotate(40 74 60)"><rect x="68" y="22" width="12" height="54" rx="6" fill="url(#${p}c)" filter="url(#${p}s)"/><path d="M68 76h12l-6 12z" fill="#ffd7a8"/><path d="M72 84h4l-2 4z" fill="#3b2a1a"/></g>` }),
+    belajar: p => ({ bg: ['#ecf7e8', '#fff6e3'], defs: lg(p + 'a', '#7ccf5d', '#2f7d32') + lg(p + 'b', '#4dd0b5', '#1e7b74') + lg(p + 'c', '#ffffff', '#eef6ea', 0, 1),
+      body: `<path d="M50 24q-20-10-40-6v62q20-4 40 6z" fill="url(#${p}a)"/><path d="M50 24q20-10 40-6v62q-20-4-40 6z" fill="url(#${p}b)"/><path d="M50 30q-16-8-34-5v50q18-3 34 5z" fill="url(#${p}c)"/><path d="M50 30q16-8 34-5v50q-18-3-34 5z" fill="url(#${p}c)"/><g stroke="#cfe6c0" stroke-width="2.2" stroke-linecap="round"><path d="M22 40q12-2 22 2M22 50q12-2 22 2M22 60q12-2 22 2"/></g><path d="M60 62c4-14 14-20 24-20-2 13-11 20-24 20z" fill="url(#${p}a)"/><path d="M60 63l14-12" stroke="#fff" stroke-width="1.6"/>` }),
+    veg: p => ({ bg: ['#eef8ea', '#e2f2d9'], defs: rg(p + 'a', '#9be26f', '#2e7d32') + lg(p + 'b', '#a8714a', '#6d4325', 1, 0),
+      body: `${[[22, 46, 20, 40], [54, 58, 14, 30], [78, 68, 9, 20], [94, 76, 5, 12]].map(([x, y, r, h]) => `<rect x="${x - 2.5}" y="${y}" width="5" height="${92 - y}" rx="2" fill="url(#${p}b)"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${p}a)"/>`).join('')}<path d="M2 18h40M2 14v8M42 14v8" stroke="#2f7d32" stroke-width="1.6" fill="none"/><text x="10" y="11" font-family="system-ui,sans-serif" font-size="7" fill="#2f7d32">x−  x+</text>` }),
+    mang: p => ({ bg: ['#e6f5f7', '#e9f6ee'], defs: rg(p + 'a', '#7ee0b0', '#1e7b5a') + lg(p + 'b', '#6fc3e0', '#2f86c6', 0, 1),
+      body: `<path d="M0 70q12-6 25 0t25 0 25 0 25 0v26H0z" fill="url(#${p}b)" opacity=".8"/><g stroke="#7a5230" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M34 44v16M34 50q-10 4-14 18M34 50q10 4 14 18M34 56q-5 4-7 12M34 56q5 4 7 12"/><path d="M70 38v22M70 46q-12 5-16 22M70 46q12 5 16 22M70 52q-6 5-8 16M70 52q6 5 8 16"/></g><ellipse cx="34" cy="38" rx="18" ry="12" fill="url(#${p}a)"/><ellipse cx="70" cy="32" rx="22" ry="14" fill="url(#${p}a)"/>` }),
+    blank: p => ({ bg: ['#f2f4f1', '#e9eee8'], defs: lg(p + 'a', '#ffffff', '#eef2ec', 0, 1) + lg(p + 'b', '#7ccf5d', '#2f7d32'),
+      body: `<rect x="16" y="10" width="60" height="78" rx="10" fill="url(#${p}a)" stroke="#d2dbcf" stroke-width="1.5"/><g stroke="#e2e8df" stroke-width="1.6">${[30, 44, 58, 72].map(y => `<path d="M16 ${y}h60"/>`).join('')}<path d="M36 10v78M56 10v78"/></g><circle cx="74" cy="76" r="17" fill="url(#${p}b)" filter="url(#${p}s)"/><path d="M74 68v16M66 76h16" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>` }),
+    demo: p => ({ bg: ['#eef8ea', '#fff4e3'], defs: lg(p + 'a', '#7ccf5d', '#2f7d32') + lg(p + 'b', '#ffb74d', '#f4511e', 0, 1) + lg(p + 'c', '#ffffff', '#eef6ea', 0, 1),
+      body: `<rect x="8" y="16" width="56" height="72" rx="10" fill="url(#${p}a)"/><rect x="14" y="22" width="44" height="60" rx="6" fill="url(#${p}c)"/><g fill="#cfe6c0"><rect x="20" y="30" width="32" height="5" rx="2"/><rect x="20" y="40" width="24" height="4" rx="2"/><rect x="20" y="48" width="28" height="4" rx="2"/><rect x="20" y="56" width="18" height="4" rx="2"/></g><rect x="58" y="40" width="36" height="50" rx="10" fill="#fff" filter="url(#${p}s)"/><rect x="64" y="70" width="6" height="14" rx="2" fill="url(#${p}b)"/><rect x="73" y="58" width="6" height="26" rx="2" fill="url(#${p}b)"/><rect x="82" y="64" width="6" height="20" rx="2" fill="url(#${p}b)"/>` }),
+  };
+  let n = 0;
+  // svg kartu: latar gradasi lembut + ikon 100×100 di tengah; w×h = kanvas
+  function card(id, w = 240, h = 120, size = 82) {
+    const f = G[id]; if (!f) return '';
+    const p = 'ebi' + id + (n++) + '_'; const d = f(p);
+    const x = (w - size) / 2, y = (h - size) / 2, k = size / 100;
+    return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs>${lg(p + 'bg', d.bg[0], d.bg[1])}${sh(p + 's')}${d.defs}</defs><rect width="${w}" height="${h}" fill="url(#${p}bg)"/><circle cx="${w * .86}" cy="${h * .1}" r="${h * .42}" fill="#fff" opacity=".45"/><circle cx="${w * .1}" cy="${h * .95}" r="${h * .3}" fill="#fff" opacity=".35"/><g transform="translate(${x} ${y}) scale(${k})" filter="url(#${p}s)">${d.body}</g></svg>`;
+  }
+  // ikon saja (tanpa latar), untuk tombol dan langkah
+  function glyph(id, size = 28) {
+    const f = G[id]; if (!f) return '';
+    const p = 'ebg' + id + (n++) + '_'; const d = f(p);
+    return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><defs>${sh(p + 's')}${d.defs}</defs>${d.body}</svg>`;
+  }
+  window.ebIcons = { card, glyph, has: id => !!G[id] };
+})();
