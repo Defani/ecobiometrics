@@ -47,25 +47,75 @@
   const PHI = ['', 'demo', 'veg', 'data', 'analisis', 'peta'];
   const SHORT = () => ({ proj: tt('Buat proyek', 'Create project'), pohon: tt('Lembar Pohon', 'Tree sheet'), tiang: tt('Lembar Tiang', 'Pole sheet'), pancang: tt('Lembar Pancang', 'Sapling sheet'), semai: tt('Lembar Semai', 'Seedling sheet'), cek: tt('Periksa data', 'Check data'), analisis: tt('Analisis vegetasi', 'Vegetation analysis'), eksplorasi: tt('Eksplorasi', 'Exploration'), statistik: tt('Uji statistik', 'Statistics'), komunitas: tt('Komunitas', 'Community'), peta: tt('Peta cetak', 'Print map'), laporan: tt('Bab hasil', 'Results chapter') });
   const short = s => SHORT()[s.k] || s.n.replace(/<[^>]+>/g, '');
-  let POP = null; // indeks langkah yang kartunya terbuka
-  function popHTML(i) {
-    const S = STEPS(), d = done(), x = S[i], ph = PH();
-    return `<div class="fl-pop" role="dialog" aria-label="${short(x)}"><button class="fl-px" data-fl-close aria-label="${tt('Tutup', 'Close')}"><span class="ms">close</span></button>
-      <div class="fl-art">${window.ebIcons ? ebIcons.card(PHI[x.ph], 240, 150, 100) : ''}</div>
-      <div class="fl-body"><span class="fl-step">${tt('Langkah', 'Step')} ${i + 1} ${tt('dari', 'of')} ${S.length} · ${ph[x.ph]}</span><h3>${x.n}</h3><p>${x.d}</p><p class="fl-out"><span class="ms">output</span>${x.out}</p>
-      <div class="fl-btns"><button class="btn p" data-fl-go="${i}"><span class="ms">play_arrow</span>${tt('Kerjakan', 'Go')}</button><button class="btn" data-fl-done="${i}"><span class="ms">${d.has(x.k) ? 'undo' : 'check'}</span>${d.has(x.k) ? tt('Belum selesai', 'Not done') : tt('Selesai', 'Done')}</button><span class="sp"></span>${i > 0 ? `<button class="btn fl-ic" data-fl="${i - 1}" aria-label="${tt('Sebelumnya', 'Previous')}"><span class="ms">chevron_left</span></button>` : ''}${i < S.length - 1 ? `<button class="btn fl-ic" data-fl="${i + 1}" aria-label="${tt('Berikutnya', 'Next')}"><span class="ms">chevron_right</span></button>` : ''}</div></div></div>`;
+  // ---------- story map: tulang punggung bertitik, panel bergantian kiri-kanan, replika layar menu asli ----------
+  let POP = null; // indeks langkah yang panelnya terbuka
+  const NAVK = { proj: 'proj', pohon: 'data', tiang: 'data', pancang: 'data', semai: 'data', cek: 'data', analisis: 'analisis', statistik: 'analisis', komunitas: 'analisis', eksplorasi: 'eksplorasi', peta: 'peta', laporan: '' };
+  const RAILK = { proj: '', pohon: 'data', tiang: 'data', pancang: 'data', semai: 'data', cek: 'data', analisis: 'analisis', eksplorasi: 'eksplorasi', statistik: 'statistik', komunitas: 'komunitas', peta: 'peta', laporan: 'editor' };
+  const STORY = () => ({
+    proj: tt('Ceritanya, kamu mahasiswa kehutanan yang baru pulang praktik lapang. Tally sheet masih berlumpur. Mulai dengan membuat proyek.', 'Say you are a forestry student just back from fieldwork, tally sheets still muddy. Start by creating a project.'),
+    pohon: tt('Buka buku lapangmu. Pohon besar di plot 20 × 20 m dicatat duluan, lengkap dengan posisi dan lebar tajuknya.', 'Open your field book. Big trees in the 20 × 20 m plot go first, with position and crown width.'),
+    tiang: tt('Lanjut ke tiang di subplot 10 × 10 m. Kolomnya sama, tinggal ikuti pola.', 'Next, poles in the 10 × 10 m subplot. Same columns, same pattern.'),
+    pancang: tt('Pancang di subplot 5 × 5 m. Cukup diameter dan tinggi.', 'Saplings in the 5 × 5 m subplot. Diameter and height are enough.'),
+    semai: tt('Terakhir semai di 2 × 2 m. Hitung jumlahnya per spesies.', 'Finally seedlings in 2 × 2 m. Just count them per species.'),
+    cek: tt('Sebelum analisis, periksa dulu. Ada nama salah ketik atau sel kosong? Perbaiki sekarang, bukan saat sidang.', 'Check before you analyse. Misspelt names or blanks? Fix them now, not at your defence.'),
+    analisis: tt('Saatnya hasil. Satu klik, tabel INP dan indeks Shannon langsung tersusun.', 'Results time. One click and the IVI table and Shannon index are ready.'),
+    eksplorasi: tt('Penasaran kenapa plot di punggungan lebih rapat? Lihat hubungannya dengan elevasi.', 'Wondering why ridge plots are denser? Look at elevation.'),
+    statistik: tt('Pembimbing bertanya: bedanya nyata atau tidak? Uji statistik menjawabnya.', 'Your supervisor asks: is the difference significant? A test answers that.'),
+    komunitas: tt('Plot mana yang komposisinya mirip? Dendrogram mengelompokkannya.', 'Which plots share a composition? The dendrogram groups them.'),
+    peta: tt('Bab metode butuh peta lokasi. Buat peta cetak lengkap dengan legenda dan skala.', 'The methods chapter needs a site map. Make a print map with legend and scale.'),
+    laporan: tt('Rapikan grafik, unduh tabel, dan bab hasil skripsimu siap diserahkan.', 'Polish the charts, export the tables, and your results chapter is ready to submit.'),
+  });
+  const TIME = { proj: '1 mnt', pohon: '±20 mnt', tiang: '±10 mnt', pancang: '±10 mnt', semai: '±5 mnt', cek: '5 mnt', analisis: '1 mnt', eksplorasi: '2 mnt', statistik: '3 mnt', komunitas: '3 mnt', peta: '5 mnt', laporan: '10 mnt' };
+  const gl = (id, s) => window.ebIcons?.has?.(id) ? ebIcons.glyph(id, s) : `<i class="mk-gf" style="width:${s}px;height:${s}px"></i>`;
+  function mkFrame(k, body) {
+    const nav = [['data', tt('Data', 'Data')], ['analisis', tt('Analisis', 'Analysis')], ['eksplorasi', tt('Eksplorasi', 'Explore')], ['peta', tt('Peta', 'Map')]];
+    const rail = ['data', 'analisis', 'eksplorasi', 'statistik', 'komunitas', 'peta', 'editor'];
+    return `<div class="mk" aria-hidden="true"><div class="mk-top"><i class="mk-logo"></i><b>EcoBiometrics</b><span class="mk-nav">${nav.map(([n, l]) => `<span class="${NAVK[k] === n ? 'on' : ''}">${l}</span>`).join('')}</span><span class="mk-proj ${k === 'proj' ? 'on' : ''}">${tt('Proyek', 'Projects')}</span></div>
+      <div class="mk-main"><div class="mk-rail">${rail.map(r => `<span class="${RAILK[k] === r ? 'on' : ''}">${gl(r, 14)}</span>`).join('')}</div><div class="mk-body">${body}</div></div></div>`;
+  }
+  const SHEETS = () => [['pohon', tt('Pohon', 'Tree')], ['tiang', tt('Tiang', 'Pole')], ['pancang', tt('Pancang', 'Sapling')], ['semai', tt('Semai', 'Seedling')]];
+  function mkSheet(k, cols, rows, extra = '') {
+    return `<div class="mk-tabs">${SHEETS().map(([s, l]) => `<span class="${s === k ? 'on' : ''}">${l}</span>`).join('')}</div>${extra}
+      <table class="mk-t"><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map((v, j) => `<td${j === 1 ? ' class="i"' : ''}>${v}</td>`).join('')}</tr>`).join('')}</table>`;
+  }
+  const svgBox = inner => `<svg viewBox="0 0 220 96" class="mk-svg">${inner}</svg>`;
+  function mock(k) {
+    const prof = ['X', 'Y', 'x−', 'x+'];
+    const B = {
+      proj: `<div class="mk-bs"><div class="mk-bsn"><span>${tt('Beranda', 'Home')}</span><span class="on">${tt('Baru', 'New')}</span><span>${tt('Buka', 'Open')}</span></div><div class="mk-bsc"><div class="mk-tpl">${['veg', 'mang', 'blank'].map((id, i) => `<span class="${i ? '' : 'on'}">${gl(id, 26)}<small>${[tt('Inventarisasi vegetasi', 'Vegetation inventory'), 'Mangrove', tt('Kosong', 'Blank')][i]}</small></span>`).join('')}</div><div class="mk-in"><small>${tt('Nama proyek', 'Project name')}</small><span>Plot TN Batang Gadis 2026<i class="mk-caret"></i></span></div></div></div>`,
+      pohon: mkSheet('pohon', ['Plot', tt('Nama ilmiah', 'Species'), 'DBH', 'T', ...prof], [['TP01', 'Shorea leprosula', '32,4', '24', '4,2', '6,1', '2,5', '3,0'], ['TP01', 'Schima wallichii', '21,8', '17', '11,5', '3,8', '1,8', '2,2'], ['TP02', 'Altingia excelsa', '27,0', '21', '16,0', '9,2', '2,0', '2,6']]),
+      tiang: mkSheet('tiang', ['Plot', tt('Nama ilmiah', 'Species'), 'D', 'T', ...prof], [['TP01', 'Syzygium sp.', '14,2', '11', '3,1', '2,4', '1,0', '1,2'], ['TP01', 'Litsea firma', '12,6', '9', '7,8', '6,5', '0,8', '1,1'], ['TP02', 'Ficus sp.', '17,9', '12', '5,0', '8,2', '1,3', '1,4']]),
+      pancang: mkSheet('pancang', ['Plot', tt('Nama ilmiah', 'Species'), 'D (cm)', tt('Tinggi (m)', 'Height (m)')], [['TP01', 'Shorea leprosula', '4,1', '2,6'], ['TP01', 'Macaranga tanarius', '6,3', '3,9'], ['TP02', 'Antidesma sp.', '2,8', '1,8']]),
+      semai: mkSheet('semai', ['Plot', tt('Nama ilmiah', 'Species'), tt('Jumlah', 'Count')], [['TP01', 'Shorea leprosula', '7'], ['TP01', 'Ardisia sp.', '3'], ['TP02', 'Psychotria sp.', '5']]),
+      cek: mkSheet('pohon', ['Plot', tt('Nama ilmiah', 'Species'), 'DBH', 'T'], [['TP01', 'Shorea leprosula', '32,4', '24'], ['TP01', '<mark>Schima walichii</mark>', '21,8', '17'], ['TP02', 'Altingia excelsa', '27,0', '<mark>&nbsp;</mark>']], `<div class="mk-roles"><span>plot</span><span>${tt('spesies', 'species')}</span><span>${tt('diameter', 'diameter')}</span><span>${tt('tinggi', 'height')}</span></div>`),
+      analisis: `<div class="mk-an"><div class="mk-sub">${[tt('Ringkasan', 'Summary'), tt('Keanekaragaman', 'Diversity'), tt('Komposisi', 'Composition'), tt('Struktur', 'Structure')].map((l, i) => `<span class="${i === 2 ? 'on' : ''}">${l}</span>`).join('')}</div><div><b class="mk-cap">${tt('Tabel 3. INP tingkat pohon', 'Table 3. Tree-stage IVI')}</b><table class="mk-t bk"><tr><th>${tt('Spesies', 'Species')}</th><th>KR</th><th>FR</th><th>DR</th><th>INP</th></tr><tr><td class="i">S. leprosula</td><td>31,2</td><td>22,0</td><td>33,2</td><td><b>86,4</b></td></tr><tr><td class="i">C. argentea</td><td>18,4</td><td>16,5</td><td>27,9</td><td><b>62,8</b></td></tr><tr><td class="i">S. wallichii</td><td>15,6</td><td>16,5</td><td>12,1</td><td><b>44,2</b></td></tr></table><span class="mk-chip">H′ = 2,77 · E = 0,84</span></div></div>`,
+      eksplorasi: `<b class="mk-cap">${tt('Kerapatan per tingkat terhadap elevasi', 'Density by stage against elevation')}</b>` + svgBox(`<path d="M24 8V82H214" class="ax"/>${[[40, 60], [62, 52], [84, 44], [106, 46], [128, 34], [150, 30], [172, 22], [194, 18]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="3.4" class="d1"/><circle cx="${x + 6}" cy="${y + 18 - i}" r="3.4" class="d2"/>`).join('')}<path d="M36 64L200 20" class="fit"/><text x="120" y="94" text-anchor="middle">${tt('Elevasi (m dpl)', 'Elevation (m asl)')}</text>`),
+      statistik: `<b class="mk-cap">${tt('Kerapatan antarzona', 'Density across zones')}</b>` + svgBox(`<path d="M24 8V78H214" class="ax"/>${[[60, 30, 58, 44], [120, 22, 48, 34], [180, 40, 70, 56]].map(([x, a, b, m]) => `<path d="M${x} ${a - 10}V${a}M${x} ${b}V${b + 10}" class="ln"/><rect x="${x - 14}" y="${a}" width="28" height="${b - a}" class="bx"/><path d="M${x - 14} ${m}h28" class="md"/>`).join('')}<text x="60" y="90" text-anchor="middle">${tt('Zona', 'Zone')} A</text><text x="120" y="90" text-anchor="middle">B</text><text x="180" y="90" text-anchor="middle">C</text>`) + `<span class="mk-chip">Kruskal–Wallis H = 9,41; p = 0,009</span>`,
+      komunitas: `<b class="mk-cap">${tt('Dendrogram kemiripan Bray–Curtis', 'Bray–Curtis similarity dendrogram')}</b>` + svgBox(`${['TP01', 'TP03', 'TP02', 'TP05', 'TP04'].map((l, i) => `<text x="${30 + i * 40}" y="92" text-anchor="middle">${l}</text>`).join('')}<path d="M30 82V58H70V82M50 58V40H110M90 82V66H130V82M110 66V40M80 40V18H170V82" class="ln"/><path d="M14 18H214" class="gd"/><text x="214" y="14" text-anchor="end">0,42</text>`),
+      peta: `<div class="mk-map"><svg viewBox="0 0 220 112" preserveAspectRatio="xMidYMid slice"><rect width="220" height="112" class="m0"/><path d="M0 70q50-20 110-6t110-10" class="riv"/><path d="M20 20q40 10 60 -2t80 8M10 44q60 8 90 -4t110 6M30 92q40-10 80 -2t100-6" class="cn"/>${[[52, 34, 0], [78, 50, 1], [120, 28, 0], [140, 58, 2], [168, 40, 1], [96, 80, 2], [182, 76, 0]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="4.5" class="p${c}"/>`).join('')}</svg><span class="mk-bm"><b>OSM</b>${tt('Satelit', 'Satellite')}</span><span class="mk-lg"><i class="p0"></i>${tt('Pohon', 'Tree')}<i class="p1"></i>${tt('Tiang', 'Pole')}<i class="p2"></i>${tt('Pancang', 'Sapling')}</span></div>`,
+      laporan: `<div class="mk-ed"><span class="mk-chip l">${tt('Gaya: Jurnal', 'Style: Journal')} ▾</span><span class="mk-btn">${tt('Unduh PNG', 'Save PNG')}</span></div>` + svgBox(`<path d="M30 6V78H214" class="ax"/>${[86, 63, 44, 31].map((v, i) => `<rect x="${48 + i * 42}" y="${78 - v * .8}" width="24" height="${v * .8}" class="b${i}"/><path d="M${60 + i * 42} ${72 - v * .8}v12" class="ln"/>`).join('')}<text x="122" y="92" text-anchor="middle">${tt('Gambar 2. INP spesies dominan', 'Figure 2. IVI of dominant species')}</text>`),
+    };
+    return mkFrame(k, B[k] || '');
   }
   function sectionHTML() {
     const S = STEPS(), d = done(), n = d.size, nx = nextIdx(), ph = PH();
-    const lanes = [1, 2, 3, 4, 5].map(p => {
-      const js = S.map((s, j) => s.ph === p ? j : -1).filter(j => j >= 0), dn = js.filter(j => d.has(S[j].k)).length;
-      return `<div class="fl-lane ${dn === js.length ? 'ok' : ''}"><div class="fl-lh">${window.ebIcons ? ebIcons.glyph(PHI[p], 34) : ''}<div><small>${tt('Fase', 'Phase')} ${p}</small><b>${ph[p]}</b></div><span class="fl-lc">${dn}/${js.length}</span></div>
-        <div class="fl-ls">${js.map(j => `<button class="fl-sb ${d.has(S[j].k) ? 'done' : ''} ${j === nx ? 'next' : ''} ${j === POP ? 'on' : ''}" data-fl="${j}"><span class="fl-n">${d.has(S[j].k) ? '<span class="ms">check</span>' : j + 1}</span><span class="fl-sl">${short(S[j])}</span><span class="ms fl-chev">chevron_right</span></button>`).join('')}</div></div>`;
-    }).join('<span class="fl-arrow" aria-hidden="true"><span class="ms">arrow_forward</span></span>');
+    let side = 0, last = 0, gr = 0;
+    const rows = S.map((x, i) => {
+      const head = '';
+      const L = side++ % 2 === 0, open = POP === i, ok = d.has(x.k), row = i + 1;
+      return `${head}<div class="sm-row ${L ? 'l' : 'r'} ${open ? 'open' : ''} ${ok ? 'done' : ''} ${i === nx ? 'next' : ''}">
+        <button class="sm-node" style="grid-row:${row}/span 2" data-fl="${i}" aria-label="${tt('Langkah', 'Step')} ${i + 1}">${ok ? '<span class="ms">check</span>' : i + 1}</button>
+        <article class="sm-card" style="grid-row:${row}/span 2" data-fl="${i}" tabindex="0" role="button" aria-expanded="${open}">
+          <div class="sm-art">${mock(x.k)}</div>
+          <div class="sm-foot"><span class="sm-badge">${TIME[x.k] || ''}</span><div class="sm-tt"><small>${tt('Fase', 'Phase')} ${x.ph} · ${ph[x.ph]}</small><h3>${short(x)}</h3></div><span class="ms sm-chev">${open ? 'expand_less' : 'expand_more'}</span></div><p class="sm-story">${STORY()[x.k] || ''}</p>
+          ${open ? `<div class="sm-more"><p>${x.d}</p><p class="fl-out"><span class="ms">output</span>${x.out}</p>
+            <div class="fl-btns"><button class="btn p" data-fl-go="${i}"><span class="ms">play_arrow</span>${tt('Kerjakan', 'Go')}</button><button class="btn" data-fl-done="${i}"><span class="ms">${ok ? 'undo' : 'check'}</span>${ok ? tt('Belum selesai', 'Not done') : tt('Selesai', 'Done')}</button></div></div>` : ''}
+        </article></div>`;
+    }).join('');
     return `<div class="lp-w">
-      <div class="fl-head"><div><span class="fl-kick">${tt('Alur kerja', 'Workflow')}</span><h2>${tt('Langkah demi langkah, sesuai prosedur', 'Step by step, by the book')}</h2><p>${tt('Klik langkah untuk penjelasan singkat.', 'Click a step for a short explanation.')}</p></div>
+      <div class="fl-head"><div><span class="fl-kick">${tt('Alur kerja', 'Workflow')}</span><h2>${tt('Dari tally sheet sampai bab hasil', 'From tally sheet to results chapter')}</h2><p>${tt('Ikuti ceritanya dari atas ke bawah. Klik panel untuk caranya.', 'Follow the story top to bottom. Click a panel to see how.')}</p></div>
       <div class="fl-prog"><span class="fl-ring" style="--p:${n / S.length * 100}"><b>${n}</b></span><span>${tt('dari', 'of')} ${S.length}<br>${tt('selesai', 'done')}</span></div></div>
-      <div class="fl-lanes">${lanes}</div>${POP != null ? popHTML(POP) : ''}</div>`;
+      <div class="sm">${rows}</div></div>`;
   }
 
   // ---------- adegan animasi: ukur di lapangan → lembar data → grafik ----------
@@ -136,37 +186,30 @@
     const fig = hero.querySelector('.lp-fig');
     // hero hanya tulisan, rata tengah; tanpa foto atau diagram
     if (fig) fig.remove();
-    const hg = hero.querySelector('.lp-hg'); if (hg) hg.classList.add('lp-center');
+    const hg = hero.querySelector('.lp-hg'); if (hg) { hg.classList.remove('lp-center'); hg.classList.add('lp-left'); }
     const cta = hero.querySelector('.lp-cta'); if (cta && !cta.dataset.flx) { cta.dataset.flx = 1; const bs = document.getElementById('bStart'); if (bs) bs.innerHTML = `<span class="ms">add</span><span>${tt('Proyek baru', 'New project')}</span>`; }
-    const kick = hero.querySelector('.lp-kick'); if (kick) kick.textContent = tt('Gratis · berjalan di peramban', 'Free · runs in your browser');
+    const kick = hero.querySelector('.lp-kick'); if (kick) kick.hidden = true;
     const h1 = hero.querySelector('h1'); if (h1) h1.textContent = tt('Analisis vegetasi, rapi dan siap terbit.', 'Vegetation analysis, clean and ready to publish.');
     // bagian promosi panjang di bawah disembunyikan; keterangan 'Tentang' dipersingkat
     document.querySelectorAll('#pg-landing .lp-sec.lp-alt').forEach(x => x.hidden = true);
     const ab = document.querySelectorAll('#lp-about .lp-about > div > p'); if (ab[0]) { ab[0].textContent = tt('Aplikasi biometrika vegetasi untuk inventarisasi hutan tropis dengan plot bersarang.', 'A vegetation biometrics app for tropical forest inventories with nested plots.'); for (let k = 1; k < ab.length; k++) ab[k].hidden = k > 1; }
     if (!scn) { scn = document.createElement('div'); scn.className = 'lp-sec fs-sec'; scn.id = 'lp-scene'; scn.innerHTML = sceneHTML(); hero.after(scn); }
-    if (!sec) { sec = document.createElement('div'); sec.className = 'lp-sec fl-sec'; sec.id = 'lp-flow'; scn.after(sec); sec.addEventListener('click', onClick); document.addEventListener('keydown', e => { if (e.key === 'Escape' && POP != null) { POP = null; mountSection(); } }); }
+    if (!sec) { sec = document.createElement('div'); sec.className = 'lp-sec fl-sec'; sec.id = 'lp-flow'; scn.after(sec); sec.addEventListener('click', onClick); sec.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('sm-card')) e.target.click(); }); document.addEventListener('keydown', e => { if (e.key === 'Escape' && POP != null) { POP = null; mountSection(); } }); }
     sec.innerHTML = sectionHTML();
     placePop();
   }
   function placePop() {
-    const pop = sec.querySelector('.fl-pop'), btn = sec.querySelector('.fl-sb.on'); if (!pop || !btn) return;
-    const W = sec.querySelector('.lp-w').getBoundingClientRect(), r = btn.getBoundingClientRect();
-    if (window.innerWidth < 900) { pop.classList.add('sheet'); return; }
-    const pw = Math.min(560, W.width), left = Math.min(Math.max(r.left - W.left + r.width / 2 - pw / 2, 0), W.width - pw);
-    pop.style.width = pw + 'px'; pop.style.left = left + 'px'; pop.style.top = (r.bottom - W.top + 10) + 'px';
-    pop.style.setProperty('--ax', (r.left - W.left + r.width / 2 - left) + 'px');
+    const o = sec.querySelector('.sm-row.open'); if (o && placePop.scroll) { placePop.scroll = 0; const r = o.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 60) o.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   }
-  window.addEventListener('resize', () => sec && POP != null && placePop());
   function onClick(e) {
     const S = STEPS();
-    if (e.target.closest('[data-fl-close]')) { POP = null; mountSection(); return; }
-    const b = e.target.closest('[data-fl],[data-fl-go],[data-fl-done]');
-    if (!b) { if (POP != null && !e.target.closest('.fl-pop')) { POP = null; mountSection(); } return; }
-    if (b.dataset.fl != null) { const j = +b.dataset.fl; POP = POP === j && b.classList.contains('fl-sb') ? null : j; mountSection(); return; }
-    if (b.dataset.flGo != null) { const j = +b.dataset.flGo; ls.set('eb-flow-cur', S[j].k); POP = null; S[j].act(); guide(); return; }
-    if (b.dataset.flDone != null) { const j = +b.dataset.flDone, d = done(); d.has(S[j].k) ? d.delete(S[j].k) : d.add(S[j].k); setDone(d); if (d.has(S[j].k) && j < S.length - 1) POP = j + 1; mountSection(); guide(); return; }
+    const b = e.target.closest('[data-fl-go],[data-fl-done],[data-fl]');
+    if (!b) return;
+    if (b.dataset.flGo != null) { e.stopPropagation(); const j = +b.dataset.flGo; ls.set('eb-flow-cur', S[j].k); POP = null; S[j].act(); guide(); return; }
+    if (b.dataset.flDone != null) { e.stopPropagation(); const j = +b.dataset.flDone, d = done(); d.has(S[j].k) ? d.delete(S[j].k) : d.add(S[j].k); setDone(d); if (d.has(S[j].k) && j < S.length - 1) POP = j + 1; placePop.scroll = 1; mountSection(); guide(); return; }
+    if (e.target.closest('.sm-more')) return;
+    const j = +b.dataset.fl; POP = POP === j ? null : j; placePop.scroll = 1; mountSection();
   }
-
   // ---------- panduan langkah melayang di dalam aplikasi ----------
   let gb = null;
   function guide() {
