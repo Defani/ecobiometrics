@@ -39,7 +39,8 @@
 .fs-arm{transform-origin:10px 18px;animation:fsArm var(--fs) ease-in-out infinite}
 @keyframes fsArm{0%,4%{transform:rotate(-55deg)}12%,26%{transform:rotate(0)}34%,100%{transform:rotate(-55deg)}}
 .fs-person{animation:fsWalk var(--fs) ease-in-out infinite}
-@keyframes fsWalk{0%{transform:translate(110px,150px)}10%,30%{transform:translate(150px,150px)}40%,100%{transform:translate(132px,150px)}}
+@keyframes fsWalk{0%{transform:translate(-30px,0)}10%,30%{transform:translate(0,0)}40%,100%{transform:translate(-8px,0)}}
+.fs-person{transform-box:view-box!important}
 .fs-tape{stroke-dasharray:70;stroke-dashoffset:70;animation:fsTape var(--fs) ease-in-out infinite}
 @keyframes fsTape{0%,10%{stroke-dashoffset:70;opacity:1}22%,90%{stroke-dashoffset:0;opacity:1}96%,100%{opacity:0}}
 .fs-bub{transform-origin:20% 50%;animation:fsPop var(--fs) cubic-bezier(.34,1.56,.64,1) infinite}
@@ -55,3 +56,38 @@
 .fs-board{animation:fsBoard var(--fs) ease-in-out infinite}
 @keyframes fsBoard{0%,22%{fill:#fff}26%,40%{fill:#e8f5e2}50%,100%{fill:#fff}}
 @media (prefers-reduced-motion:reduce){:root{--fs:14s}}
+
+/* diagram ilmiah: panah dan diagram lingkaran */
+.fs-arr{opacity:0;animation:fsArr var(--fs) ease-out infinite}
+.fs-arr:nth-of-type(2){animation-delay:.15s}
+@keyframes fsArr{0%,14%{opacity:0;transform:translateY(-4px)}22%,92%{opacity:1;transform:none}100%{opacity:0}}
+.fs-card{background:linear-gradient(180deg,#f3f8fb,#fff 70%)!important}
+[data-theme="dark"] .fs-card{background:linear-gradient(180deg,#1f2a30,var(--surface) 70%)!important}
+
+/* tahapan ilmiah menyala berurutan */
+.fs-step{transform-origin:center;animation:fsStep var(--fs) cubic-bezier(.34,1.56,.64,1) infinite}
+.fs-step.s1{--a:0%}.fs-step.s2{--a:12%}.fs-step.s3{--a:44%}.fs-step.s4{--a:20%}.fs-step.s5{--a:62%}
+.fs-step.s1{animation-name:fsS1}.fs-step.s2{animation-name:fsS2}.fs-step.s3{animation-name:fsS3}.fs-step.s4{animation-name:fsS4}.fs-step.s5{animation-name:fsS5}
+@keyframes fsS1{0%{transform:scale(0)}4%,94%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes fsS2{0%,10%{transform:scale(0)}14%,94%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes fsS3{0%,44%{transform:scale(0)}48%,94%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes fsS4{0%,24%{transform:scale(0)}28%,94%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes fsS5{0%,62%{transform:scale(0)}66%,94%{transform:scale(1)}100%{transform:scale(0)}}
+.fs-plot{animation:fsPlot var(--fs) ease-out infinite}
+@keyframes fsPlot{0%{opacity:0}5%,94%{opacity:1}100%{opacity:0}}
+.fs-form{opacity:0;animation:fsForm var(--fs) ease-out infinite}
+@keyframes fsForm{0%,24%{opacity:0;transform:translateY(4px)}30%,92%{opacity:1;transform:none}100%{opacity:0}}
+ol.fs-cap{list-style:none;margin:0}
+.fs-cap li{display:inline-flex;align-items:center;gap:8px}
+
+.fs-pie{transform-origin:var(--cx,50%) var(--cy,50%);transform-box:view-box;opacity:0;animation:fsPieIn var(--fs) cubic-bezier(.34,1.56,.64,1) infinite;animation-delay:calc(var(--i) * .2s)}
+@keyframes fsPieIn{0%,20%{opacity:0}26%,92%{opacity:1}100%{opacity:0}}
+
+/* adegan flat bergaya game: tanpa latar dan bayangan, menyatu dengan latar utama */
+.fs-card.gm{background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:visible}
+.gm-svg{overflow:visible}
+[data-theme="dark"] .gm-svg [class^="gm-title"]{fill:#f5f5f7}
+[data-theme="dark"] .gm-svg > g > text[fill="#3a3a3c"]{fill:#d1d1d6}
+[data-theme="dark"] .gm-svg path[fill="#e3efd8"]{fill:#26332a}
+[data-theme="dark"] .gm-qline{stroke:#f5f5f7}
+[data-theme="dark"] [class^="gm-qf"] {fill:#f5f5f7}
