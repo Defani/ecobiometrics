@@ -1,0 +1,94 @@
+/* ===== WebGIS: tampilan sederhana dan elegan ===== */
+.gx{position:absolute;inset:0;pointer-events:none;z-index:4;font-family:inherit}
+.gx>*{pointer-events:auto}
+.gx-top{position:absolute;top:12px;left:12px;right:150px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gx-q{display:flex;align-items:center;gap:8px;height:40px;padding:0 8px 0 14px;flex:0 1 380px;min-width:200px;border-radius:20px;background:#fff;border:1px solid #e4e7e2;box-shadow:0 4px 14px rgba(16,24,40,.08)}
+.gx-q .ms{font-size:20px;color:#71717a}
+.gx-q input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:#18181b}
+.gx-q button{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:transparent;cursor:pointer;color:#71717a}
+.gx-q button:hover{background:#f2f4f1}
+.gx-chip{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;border:1px solid #e4e7e2;background:#fff;color:#3f3f46;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;box-shadow:0 4px 14px rgba(16,24,40,.08)}
+.gx-chip .ms{font-size:19px;color:#e8590c}
+.gx-chip.on{border-color:#f0b48a;background:#fff7f1;color:#b4500b}
+.gx-chip.dot::after{content:"";position:absolute;top:6px;right:8px;width:8px;height:8px;border-radius:50%;background:#e8590c;border:2px solid #fff}
+.gx-count{font-size:12.5px;color:#3f3f46;background:rgba(255,255,255,.88);padding:6px 10px;border-radius:14px;box-shadow:0 2px 8px rgba(16,24,40,.06)}
+.gx-reset{position:absolute;top:12px;right:56px;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:10px;border:1px solid #e4e7e2;background:#fff;color:#18181b;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(16,24,40,.08)}
+.gx-reset .ms{font-size:19px}
+.gx-reset:hover,.gx-chip:hover{background:#fafaf9}
+/* kartu filter */
+.gx-filter{position:absolute;top:62px;left:12px;width:264px;max-height:calc(100% - 230px);display:flex;flex-direction:column;border-radius:14px;background:#fff;border:1px solid #e4e7e2;box-shadow:0 12px 30px -12px rgba(16,24,40,.3);overflow:hidden}
+.gx-filter[hidden]{display:none}
+.gx-fh{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;border-bottom:1px solid #f0f1ef}
+.gx-fh .ms{font-size:19px;color:#e8590c}
+.gx-fh .sp{flex:1}
+.gx-fh button{border:0;background:transparent;color:#b4500b;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:4px 6px;border-radius:6px}
+.gx-fh button.x{color:#71717a;display:grid;place-items:center}
+.gx-fh button:hover{background:#f5f5f4}
+.gx-fb{overflow:auto;padding:6px 14px 12px}
+.gx-fg{padding:10px 0;border-bottom:1px solid #f3f4f2}
+.gx-fg:last-child{border-bottom:0}
+.gx-fg h5{margin:0 0 8px;font-size:13px;font-weight:700;color:#18181b}
+.gx-fs{display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;margin-bottom:8px;border:1px solid #e4e7e2;border-radius:16px}
+.gx-fs .ms{font-size:17px;color:#a1a1aa}
+.gx-fs input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:13px}
+.gx-fl label{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13.5px;color:#3f3f46;cursor:pointer}
+.gx-fl input{width:16px;height:16px;accent-color:#e8590c;margin:0}
+.gx-fl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gx-fl small{color:#a1a1aa;font-size:12px}
+.gx-more{display:inline-flex;align-items:center;gap:4px;margin-top:4px;border:0;background:transparent;color:#e8590c;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:2px 0}
+.gx-more .ms{font-size:17px}
+#glg.gx-hide{display:none!important}
+/* daftar plot */
+.gx-cards{position:absolute;left:12px;right:60px;bottom:52px;display:flex;flex-direction:column;gap:6px}
+.gx-cards[hidden]{display:none}
+.gx-ch{display:flex;align-items:center;gap:8px;align-self:flex-start;padding:4px 6px 4px 12px;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(16,24,40,.08)}
+.gx-ch b{font-size:14px;color:#18181b}
+.gx-ch span{font-size:12px;color:#71717a}
+.gx-ch button{display:grid;place-items:center;width:26px;height:26px;border:0;border-radius:50%;background:transparent;cursor:pointer;color:#71717a}
+.gx-cl{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.gx-card{flex:0 0 268px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:#fff;border:1px solid #e9ece7;box-shadow:0 8px 22px -12px rgba(16,24,40,.35)}
+.gx-ct{display:flex;align-items:center;gap:10px;min-width:0}
+.gx-ct div{display:flex;flex-direction:column;min-width:0}
+.gx-ct b{font-size:14px;color:#18181b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx-ct small{font-size:12px;color:#71717a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx-badge{flex:none;display:grid;place-items:center;min-width:44px;height:44px;padding:0 6px;border-radius:12px;color:#fff;font-weight:700;font-size:12.5px}
+.gx-st{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#52525b}
+.gx-st>span{display:inline-flex;align-items:center;gap:4px}
+.gx-st .ms{font-size:15px;color:#a1a1aa}
+.gx-cb{display:flex;gap:6px}
+.gx-cb button{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:14px;border:1px solid #f0d6c4;background:#fff;color:#b4500b;font:inherit;font-size:12.5px;cursor:pointer}
+.gx-cb button:hover{background:#fff7f1}
+.gx-cb button[disabled]{opacity:.45;cursor:default}
+.gx-cb .ms{font-size:16px}
+.gx-none{margin:0;padding:10px 12px;border-radius:12px;background:#fff;color:#71717a;font-size:13px}
+/* gaya kontrol peta yang sudah ada: lebih bulat dan lembut */
+#pg-peta .gtb{border-radius:12px!important;border:1px solid #e4e7e2!important;box-shadow:0 6px 18px rgba(16,24,40,.1)!important;background:#fff!important;padding:4px!important;top:62px!important}
+#pg-peta .gtb button{border-radius:8px!important}
+#pg-peta .glg{top:62px!important;border-radius:14px!important;border:1px solid #e4e7e2!important;box-shadow:0 10px 26px -12px rgba(16,24,40,.3)!important;overflow:hidden}
+#pg-peta .wp{background:#fff}
+#pg-peta .wp .lrow{border-radius:12px!important}
+/* gelap */
+[data-theme="dark"] .gx-q,[data-theme="dark"] .gx-chip,[data-theme="dark"] .gx-reset,[data-theme="dark"] .gx-filter,[data-theme="dark"] .gx-card,[data-theme="dark"] .gx-none,[data-theme="dark"] #pg-peta .gtb{background:var(--surface)!important;border-color:var(--line)!important;color:var(--ink)}
+[data-theme="dark"] .gx-q input,[data-theme="dark"] .gx-fs input{color:var(--ink)}
+[data-theme="dark"] .gx-chip.on{background:#3a2a1f;border-color:#6b4429;color:#ffb27d}
+[data-theme="dark"] .gx-count,[data-theme="dark"] .gx-ch{background:rgba(30,30,30,.9);color:var(--ink)}
+[data-theme="dark"] .gx-ch b,[data-theme="dark"] .gx-ct b,[data-theme="dark"] .gx-fg h5{color:var(--ink)}
+[data-theme="dark"] .gx-fl label,[data-theme="dark"] .gx-st{color:#c9cfc6}
+[data-theme="dark"] .gx-fh,[data-theme="dark"] .gx-fg{border-color:var(--line)}
+[data-theme="dark"] .gx-cb button{background:transparent;border-color:#6b4429;color:#ffb27d}
+[data-theme="dark"] #pg-peta .wp{background:var(--surface)}
+@media (max-width:760px){.gx-top{right:12px}.gx-q{flex-basis:100%}.gx-reset{top:auto;bottom:200px;right:12px}.gx-filter{width:auto;right:12px}.gx-cards{right:12px}.gx-card{flex-basis:230px}.gx-count{display:none}}
+
+/* ===== tata letak v2: tanpa sidebar di dalam sidebar ===== */
+#pg-peta #mapView #map{left:0!important;top:0!important}
+#pg-peta .gmap .wp{left:12px!important;top:62px!important;bottom:auto!important;width:320px!important;max-height:calc(100% - 130px)!important;border-radius:18px!important;box-shadow:0 18px 44px -16px rgba(0,0,0,.35)!important;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .16s,transform .16s!important;z-index:7}
+#pg-peta .gmap.gx-lyr .wp{opacity:1;pointer-events:auto;transform:none}
+#pg-peta .gmap .wpx,#pg-peta .gmap .wptog,#pg-peta .gmap>button.wpt-t{display:none!important}
+#pg-peta .glg{top:auto!important;bottom:40px!important;left:12px!important;max-height:45%;overflow:auto}
+/* pemilih peta dasar di bilah atas */
+.gx-bmw{display:contents}
+#gbs.gx-bm{position:static!important;inset:auto!important;display:flex!important;gap:2px!important;padding:3px!important;max-width:none!important;border-radius:12px!important;background:rgba(255,255,255,.82)!important;backdrop-filter:saturate(180%) blur(18px);box-shadow:0 2px 10px rgba(0,0,0,.1)!important;overflow:visible!important}
+#gbs.gx-bm>*{height:30px!important;padding:0 10px!important;border-radius:9px!important;font-size:12.5px!important;border:0!important;box-shadow:none!important}
+#gbs.gx-bm>* img,#gbs.gx-bm>* i,#gbs.gx-bm>* .th{display:none!important}
+[data-theme="dark"] #gbs.gx-bm{background:rgba(44,44,46,.78)!important}
+.gx-top{right:140px!important}

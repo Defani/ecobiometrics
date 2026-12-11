@@ -43,36 +43,65 @@
     5: '<svg viewBox="0 0 120 80"><rect x="10" y="10" width="62" height="60" rx="3" fill="#e7f1f6" stroke="#9db8c6"/><path d="M10 50q14-12 26-4t36-10" stroke="#7fb3c9" fill="none" stroke-width="2"/><g fill="#3f7d3a"><circle cx="26" cy="30" r="3"/><circle cx="44" cy="40" r="3"/><circle cx="58" cy="24" r="3"/></g><path d="M64 18l4-6 4 6z" fill="#2f5d34"/><rect x="78" y="16" width="34" height="46" rx="3" fill="#fff" stroke="#d4dccf"/><g fill="#cfe6c0"><rect x="84" y="24" width="22" height="4"/><rect x="84" y="32" width="18" height="3"/><rect x="84" y="38" width="22" height="3"/><rect x="84" y="44" width="14" height="3"/></g></svg>',
   };
 
-  // ---------- bagian alur di halaman depan ----------
+  // ---------- bagian alur di halaman depan: 5 jalur fase + kartu penjelasan ----------
+  const PHI = ['', 'demo', 'veg', 'data', 'analisis', 'peta'];
+  const SHORT = () => ({ proj: tt('Buat proyek', 'Create project'), pohon: tt('Lembar Pohon', 'Tree sheet'), tiang: tt('Lembar Tiang', 'Pole sheet'), pancang: tt('Lembar Pancang', 'Sapling sheet'), semai: tt('Lembar Semai', 'Seedling sheet'), cek: tt('Periksa data', 'Check data'), analisis: tt('Analisis vegetasi', 'Vegetation analysis'), eksplorasi: tt('Eksplorasi', 'Exploration'), statistik: tt('Uji statistik', 'Statistics'), komunitas: tt('Komunitas', 'Community'), peta: tt('Peta cetak', 'Print map'), laporan: tt('Bab hasil', 'Results chapter') });
+  const short = s => SHORT()[s.k] || s.n.replace(/<[^>]+>/g, '');
+  let POP = null; // indeks langkah yang kartunya terbuka
+  function popHTML(i) {
+    const S = STEPS(), d = done(), x = S[i], ph = PH();
+    return `<div class="fl-pop" role="dialog" aria-label="${short(x)}"><button class="fl-px" data-fl-close aria-label="${tt('Tutup', 'Close')}"><span class="ms">close</span></button>
+      <div class="fl-art">${window.ebIcons ? ebIcons.card(PHI[x.ph], 240, 150, 100) : ''}</div>
+      <div class="fl-body"><span class="fl-step">${tt('Langkah', 'Step')} ${i + 1} ${tt('dari', 'of')} ${S.length} · ${ph[x.ph]}</span><h3>${x.n}</h3><p>${x.d}</p><p class="fl-out"><span class="ms">output</span>${x.out}</p>
+      <div class="fl-btns"><button class="btn p" data-fl-go="${i}"><span class="ms">play_arrow</span>${tt('Kerjakan', 'Go')}</button><button class="btn" data-fl-done="${i}"><span class="ms">${d.has(x.k) ? 'undo' : 'check'}</span>${d.has(x.k) ? tt('Belum selesai', 'Not done') : tt('Selesai', 'Done')}</button><span class="sp"></span>${i > 0 ? `<button class="btn fl-ic" data-fl="${i - 1}" aria-label="${tt('Sebelumnya', 'Previous')}"><span class="ms">chevron_left</span></button>` : ''}${i < S.length - 1 ? `<button class="btn fl-ic" data-fl="${i + 1}" aria-label="${tt('Berikutnya', 'Next')}"><span class="ms">chevron_right</span></button>` : ''}</div></div></div>`;
+  }
   function sectionHTML() {
-    const S = STEPS(), d = done(), n = d.size, i = SEL ?? nextIdx(), x = S[i], ph = PH();
-    const nodes = S.map((s, j) => `<button class="fl-node ${d.has(s.k) ? 'done' : ''} ${j === i ? 'on' : ''}" data-fl="${j}" aria-label="${tt('Langkah', 'Step')} ${j + 1}: ${s.n.replace(/<[^>]+>/g, '')}"><span class="fl-dot"><span class="ms">${d.has(s.k) ? 'check' : s.ic}</span></span><span class="fl-no">${j + 1}</span><span class="fl-t">${s.n.replace(/\s*\([^)]*\)/, '')}</span></button>`).join('');
-    const phases = [1, 2, 3, 4, 5].map(p => { const js = S.map((s, j) => s.ph === p ? j : -1).filter(j => j >= 0); return `<span class="fl-ph" style="grid-column:${js[0] + 1} / ${js[js.length - 1] + 2}">${ph[p]}</span>`; }).join('');
+    const S = STEPS(), d = done(), n = d.size, nx = nextIdx(), ph = PH();
+    const lanes = [1, 2, 3, 4, 5].map(p => {
+      const js = S.map((s, j) => s.ph === p ? j : -1).filter(j => j >= 0), dn = js.filter(j => d.has(S[j].k)).length;
+      return `<div class="fl-lane ${dn === js.length ? 'ok' : ''}"><div class="fl-lh">${window.ebIcons ? ebIcons.glyph(PHI[p], 34) : ''}<div><small>${tt('Fase', 'Phase')} ${p}</small><b>${ph[p]}</b></div><span class="fl-lc">${dn}/${js.length}</span></div>
+        <div class="fl-ls">${js.map(j => `<button class="fl-sb ${d.has(S[j].k) ? 'done' : ''} ${j === nx ? 'next' : ''} ${j === POP ? 'on' : ''}" data-fl="${j}"><span class="fl-n">${d.has(S[j].k) ? '<span class="ms">check</span>' : j + 1}</span><span class="fl-sl">${short(S[j])}</span><span class="ms fl-chev">chevron_right</span></button>`).join('')}</div></div>`;
+    }).join('<span class="fl-arrow" aria-hidden="true"><span class="ms">arrow_forward</span></span>');
     return `<div class="lp-w">
-      <div class="fl-head"><div><span class="fl-kick">${tt('Alur kerja', 'Workflow')}</span><h2>${tt('Olah data langkah demi langkah, sesuai prosedur', 'Process your data step by step, by the book')}</h2><p>${tt('Klik sebuah langkah untuk melihat apa yang dikerjakan, lalu tekan <b>Kerjakan</b> untuk langsung membuka menunya. Kemajuan tersimpan per proyek.', 'Click a step to see what to do, then press <b>Go</b> to open that part of the app. Progress is saved per project.')}</p></div>
-      <div class="fl-prog"><b>${n}</b> / ${S.length} ${tt('langkah selesai', 'steps done')}<span class="fl-bar"><i style="width:${n / S.length * 100}%"></i></span></div></div>
-      <div class="fl-track-w"><div class="fl-track" style="grid-template-columns:repeat(${S.length},minmax(84px,1fr))">${phases}${nodes}</div></div>
-      <div class="fl-card"><div class="fl-art">${window.ebIcons ? ebIcons.card(['', 'demo', 'veg', 'data', 'analisis', 'peta'][x.ph], 240, 160, 110) : PHART[x.ph]}</div><div class="fl-body"><span class="fl-step">${tt('Langkah', 'Step')} ${i + 1} ${tt('dari', 'of')} ${S.length} · ${ph[x.ph]}</span><h3>${x.n}</h3><p>${x.d}</p><p class="fl-out"><span class="ms">output</span>${tt('Hasil', 'Output')}: ${x.out}</p>
-        <div class="fl-btns"><button class="btn p" data-fl-go="${i}"><span class="ms">play_arrow</span>${tt('Kerjakan langkah ini', 'Go to this step')}</button><button class="btn" data-fl-done="${i}"><span class="ms">${d.has(x.k) ? 'undo' : 'check_circle'}</span>${d.has(x.k) ? tt('Batalkan tanda selesai', 'Mark as not done') : tt('Tandai selesai', 'Mark as done')}</button>${i < S.length - 1 ? `<button class="btn fl-nx" data-fl="${i + 1}">${tt('Langkah berikutnya', 'Next step')}<span class="ms">arrow_forward</span></button>` : ''}</div></div></div>
-    </div>`;
+      <div class="fl-head"><div><span class="fl-kick">${tt('Alur kerja', 'Workflow')}</span><h2>${tt('Langkah demi langkah, sesuai prosedur', 'Step by step, by the book')}</h2><p>${tt('Klik langkah untuk penjelasan singkat.', 'Click a step for a short explanation.')}</p></div>
+      <div class="fl-prog"><span class="fl-ring" style="--p:${n / S.length * 100}"><b>${n}</b></span><span>${tt('dari', 'of')} ${S.length}<br>${tt('selesai', 'done')}</span></div></div>
+      <div class="fl-lanes">${lanes}</div>${POP != null ? popHTML(POP) : ''}</div>`;
   }
   let sec = null;
   function mountSection() {
     const hero = document.querySelector('#pg-landing .lp-hero') || document.querySelector('#pg-landing > div');
     if (!hero) return;
-    // gambar alur kerja lama di hero diganti foto; diagram dipindah ke bawah sebagai alur interaktif
     const fig = hero.querySelector('.lp-fig');
-    if (fig && !fig.dataset.flx) { fig.dataset.flx = 1; fig.classList.add('lp-photo'); fig.innerHTML = `<img src="kanopi-gede.jpg" alt="" loading="eager"><div class="lp-chips"><span><b>H′ 2,77</b>${tt('Shannon', 'Shannon')}</span><span><b>INP</b>${tt('per tingkat', 'per stage')}</span><span><b>12</b>${tt('langkah terpandu', 'guided steps')}</span></div>`; }
-    if (!sec) { sec = document.createElement('div'); sec.className = 'lp-sec fl-sec'; sec.id = 'lp-flow'; hero.after(sec); sec.addEventListener('click', onClick); }
+    // hero hanya tulisan, rata tengah; tanpa foto atau diagram
+    if (fig) fig.remove();
+    const hg = hero.querySelector('.lp-hg'); if (hg) hg.classList.add('lp-center');
+    const cta = hero.querySelector('.lp-cta'); if (cta && !cta.dataset.flx) { cta.dataset.flx = 1; const bs = document.getElementById('bStart'); if (bs) bs.innerHTML = `<span class="ms">add</span><span>${tt('Proyek baru', 'New project')}</span>`; }
+    const kick = hero.querySelector('.lp-kick'); if (kick) kick.textContent = tt('Gratis · berjalan di peramban', 'Free · runs in your browser');
+    const h1 = hero.querySelector('h1'); if (h1) h1.textContent = tt('Analisis vegetasi, rapi dan siap terbit.', 'Vegetation analysis, clean and ready to publish.');
+    // bagian promosi panjang di bawah disembunyikan; keterangan 'Tentang' dipersingkat
+    document.querySelectorAll('#pg-landing .lp-sec.lp-alt').forEach(x => x.hidden = true);
+    const ab = document.querySelectorAll('#lp-about .lp-about > div > p'); if (ab[0]) { ab[0].textContent = tt('Aplikasi biometrika vegetasi untuk inventarisasi hutan tropis dengan plot bersarang.', 'A vegetation biometrics app for tropical forest inventories with nested plots.'); for (let k = 1; k < ab.length; k++) ab[k].hidden = k > 1; }
+    if (!sec) { sec = document.createElement('div'); sec.className = 'lp-sec fl-sec'; sec.id = 'lp-flow'; hero.after(sec); sec.addEventListener('click', onClick); document.addEventListener('keydown', e => { if (e.key === 'Escape' && POP != null) { POP = null; mountSection(); } }); }
     sec.innerHTML = sectionHTML();
-    sec.querySelector('.fl-node.on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    placePop();
   }
+  function placePop() {
+    const pop = sec.querySelector('.fl-pop'), btn = sec.querySelector('.fl-sb.on'); if (!pop || !btn) return;
+    const W = sec.querySelector('.lp-w').getBoundingClientRect(), r = btn.getBoundingClientRect();
+    if (window.innerWidth < 900) { pop.classList.add('sheet'); return; }
+    const pw = Math.min(560, W.width), left = Math.min(Math.max(r.left - W.left + r.width / 2 - pw / 2, 0), W.width - pw);
+    pop.style.width = pw + 'px'; pop.style.left = left + 'px'; pop.style.top = (r.bottom - W.top + 10) + 'px';
+    pop.style.setProperty('--ax', (r.left - W.left + r.width / 2 - left) + 'px');
+  }
+  window.addEventListener('resize', () => sec && POP != null && placePop());
   function onClick(e) {
-    const b = e.target.closest('[data-fl],[data-fl-go],[data-fl-done],[data-gb]'); if (!b) return;
     const S = STEPS();
-    if (b.dataset.fl != null) { SEL = +b.dataset.fl; mountSection(); return; }
-    if (b.dataset.flGo != null) { const j = +b.dataset.flGo; SEL = j; ls.set('eb-flow-cur', S[j].k); S[j].act(); guide(); return; }
-    if (b.dataset.flDone != null) { const j = +b.dataset.flDone, d = done(); d.has(S[j].k) ? d.delete(S[j].k) : d.add(S[j].k); setDone(d); if (d.has(S[j].k) && j < S.length - 1) SEL = j + 1; mountSection(); guide(); return; }
+    if (e.target.closest('[data-fl-close]')) { POP = null; mountSection(); return; }
+    const b = e.target.closest('[data-fl],[data-fl-go],[data-fl-done]');
+    if (!b) { if (POP != null && !e.target.closest('.fl-pop')) { POP = null; mountSection(); } return; }
+    if (b.dataset.fl != null) { const j = +b.dataset.fl; POP = POP === j && b.classList.contains('fl-sb') ? null : j; mountSection(); return; }
+    if (b.dataset.flGo != null) { const j = +b.dataset.flGo; ls.set('eb-flow-cur', S[j].k); POP = null; S[j].act(); guide(); return; }
+    if (b.dataset.flDone != null) { const j = +b.dataset.flDone, d = done(); d.has(S[j].k) ? d.delete(S[j].k) : d.add(S[j].k); setDone(d); if (d.has(S[j].k) && j < S.length - 1) POP = j + 1; mountSection(); guide(); return; }
   }
 
   // ---------- panduan langkah melayang di dalam aplikasi ----------
@@ -109,12 +138,37 @@
     if (typeof renderLanding === 'function') renderLanding();
   }
 
+
+  // ---------- kartu menu (bento) dengan teks singkat ----------
+  const MODS = () => [
+    ['data', tt('Mulai di sini', 'Start here'), tt('Lembar data', 'Data sheet'), tt('Ketik, tempel, atau unggah data lapangan. Lembar Pohon, Tiang, Pancang, Semai.', 'Type, paste or upload field data. Tree, Pole, Sapling, Seedling sheets.'), 'xl'],
+    ['analisis', tt('Hasil', 'Results'), tt('Keanekaragaman dan struktur', 'Diversity and structure'), tt('INP, Shannon, dan kelas diameter, langsung jadi tabel.', 'IVI, Shannon and diameter classes, ready as tables.'), 'wide'],
+    ['statistik', tt('Uji', 'Tests'), tt('Statistik', 'Statistics'), tt('ANOVA, regresi, hingga machine learning.', 'ANOVA, regression, up to machine learning.'), ''],
+    ['peta', 'WebGIS', tt('Peta', 'Maps'), tt('Peta plot dan cetak A4/A3.', 'Plot maps and A4/A3 prints.'), ''],
+    ['eksplorasi', tt('Lingkungan', 'Environment'), tt('Eksplorasi', 'Exploration'), tt('Pola terhadap elevasi dan suhu.', 'Patterns along elevation and temperature.'), ''],
+    ['komunitas', tt('Komunitas', 'Community'), tt('Komunitas', 'Community'), tt('Kemiripan, rarefaksi, ordinasi.', 'Similarity, rarefaction, ordination.'), ''],
+    ['editor', tt('Publikasi', 'Publishing'), tt('Editor plot', 'Plot editor'), tt('Rapikan grafik, ekspor 600 dpi.', 'Polish charts, export at 600 dpi.'), ''],
+    ['belajar', tt('Rujukan', 'Reference'), tt('Katalog metode', 'Method catalogue'), tt('Rumus, contoh, dan cara membaca.', 'Formulas, examples and how to read them.'), ''],
+  ];
+  function bento() {
+    return `<div class="bx-grid">${MODS().map(([id, k, h, p, sz]) => `<button class="bx ${sz}" data-go="${id}"><span class="bx-ic">${window.ebIcons ? ebIcons.glyph(id, sz === 'xl' ? 88 : 56) : ''}</span><span class="bx-go"><span class="ms">arrow_outward</span></span><span class="bx-t"><small>${k}</small><b>${h}</b><span>${p}</span></span></button>`).join('')}</div>`;
+  }
+  function patchTiles() {
+    if (typeof modTiles !== 'function' || modTiles.__eb) return;
+    const f = bento; f.__eb = true;
+    try { modTiles = f; } catch (e) { window.modTiles = f; }
+    const l = document.getElementById('lmods'); if (l) { l.className = 'lp-mods'; l.innerHTML = bento(); }
+    const m = document.getElementById('mods'); if (m && m.innerHTML) m.innerHTML = bento();
+    // teks hero lebih singkat
+    const hp = document.querySelector('#pg-landing .lp-txt p'); if (hp) hp.textContent = tt('Keanekaragaman, struktur tegakan, statistik, dan peta, langsung dari data lapangan.', 'Diversity, stand structure, statistics and maps, straight from field data.');
+  }
+
   function onRoute() {
     const page = (location.hash || '#landing').slice(1).split('/')[0] || 'landing';
     if (page === 'landing') mountSection();
     guide();
   }
-  function init() { patchThumbs(); mountSection(); guide(); window.addEventListener('hashchange', () => setTimeout(onRoute, 60)); setInterval(() => guide(), 4000); }
+  function init() { patchThumbs(); patchTiles(); const tip = () => document.querySelectorAll('.rail .nl').forEach(a => { const l = a.querySelector('span:last-child')?.textContent.trim(); if (l) { a.title = l; a.setAttribute('aria-label', l); } }); tip(); setTimeout(tip, 1500); mountSection(); guide(); window.addEventListener('hashchange', () => setTimeout(onRoute, 60)); setInterval(() => guide(), 4000); }
   window.ebFlow = { steps: STEPS, refresh: () => { mountSection(); guide(); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

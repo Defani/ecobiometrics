@@ -293,6 +293,7 @@
   function setStatus(s) { status = s; chip(); }
   function chip() {
     const top = document.querySelector('header.top'); if (!top) return;
+    if (!document.getElementById('ebNew')) { const nb = document.createElement('button'); nb.id = 'ebNew'; nb.type = 'button'; nb.className = 'ebnew'; nb.innerHTML = `<span class="ms">add</span><span>${tt('Proyek baru', 'New project')}</span>`; nb.title = tt('Buat proyek baru', 'Create a new project'); nb.onclick = () => showStart('new'); const anchor = document.getElementById('bProj'); anchor ? anchor.parentNode.insertBefore(nb, anchor) : top.appendChild(nb); }
     if (!chipEl) { chipEl = document.createElement('button'); chipEl.id = 'ebProjChip'; chipEl.type = 'button'; const anchor = document.getElementById('bProj'); anchor ? anchor.parentNode.insertBefore(chipEl, anchor) : top.appendChild(chipEl); chipEl.onclick = () => showStart(CUR ? 'open' : 'home'); chipEl.ondblclick = async e => { e.preventDefault(); if (!CUR) return; const n = prompt(tt('Nama proyek:', 'Project name:'), CUR.name); if (n && n.trim() && n.trim() !== CUR.name) { const p = { ...CUR }; if (p.id) await renameP(p, n.trim()); } }; }
     const ic = !CUR ? 'folder_open' : status === 'saving' ? 'sync' : status === 'error' ? 'error' : CUR.where === 'drive' ? 'cloud_done' : 'save';
     const st = !CUR ? '' : status === 'saving' ? tt('Menyimpan…', 'Saving…') : status === 'error' ? tt('Gagal menyimpan', 'Save failed') : CUR.where === 'drive' ? tt('Tersimpan di Drive', 'Saved to Drive') : tt('Tersimpan di perangkat', 'Saved on device');

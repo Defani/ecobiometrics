@@ -8,8 +8,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..400,0..1,0&display=block">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
-<link rel="stylesheet" href="app/ebproj.css">
-<link rel="stylesheet" href="app/flow.css">
 <style>
 /* EcoBiometrics. Palet hijau lumut: rel hijau zaitun gelap, aksen lumut, sorotan oker. Grafik selalu di atas putih, siku tegas, sumbu L. */
 :root{
@@ -2540,6 +2538,11 @@ ol.ltut p{text-align:left;hyphens:none}
 [data-theme="dark"] #pg-data .dtool .btn:hover{background:rgba(255,255,255,.08)!important}
 [data-theme="dark"] #pg-data .dtool .btn.p,[data-theme="dark"] #pg-data .dtool label.btn.p{color:#fff!important}
 </style>
+<link rel="stylesheet" href="app/ebproj.css">
+<link rel="stylesheet" href="app/flow.css">
+<link rel="stylesheet" href="app/gis.css">
+<link rel="stylesheet" href="app/apple.css">
+
 <div id="intro" aria-hidden="true"><div class="in-mark"><svg viewBox="0 0 48 48"><defs><clipPath id="inlf"><path d="M11 37C11 20 22 9 40 9C40 27 29 37 11 37Z"/></clipPath></defs><path class="lg-leaf" d="M11 37C11 20 22 9 40 9C40 27 29 37 11 37Z" fill="#fff"/><g clip-path="url(#inlf)" fill="#d9e8c4"><rect class="lg-b1" x="17" y="27" width="4.4" height="12"/><rect class="lg-b2" x="23.4" y="21" width="4.4" height="18"/><rect class="lg-b3" x="29.8" y="14.5" width="4.4" height="24"/></g><path class="lg-stem" d="M12.5 35.5L6.5 41.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="in-wm"><small>Eco</small><b>Biometrics</b><span data-en="Vegetation analysis · publication-quality graphics">Analisis vegetasi · grafik kualitas publikasi</span></div></div>
 <header class="top">
   <button class="logo" data-go="landing" aria-label="EcoBiometrics"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="hdrlf"><path d="M11 37C11 20 22 9 40 9C40 27 29 37 11 37Z"/></clipPath></defs><path class="lg-leaf" d="M11 37C11 20 22 9 40 9C40 27 29 37 11 37Z" fill="#fff"/><g clip-path="url(#hdrlf)" fill="#d9e8c4"><rect class="lg-b1" x="17" y="27" width="4.4" height="12"/><rect class="lg-b2" x="23.4" y="21" width="4.4" height="18"/><rect class="lg-b3" x="29.8" y="14.5" width="4.4" height="24"/></g><path class="lg-stem" d="M12.5 35.5L6.5 41.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span class="wm"><small>Eco</small><span>Biometrics</span></span></button>
@@ -3748,7 +3751,7 @@ const LYRS = [
   { k: 'pts', g: 'lapangan', n: ['Titik individu (lembar data)', 'Individual points (data sheet)'], c: '#3f6f3a', kind: 'points', src: t('Lembar data', 'Data sheet') }];
 try { JSON.parse(localStorage.getItem('eb-layers2') || '[]').forEach(v => { if (v && v.url && !LYRS.find(x => x.k === v.k)) LYRS.push({ k: v.k, g: 'impor', n: [v.name, v.name], c: v.c, url: v.url, src: t('Tautan', 'Link') }); }); } catch (e) { }
 const saveLinks = () => { try { localStorage.setItem('eb-layers2', JSON.stringify(LYRS.filter(l => l.g === 'impor' && !/^blob:/.test(l.url)).map(l => ({ k: l.k, name: l.n[0], c: l.c, url: l.url })))); } catch (e) { } };
-const ACTIVE = ['pts', 'tngc'], LST = { pts: { vis: true, op: 1 }, tngc: { vis: true, op: 1 } }, MST = { base: 'hs', tab: 'layer', by: null, size: 6, hs: true, d3: false, ex: 1.5, bld: false, globe: false, measure: false, legMin: false };
+const ACTIVE = ['pts', 'tngc'], LST = { pts: { vis: true, op: 1 }, tngc: { vis: true, op: 1 } }, MST = { base: 'osm', tab: 'layer', by: null, size: 6, hs: false, d3: false, ex: 1.5, bld: false, globe: false, measure: false, legMin: false };
 const lname = l => t(l.n[0], l.n[1]);
 function linkKind(u) { if (!u) return null; if (/\{bbox-epsg-3857\}|\{z\}.*\{x\}.*\{y\}|\{z\}.*\{y\}.*\{x\}/i.test(u)) return 'tile'; if (/\/FeatureServer\/\d+\/?$/i.test(u)) return 'fs'; if (/\/MapServer\/?$/i.test(u)) return 'ms'; if (/service=wms|\/wms\b|WMSServer/i.test(u)) return 'wms'; if (/\.(geo)?json(\?|#|$)/i.test(u) || /f=geojson/i.test(u)) return 'geojson'; return null; }
 const KIND_L = { tile: t('Tile raster', 'Raster tiles'), fs: 'ArcGIS FeatureServer', ms: 'ArcGIS MapServer', wms: 'WMS', geojson: t('Vektor', 'Vector'), points: t('Data lapangan', 'Field data') };
@@ -8290,3 +8293,4 @@ window.sampleCat = (() => {
 <script src="app/icons.js"></script>
 <script src="app/ebproj.js"></script>
 <script src="app/flow.js"></script>
+<script src="app/gis.js"></script>
