@@ -147,5 +147,5 @@
   function tick() { rail(); const pg = (location.hash || '').slice(1).split('/')[0]; if (pg !== 'peta') return; if (build()) apply(); }
   window.addEventListener('hashchange', () => setTimeout(tick, 400));
   setInterval(tick, 1500);
-  window.ebGis = { apply, plots, state: F };
+  window.ebGis = { apply, plots, state: F, ribbonDo: (a, b) => ribbonDo(a, b) };
 })();

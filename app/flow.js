@@ -67,7 +67,69 @@
       <div class="fl-prog"><span class="fl-ring" style="--p:${n / S.length * 100}"><b>${n}</b></span><span>${tt('dari', 'of')} ${S.length}<br>${tt('selesai', 'done')}</span></div></div>
       <div class="fl-lanes">${lanes}</div>${POP != null ? popHTML(POP) : ''}</div>`;
   }
-  let sec = null;
+
+  // ---------- adegan animasi: ukur di lapangan → lembar data → grafik ----------
+  function sceneHTML() {
+    return `<div class="lp-w"><div class="fs-card" aria-label="${tt('Animasi: mengukur pohon di lapangan sampai menjadi grafik', 'Animation: measuring a tree in the field until it becomes a chart')}">
+    <svg viewBox="0 0 1000 300" class="fs-svg" role="img">
+      <defs>
+        <linearGradient id="fsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef6ff"/><stop offset="1" stop-color="#f7fbf2"/></linearGradient>
+        <radialGradient id="fsLeaf" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#9be26f"/><stop offset="1" stop-color="#2e7d32"/></radialGradient>
+        <radialGradient id="fsLeaf2" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#7fd6a8"/><stop offset="1" stop-color="#1e7b5a"/></radialGradient>
+        <linearGradient id="fsTrunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a35"/><stop offset="1" stop-color="#5e3b20"/></linearGradient>
+        <linearGradient id="fsBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ccf5d"/><stop offset="1" stop-color="#2f7d32"/></linearGradient>
+        <linearGradient id="fsBar2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ab4ff"/><stop offset="1" stop-color="#4f5fd9"/></linearGradient>
+        <linearGradient id="fsBar3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb74d"/><stop offset="1" stop-color="#f4511e"/></linearGradient>
+        <filter id="fsSh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0b1a10" flood-opacity=".14"/></filter>
+      </defs>
+      <rect width="1000" height="300" fill="url(#fsSky)"/>
+      <!-- lapangan -->
+      <path d="M0 236q120-18 250-6t250 4 250-6 250 6v66H0z" fill="#d7ebc8"/>
+      <g class="fs-trees">
+        <rect x="56" y="120" width="12" height="116" rx="4" fill="url(#fsTrunk)"/><circle cx="62" cy="104" r="44" fill="url(#fsLeaf2)"/>
+        <rect x="330" y="150" width="9" height="86" rx="3" fill="url(#fsTrunk)"/><circle cx="334" cy="138" r="32" fill="url(#fsLeaf2)"/>
+        <rect x="214" y="96" width="22" height="142" rx="6" fill="url(#fsTrunk)"/><circle cx="225" cy="80" r="62" fill="url(#fsLeaf)"/><circle cx="198" cy="60" r="18" fill="#fff" opacity=".18"/>
+      </g>
+      <!-- pita ukur melingkari batang (DBH 1,3 m) -->
+      <ellipse class="fs-tape" cx="225" cy="196" rx="15" ry="5" fill="none" stroke="#f4b400" stroke-width="3"/>
+      <!-- petugas lapangan -->
+      <g class="fs-person" transform="translate(150 150)">
+        <circle cx="0" cy="0" r="11" fill="#f2c7a5"/>
+        <path d="M-12 -4q0-14 12-14t12 14z" fill="#2f5d34"/>
+        <path d="M-13 14q0-8 13-8t13 8v34h-26z" fill="#4f8f47"/>
+        <rect x="-11" y="48" width="9" height="36" rx="3" fill="#3a3a3c"/><rect x="2" y="48" width="9" height="36" rx="3" fill="#3a3a3c"/>
+        <g class="fs-arm"><path d="M10 18l40 26" stroke="#f2c7a5" stroke-width="7" stroke-linecap="round"/></g>
+        <rect x="-26" y="24" width="14" height="20" rx="2" fill="#fff" stroke="#c7c7cc" class="fs-board"/>
+      </g>
+      <!-- gelembung hasil ukur -->
+      <g class="fs-bub"><rect x="250" y="150" width="112" height="34" rx="17" fill="#fff" filter="url(#fsSh)"/><text x="306" y="172" text-anchor="middle" font-family="var(--f),system-ui" font-size="14" font-weight="700" fill="#1d1d1f">DBH 32,4 cm</text></g>
+      <!-- data terbang -->
+      <path id="fsPath" d="M300 150 C 420 40, 540 40, 640 110" fill="none" stroke="#c7c7cc" stroke-width="1.5" stroke-dasharray="4 6"/>
+      <g class="fs-fly"><circle r="7" fill="#2f7d32" opacity="0"><animateMotion path="M300 150 C 420 40, 540 40, 640 110" dur="10s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.3;0.44;1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.29;0.3;0.43;0.45;1" dur="10s" begin="0s" repeatCount="indefinite"/></circle><circle r="7" fill="#4f5fd9" opacity="0"><animateMotion path="M300 150 C 420 40, 540 40, 640 110" dur="10s" begin="0.25s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.3;0.44;1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.29;0.3;0.43;0.45;1" dur="10s" begin="0.25s" repeatCount="indefinite"/></circle><circle r="7" fill="#f4511e" opacity="0"><animateMotion path="M300 150 C 420 40, 540 40, 640 110" dur="10s" begin="0.5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.3;0.44;1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.29;0.3;0.43;0.45;1" dur="10s" begin="0.5s" repeatCount="indefinite"/></circle></g>
+      <!-- tablet: lembar data -->
+      <g filter="url(#fsSh)"><rect x="620" y="60" width="160" height="190" rx="16" fill="#fff"/></g>
+      <rect x="620" y="60" width="160" height="28" rx="16" fill="#f2f2f7"/><rect x="620" y="76" width="160" height="12" fill="#f2f2f7"/>
+      <g font-family="var(--f),system-ui" font-size="10" font-weight="600" fill="#6e6e73"><text x="634" y="79">Pohon</text><text x="676" y="79" opacity=".6">Tiang</text><text x="712" y="79" opacity=".6">Pancang</text></g>
+      <g class="fs-rows">${[0, 1, 2, 3, 4, 5].map(i => `<g class="fs-row" style="--i:${i}"><rect x="634" y="${100 + i * 22}" width="40" height="8" rx="4" fill="#e5e5ea"/><rect class="fs-v" x="682" y="${100 + i * 22}" width="${[70, 52, 84, 46, 64, 58][i]}" height="8" rx="4" fill="${['#7ccf5d', '#8ab4ff', '#7ccf5d', '#ffb74d', '#7ccf5d', '#8ab4ff'][i]}"/></g>`).join('')}</g>
+      <!-- panah ke grafik -->
+      <path d="M796 155h30" stroke="#c7c7cc" stroke-width="2.5" stroke-linecap="round"/><path d="M822 148l8 7-8 7" fill="none" stroke="#c7c7cc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- grafik -->
+      <g filter="url(#fsSh)"><rect x="842" y="60" width="140" height="190" rx="16" fill="#fff"/></g>
+      <path d="M858 226h108" stroke="#e5e5ea" stroke-width="1.5"/>
+      <g class="fs-bars">
+        <rect class="fs-b" style="--i:0" x="864" y="150" width="18" height="76" rx="5" fill="url(#fsBar)"/>
+        <rect class="fs-b" style="--i:1" x="890" y="118" width="18" height="108" rx="5" fill="url(#fsBar2)"/>
+        <rect class="fs-b" style="--i:2" x="916" y="170" width="18" height="56" rx="5" fill="url(#fsBar3)"/>
+        <rect class="fs-b" style="--i:3" x="942" y="136" width="18" height="90" rx="5" fill="url(#fsBar)"/>
+      </g>
+      <path class="fs-line" d="M873 140 L899 106 L925 160 L951 124" fill="none" stroke="#1d1d1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="fs-h"><rect x="858" y="74" width="74" height="26" rx="13" fill="#1d1d1f"/><text x="895" y="91" text-anchor="middle" font-family="var(--f),system-ui" font-size="12" font-weight="700" fill="#fff">H′ 2,77</text></g>
+    </svg>
+    <div class="fs-cap"><span><i>1</i>${tt('Ukur di lapangan', 'Measure in the field')}</span><span><i>2</i>${tt('Isi lembar data', 'Fill the sheet')}</span><span><i>3</i>${tt('Jadi grafik dan tabel', 'Get charts and tables')}</span></div>
+    </div></div>`;
+  }
+
+  let sec = null, scn = null;
   function mountSection() {
     const hero = document.querySelector('#pg-landing .lp-hero') || document.querySelector('#pg-landing > div');
     if (!hero) return;
@@ -81,7 +143,8 @@
     // bagian promosi panjang di bawah disembunyikan; keterangan 'Tentang' dipersingkat
     document.querySelectorAll('#pg-landing .lp-sec.lp-alt').forEach(x => x.hidden = true);
     const ab = document.querySelectorAll('#lp-about .lp-about > div > p'); if (ab[0]) { ab[0].textContent = tt('Aplikasi biometrika vegetasi untuk inventarisasi hutan tropis dengan plot bersarang.', 'A vegetation biometrics app for tropical forest inventories with nested plots.'); for (let k = 1; k < ab.length; k++) ab[k].hidden = k > 1; }
-    if (!sec) { sec = document.createElement('div'); sec.className = 'lp-sec fl-sec'; sec.id = 'lp-flow'; hero.after(sec); sec.addEventListener('click', onClick); document.addEventListener('keydown', e => { if (e.key === 'Escape' && POP != null) { POP = null; mountSection(); } }); }
+    if (!scn) { scn = document.createElement('div'); scn.className = 'lp-sec fs-sec'; scn.id = 'lp-scene'; scn.innerHTML = sceneHTML(); hero.after(scn); }
+    if (!sec) { sec = document.createElement('div'); sec.className = 'lp-sec fl-sec'; sec.id = 'lp-flow'; scn.after(sec); sec.addEventListener('click', onClick); document.addEventListener('keydown', e => { if (e.key === 'Escape' && POP != null) { POP = null; mountSection(); } }); }
     sec.innerHTML = sectionHTML();
     placePop();
   }
