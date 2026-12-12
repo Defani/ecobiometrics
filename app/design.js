@@ -114,3 +114,14 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.ebDesign = { side };
 })();
+
+// ===== tombol sekunder di bilah alat Data: hanya ikon, label pindah ke tooltip =====
+(() => {
+  const mark = () => document.querySelectorAll('#pg-data .dtool .btn:not(.p)').forEach(b => {
+    const l = [...b.children].find(x => !x.classList.contains('ms')); const txt = (l?.textContent || '').trim();
+    if (txt) { b.title = txt; b.setAttribute('aria-label', txt); } b.classList.add('ico');
+  });
+  const run = () => setTimeout(mark, 60);
+  addEventListener('hashchange', run); document.addEventListener('click', e => { if (e.target.closest('[data-lang],.lang button')) run(); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
