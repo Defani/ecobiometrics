@@ -3,7 +3,7 @@
   'use strict';
   const tt = (id, en) => (typeof t === 'function' ? t(id, en) : id);
   const V = '0.160.0';
-  const P = ['#4E79A7', '#F28E2B', '#E15759', '#76B7B2', '#59A14F', '#EDC948', '#B07AA1', '#FF9DA7', '#9C755F', '#BAB0AC'];
+  const P = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf']; // tab10
   const SP = [['Shorea leprosula', 86.4], ['Castanopsis argentea', 62.8], ['Schima wallichii', 44.2], ['Altingia excelsa', 31.5], ['Litsea firma', 22.9]];
 
   function dashHTML() {
@@ -18,7 +18,7 @@
         <div class="hd-card hd-3d"><h4>${tt('Profil 3D tegakan · plot 20 × 20 m', '3D stand profile · 20 × 20 m plot')}</h4><div class="hd-gl" id="hd-gl"></div><div class="hd-lg">${SP.map(([n], i) => `<span><i style="background:${P[i]}"></i>${n.split(' ')[0][0]}. ${n.split(' ')[1]}</span>`).join('')}</div></div>
       </div>
       <div class="hd-card hd-dc"><h4>${tt('Sebaran kelas diameter', 'Diameter class distribution')} <small>(ind/ha)</small></h4>
-        <svg viewBox="0 0 520 92" class="hd-hist">${[0, .5, 1].map(f => `<path d="M30 ${78 - f * 66}H512" stroke="var(--hd-grid)"/><text x="24" y="${81 - f * 66}" text-anchor="end">${Math.round(f * max)}</text>`).join('')}${dc.map((v, i) => `<rect x="${40 + i * 67}" y="${78 - v / max * 66}" width="54" height="${v / max * 66}" rx="2" fill="${P[0]}"/><text x="${67 + i * 67}" y="90" text-anchor="middle">${10 + i * 10}–${20 + i * 10}</text>`).join('')}<path d="M67 ${78 - 66}C 140 50, 260 66, 470 74" fill="none" stroke="${P[1]}" stroke-width="1.8" stroke-dasharray="5 4"/></svg></div>
+        <svg viewBox="0 0 520 92" class="hd-hist"><rect x="30" y="8" width="482" height="70" fill="none" stroke="var(--hd-ax)"/>${[0, .5, 1].map(f => `<path d="M26 ${78 - f * 66}H30" stroke="var(--hd-ax)"/><text x="24" y="${81 - f * 66}" text-anchor="end">${Math.round(f * max)}</text>`).join('')}${dc.map((v, i) => `<rect x="${40 + i * 67}" y="${78 - v / max * 66}" width="58" height="${v / max * 66}" fill="${P[i % 10]}" stroke="var(--hd-ax)" stroke-width=".6"/><text x="${67 + i * 67}" y="90" text-anchor="middle">${10 + i * 10}–${20 + i * 10}</text>`).join('')}<path d="M67 ${78 - 66}C 140 50, 260 66, 470 74" fill="none" stroke="var(--hd-ax)" stroke-width="1.4" stroke-dasharray="5 4"/></svg></div>
     </div>`;
   }
 

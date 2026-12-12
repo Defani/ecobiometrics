@@ -87,3 +87,47 @@ body.landing.sb2 #side{display:none!important}
 .bx-grid.g2 .bx-th svg{max-height:150px}.bx-grid.g2 .bx.xl .bx-th svg{max-height:260px}
 html header.top .logo .eb-wm{color:#1f2328!important}html header.top .logo .eb-wm b{color:#6e7781!important}
 html[data-theme="dark"] header.top .logo .eb-wm{color:#f0f2f4!important}html[data-theme="dark"] header.top .logo .eb-wm b{color:#9aa3ad!important}
+/* ===== gaya ilmiah (matplotlib): sudut tajam, huruf DejaVu Sans pada grafik ===== */
+body[data-ct="mpl"] .chart svg text,body[data-ct="mpl"] .stout svg text{fill:#000}
+body[data-ct="mpl"] .chart .axis,body[data-ct="mpl"] .chart .tk,body[data-ct="mpl"] .stout .axis,body[data-ct="mpl"] .stout .tk{stroke:#000!important;stroke-width:.8!important}
+body[data-ct="mpl"] .chart .grid,body[data-ct="mpl"] .stout .grid{display:none!important}
+.chart rect.bar,.stout rect.bar,.mk-svg rect{rx:0!important;ry:0!important}
+.ebi-c text,.hd-hist text,.mk-svg text,.gm-svg .gm-pop text{font-family:"DejaVu Sans",Verdana,"Bitstream Vera Sans",sans-serif!important}
+/* ===== beranda: berwarna, tanpa latar/kotak ===== */
+#lp-dash{--hd-ax:#1f2328}
+.hd-win{background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:visible}
+.hd-bar,.hd-kpi,.hd-kpi>div,.hd-row,.hd-row .hd-card:first-child{border-color:transparent!important}
+.hd-bar{padding:0 0 14px!important}.hd-chip{display:none}
+.hd-kpi{gap:10px;margin-bottom:12px}.hd-kpi>div{padding:0 0 0 12px!important;border-left:3px solid var(--k)!important;border-right:0!important}
+.hd-kpi>div:nth-child(1){--k:#1f77b4}.hd-kpi>div:nth-child(2){--k:#ff7f0e}.hd-kpi>div:nth-child(3){--k:#2ca02c}.hd-kpi>div:nth-child(4){--k:#d62728}
+.hd-kpi b{color:var(--dk1)}
+.hd-card{padding:10px 0!important}.hd-row{gap:28px;border:0!important}
+.hd-hb .tr{background:transparent!important;border-radius:0!important;border-left:1px solid var(--hd-ax)}.hd-hb .tr i{border-radius:0!important}
+.hd-dot{border-radius:0!important;background:linear-gradient(90deg,#1f77b4 0 25%,#ff7f0e 0 50%,#2ca02c 0 75%,#d62728 0)!important;width:22px!important;height:6px!important}
+[data-theme="dark"] #lp-dash{--hd-ax:#d0d4d9}
+[data-theme="dark"] .hd-win{background:transparent!important;box-shadow:none!important}
+/* story map tanpa kartu latar */
+#lp-flow .sm-card{background:transparent!important;box-shadow:none!important;padding:0!important}
+#lp-flow .sm-card:hover,#lp-flow .sm-card:focus-visible{box-shadow:none!important}
+#lp-flow .sm-row.open .sm-card{box-shadow:none!important}
+#lp-flow .sm-art{background:transparent!important;border-radius:0!important}
+#lp-flow .mk{border-radius:6px!important;margin:0!important;box-shadow:0 0 0 1px #d8dde3!important}
+#lp-flow .sm-badge{margin-left:0!important;border-radius:4px!important}
+#lp-flow .sm-row:nth-child(5n+1) .sm-badge{background:#1f77b4}#lp-flow .sm-row:nth-child(5n+2) .sm-badge{background:#ff7f0e}#lp-flow .sm-row:nth-child(5n+3) .sm-badge{background:#2ca02c}#lp-flow .sm-row:nth-child(5n+4) .sm-badge{background:#d62728}#lp-flow .sm-row:nth-child(5n+5) .sm-badge{background:#9467bd}
+#lp-flow .sm-row:nth-child(5n+1) .sm-node{border-color:#1f77b4}#lp-flow .sm-row:nth-child(5n+2) .sm-node{border-color:#ff7f0e}#lp-flow .sm-row:nth-child(5n+3) .sm-node{border-color:#2ca02c}#lp-flow .sm-row:nth-child(5n+4) .sm-node{border-color:#d62728}#lp-flow .sm-row:nth-child(5n+5) .sm-node{border-color:#9467bd}
+#lp-flow .sm-row.open .sm-node,#lp-flow .sm-row.done .sm-node{background:var(--dk1);border-color:var(--dk1)}
+#lp-flow .sm-foot{padding:10px 0 6px!important}#lp-flow .sm-story{margin:0 0 10px!important}#lp-flow .sm-more{padding:0 0 10px!important}
+/* sudut tidak terlalu membulat di seluruh UI */
+.bx-grid.g2 .bx{border-radius:8px!important}.hd-gl{border-radius:0}
+.btn,button.btn,.ebs-tile,.sm-card,.fs-card,.card,.fig{border-radius:8px!important}
+/* latar putih + ikon buram paralaks */
+body.landing,body.landing .main,#pg-landing{background:#fff!important}
+[data-theme="dark"] body.landing,[data-theme="dark"] body.landing .main,[data-theme="dark"] #pg-landing{background:#16181b!important}
+#pg-landing{position:relative;overflow:hidden;isolation:isolate}
+#lp-par{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#lp-par .pi{position:absolute;filter:blur(var(--b));opacity:var(--o);will-change:transform;line-height:0}
+#lp-par .pi svg rect{fill-opacity:.32}
+@media (prefers-reduced-motion:reduce){#lp-par .pi{transition:none}}
+/* judul bergradasi */
+#pg-landing .lp-hero h1{background:linear-gradient(95deg,#1f77b4 0%,#9467bd 38%,#d62728 68%,#ff7f0e 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+#pg-landing .fl-head h2{background:linear-gradient(95deg,#2ca02c,#17becf 55%,#1f77b4);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}

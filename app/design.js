@@ -7,6 +7,8 @@
     const l = document.createElement('link'); l.id = 'eb-inter'; l.rel = 'stylesheet'; l.href = 'https://rsms.me/inter/inter.css'; document.head.appendChild(l);
   }
 
+  // tema grafik bawaan: matplotlib (gaya ilmiah); sekali migrasi dari tema lama
+  try { if (!localStorage.getItem('eb-ct-v2')) { localStorage.setItem('eb-ct', 'mpl'); localStorage.setItem('eb-ct-v2', '1'); document.body.dataset.ct = 'mpl'; try { CT = 'mpl'; } catch (e) { } } } catch (e) { }
   // urutan dan kelompok menu sidebar
   const GROUPS = [['menu'], ['data'], ['analisis', 'eksplorasi', 'statistik', 'komunitas', 'notebook'], ['peta', 'editor'], ['belajar', 'panduan']];
   const LABEL = () => ({ menu: tt('Beranda', 'Home'), data: tt('Data', 'Data'), analisis: tt('Analisis', 'Analysis'), eksplorasi: tt('Eksplorasi', 'Explore'), statistik: tt('Statistik', 'Statistics'), komunitas: tt('Komunitas', 'Community'), notebook: 'Notebook', peta: tt('Peta', 'Map'), editor: tt('Plot studio', 'Plot studio'), belajar: tt('Belajar', 'Learn'), panduan: tt('Panduan', 'Guide') });
@@ -39,7 +41,22 @@
   const MARK = '<svg viewBox="0 0 32 32" aria-hidden="true" class="eb-mark"><rect x="13" y="3.5" width="6" height="3.6" rx="1.8" fill="#4E79A7"/><rect x="10" y="8.9" width="12" height="3.6" rx="1.8" fill="#76B7B2"/><rect x="7" y="14.3" width="18" height="3.6" rx="1.8" fill="#59A14F"/><rect x="4" y="19.7" width="24" height="3.6" rx="1.8" fill="#F28E2B"/><rect x="14.3" y="25.1" width="3.4" height="4.4" rx="1.2" fill="#9C755F"/></svg>';
   function logo() { const l = document.querySelector('header.top .logo'); if (!l || l.dataset.v === '2') return; l.dataset.v = '2'; l.innerHTML = MARK + '<span class="eb-wm"><b>Eco</b>Biometrics</span>'; }
   window.ebMark = MARK;
-  function init() { logo(); if (!side()) return setTimeout(init, 300); document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setTimeout(side, 80))); }
+  // latar beranda: ikon buram berwarna dengan efek paralaks (gulir + kursor)
+  function parallax() {
+    const pg = document.getElementById('pg-landing'); if (!pg || !window.ebIcons || pg.querySelector('#lp-par')) return;
+    const L = document.createElement('div'); L.id = 'lp-par'; L.setAttribute('aria-hidden', 'true');
+    const ids = ['analisis', 'eksplorasi', 'statistik', 'komunitas', 'peta', 'data', 'editor', 'belajar', 'veg', 'mang', 'demo', 'analisis', 'peta', 'statistik', 'data', 'eksplorasi'];
+    const rnd = (k => () => (k = (k * 16807) % 2147483647) / 2147483647)(11);
+    L.innerHTML = ids.map((id, i) => { const z = .25 + rnd() * .9, sz = Math.round(44 + z * 90), x = i % 2 ? 84 + rnd() * 12 : rnd() * 9, y = 2 + i * 6.2 + rnd() * 3; return `<span class="pi" data-z="${z.toFixed(2)}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--b:${(z < .55 ? 7 : z < .85 ? 3 : 0.6).toFixed(1)}px;--o:${(.18 + z * .3).toFixed(2)};--r:${Math.round(rnd() * 40 - 20)}deg">${ebIcons.glyph(id, sz)}</span>`; }).join('');
+    pg.prepend(L);
+    const its = [...L.children]; let mx = 0, my = 0, raf = 0;
+    const draw = () => { raf = 0; const sy = scrollY; its.forEach(e => { const z = +e.dataset.z; e.style.transform = `translate3d(${(mx * z * 26).toFixed(1)}px,${(-sy * z * .35 + my * z * 18).toFixed(1)}px,0) rotate(var(--r))`; }); };
+    const req = () => { if (!raf && document.body.classList.contains('landing')) raf = requestAnimationFrame(draw); };
+    addEventListener('scroll', req, { passive: true });
+    addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; req(); }, { passive: true });
+    draw();
+  }
+  function init() { logo(); parallax(); if (!side()) return setTimeout(init, 300); document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setTimeout(side, 80))); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.ebDesign = { side };
 })();
