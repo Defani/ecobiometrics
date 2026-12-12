@@ -47,7 +47,7 @@
   // kelompokkan baris menurut dimensi, hitung agregat tiap ukuran
   function group(dims, meas) {
     const map = new Map();
-    for (const r of D.rows) { const key = dims.map(p => String(r[p.f] ?? '—')); const k = key.join('\u0001'); if (!map.has(k)) map.set(k, { key, rows: [] }); map.get(k).rows.push(r); }
+    for (const r of D.rows) { const key = dims.map(p => String(r[p.f] ?? '-')); const k = key.join('\u0001'); if (!map.has(k)) map.set(k, { key, rows: [] }); map.get(k).rows.push(r); }
     return [...map.values()].map(g => ({ key: g.key, v: meas.map(p => aggr(g.rows.map(r => num(r[p.f])), p.agg || 'SUM')), n: g.rows.length, raw: g.rows }));
   }
   const uniq = (arr) => { const s = [...new Set(arr)]; return s.every(x => isFinite(num(x))) ? s.sort((a, b) => num(a) - num(b)) : s.sort((a, b) => String(a).localeCompare(String(b), 'id')); };
@@ -111,10 +111,10 @@
   // ---------- penggambar ----------
   function draw(kind, F) {
     const W = ST.w, H = ST.h, P = PALS[ST.pal], dims = F.dims, meas = F.meas, cd = F.colorDim;
-    const legW = cd ? Math.min(170, 24 + Math.max(...uniq(D.rows.map(r => String(r[cd.f] ?? '—'))).map(s => s.length)) * ST.fs * .58) : 0;
+    const legW = cd ? Math.min(170, 24 + Math.max(...uniq(D.rows.map(r => String(r[cd.f] ?? '-'))).map(s => s.length)) * ST.fs * .58) : 0;
     let m = { l: 64, r: 16 + legW, t: 16, b: 50 }, iw = () => W - m.l - m.r, ih = () => H - m.t - m.b, o = '';
-    const colorOf = k => P[Math.max(0, uniq(D.rows.map(r => String(r[cd.f] ?? '—'))).indexOf(k)) % P.length];
-    const leg = () => cd ? legend(uniq(D.rows.map(r => String(r[cd.f] ?? '—'))).slice(0, 18).map(k => [k, colorOf(k)]), W - legW + 6, m.t + 4) + T(W - legW + 6, m.t - 4, fname(cd), { b: 1 }) : '';
+    const colorOf = k => P[Math.max(0, uniq(D.rows.map(r => String(r[cd.f] ?? '-'))).indexOf(k)) % P.length];
+    const leg = () => cd ? legend(uniq(D.rows.map(r => String(r[cd.f] ?? '-'))).slice(0, 18).map(k => [k, colorOf(k)]), W - legW + 6, m.t + 4) + T(W - legW + 6, m.t - 4, fname(cd), { b: 1 }) : '';
     const val = (x, y, v, a = 'middle') => ST.vals || ST.label ? T(x, y, fmt(v), { a, fs: ST.fs - 1 }) : '';
     if (kind === 'table' || kind === 'heat' || kind === 'hilite') {
       const rd = dims[0], cdm = dims[1], ms = meas[0];
@@ -139,7 +139,7 @@
     }
     if (kind === 'scatter' || kind === 'bubble') {
       const mx = meas[0], my = meas[1], ms = kind === 'bubble' ? (ST.size || meas[2]) : ST.size;
-      const pts = D.rows.map(r => ({ x: num(r[mx.f]), y: num(r[my.f]), s: ms ? num(r[ms.f]) : 1, c: cd ? String(r[cd.f] ?? '—') : '', r })).filter(p => isFinite(p.x) && isFinite(p.y));
+      const pts = D.rows.map(r => ({ x: num(r[mx.f]), y: num(r[my.f]), s: ms ? num(r[ms.f]) : 1, c: cd ? String(r[cd.f] ?? '-') : '', r })).filter(p => isFinite(p.x) && isFinite(p.y));
       if (!pts.length) return null;
       const x = lin(Math.min(...pts.map(p => p.x)), Math.max(...pts.map(p => p.x)), m.l, W - m.r), y = lin(Math.min(...pts.map(p => p.y)), Math.max(...pts.map(p => p.y)), H - m.b, m.t);
       const smax = Math.max(...pts.map(p => p.s).filter(isFinite), 1), rad = p => ms ? 2 + Math.sqrt(Math.max(p.s, 0) / smax) * 16 : 3;
@@ -149,8 +149,8 @@
       return { svg: `<clipPath id="psClip"><rect x="${m.l}" y="${m.t}" width="${iw()}" height="${ih()}"/></clipPath>` + o + yAxis(y, m.l, 0, fname(my)) + xAxisLin(x, H - m.b, fname(mx)) + leg() };
     }
     if (kind === 'box') {
-      const ms = meas[0], gd = dims[0], keys = gd ? uniq(D.rows.map(r => String(r[gd.f] ?? '—'))) : [fname(ms)];
-      const st = keys.map(k => { const v = D.rows.filter(r => !gd || String(r[gd.f] ?? '—') === k).map(r => num(r[ms.f])).filter(isFinite).sort((a, b) => a - b); const q = p => { if (!v.length) return NaN; const i = (v.length - 1) * p, lo = Math.floor(i); return v[lo] + (v[Math.ceil(i)] - v[lo]) * (i - lo); }; const q1 = q(.25), q3 = q(.75), iq = q3 - q1, lo = v.find(x => x >= q1 - 1.5 * iq), hi = [...v].reverse().find(x => x <= q3 + 1.5 * iq); return { k, q1, q3, md: q(.5), lo, hi, out: v.filter(x => x < lo || x > hi) }; });
+      const ms = meas[0], gd = dims[0], keys = gd ? uniq(D.rows.map(r => String(r[gd.f] ?? '-'))) : [fname(ms)];
+      const st = keys.map(k => { const v = D.rows.filter(r => !gd || String(r[gd.f] ?? '-') === k).map(r => num(r[ms.f])).filter(isFinite).sort((a, b) => a - b); const q = p => { if (!v.length) return NaN; const i = (v.length - 1) * p, lo = Math.floor(i); return v[lo] + (v[Math.ceil(i)] - v[lo]) * (i - lo); }; const q1 = q(.25), q3 = q(.75), iq = q3 - q1, lo = v.find(x => x >= q1 - 1.5 * iq), hi = [...v].reverse().find(x => x <= q3 + 1.5 * iq); return { k, q1, q3, md: q(.5), lo, hi, out: v.filter(x => x < lo || x > hi) }; });
       const all = D.rows.map(r => num(r[ms.f])).filter(isFinite), y = lin(Math.min(...all), Math.max(...all), H - m.b, m.t), x = band(keys, m.l, W - m.r, .45);
       st.forEach((s, i) => { if (!isFinite(s.md)) return; const c = x(s.k), cx = c + x.bw / 2, col = P[i % P.length];
         o += `<path d="M${cx} ${y(s.hi)}V${y(s.q3)}M${cx} ${y(s.q1)}V${y(s.lo)}M${cx - x.bw * .25} ${y(s.hi)}h${x.bw * .5}M${cx - x.bw * .25} ${y(s.lo)}h${x.bw * .5}" stroke="#000"/><rect x="${c}" y="${y(s.q3)}" width="${x.bw}" height="${Math.max(1, y(s.q1) - y(s.q3))}" fill="${col}" fill-opacity=".75" stroke="#000"/><path d="M${c} ${y(s.md)}h${x.bw}" stroke="#000" stroke-width="2"/>` + s.out.map(v => `<circle cx="${cx}" cy="${y(v)}" r="2.4" fill="none" stroke="#000"/>`).join(''); });
@@ -247,8 +247,8 @@
     pg.innerHTML = `<div class="ps">
       <aside class="ps-data"><h4>${tt('Data', 'Data')}</h4>
         <select class="in" id="psSrc">${sources().map(s => `<option value="${s.id}" ${s.id === ST.src ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>
-        <h5>${tt('Dimensi', 'Dimensions')}</h5><div class="ps-fl">${fl.filter(f => !f.m).map(f => `<span class="ps-f d" draggable="true" data-f="${f.i}"><span class="ms">text_fields</span>${esc(f.h)}</span>`).join('') || `<i class="ps-ph">—</i>`}</div>
-        <h5>${tt('Ukuran', 'Measures')}</h5><div class="ps-fl">${fl.filter(f => f.m).map(f => `<span class="ps-f m" draggable="true" data-f="${f.i}"><span class="ms">tag</span>${esc(f.h)}</span>`).join('') || `<i class="ps-ph">—</i>`}</div>
+        <h5>${tt('Dimensi', 'Dimensions')}</h5><div class="ps-fl">${fl.filter(f => !f.m).map(f => `<span class="ps-f d" draggable="true" data-f="${f.i}"><span class="ms">text_fields</span>${esc(f.h)}</span>`).join('') || `<i class="ps-ph">-</i>`}</div>
+        <h5>${tt('Ukuran', 'Measures')}</h5><div class="ps-fl">${fl.filter(f => f.m).map(f => `<span class="ps-f m" draggable="true" data-f="${f.i}"><span class="ms">tag</span>${esc(f.h)}</span>`).join('') || `<i class="ps-ph">-</i>`}</div>
         <p class="ps-hint">${tt('Seret kolom ke Kolom, Baris, atau Marks. Klik dua kali untuk menambah otomatis.', 'Drag fields to Columns, Rows or Marks. Double-click to add automatically.')}</p>
       </aside>
       <section class="ps-main">

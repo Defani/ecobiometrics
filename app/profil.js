@@ -60,7 +60,7 @@ function trees(st) {
     const E = g(f.xp), W = g(f.xm), N = g(f.yp), So = g(f.ym), q = (a, b) => (isFinite(a) ? a : base) * .5 + (isFinite(b) ? b : base) * .5;
     const nr = [N, NaN, E, NaN, So, NaN, W, NaN].map(x => (isFinite(x) && x > 0 ? x : base));
     if (isFinite(N) || isFinite(E)) { nr[1] = q(N, E); nr[3] = q(E, So); nr[5] = q(So, W); nr[7] = q(W, N); }
-    T.push({ key: 'r' + ri, species: f.sp >= 0 ? String(v[f.sp] || '—') : '—', plot: f.plot >= 0 ? String(v[f.plot] || '—') : '—',
+    T.push({ key: 'r' + ri, species: f.sp >= 0 ? String(v[f.sp] || '-') : '-', plot: f.plot >= 0 ? String(v[f.plot] || '-') : '-',
       x: isFinite(g(f.x)) ? g(f.x) : 1 + r() * 18, y: isFinite(g(f.y)) ? g(f.y) : 1 + r() * 18, dbh: d / 100, dcm: d, height: h, crDepth: cd, radii: nr });
   });
   return T.length ? { T, demo: false, fields: f } : { T: demo(), demo: true, fields: f };

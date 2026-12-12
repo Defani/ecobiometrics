@@ -126,6 +126,7 @@
   // kabel bezier antar soket + skala muat-lebar + geser seret
   function wire() {
     const cv = sec && sec.querySelector('.ng-cv'), inn = cv && cv.querySelector('.ng-in'), svg = inn && inn.querySelector('.ng-w'); if (!svg) return;
+    if (!cv.clientWidth || !inn.scrollWidth || !cv.offsetParent) return; // tersembunyi: hindari NaN
     const k = Math.min(1, Math.max(.5, cv.clientWidth / inn.scrollWidth));
     inn.style.transform = `scale(${k})`; cv.style.height = Math.ceil(inn.scrollHeight * k + 8) + 'px';
     const R = inn.getBoundingClientRect(), pos = {};

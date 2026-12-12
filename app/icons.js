@@ -8,7 +8,7 @@
 
   // ikon garis dalam kotak 100×100 (dipusatkan pada area 22..78)
   const G = {
-    menu: ['gray', '<rect x="25" y="25" width="21" height="21" rx="5"/><rect x="54" y="25" width="21" height="21" rx="5"/><rect x="25" y="54" width="21" height="21" rx="5"/><rect x="54" y="54" width="21" height="21" rx="5"/>'],
+    menu: ['gray', '<path d="M22 47L50 24L78 47"/><path d="M30 41V76H70V41"/><path d="M44 76V58H56V76"/>'],
     data: ['blue', '<rect x="23" y="26" width="54" height="48" rx="6"/><path d="M23 40h54M23 57h54M41 26v48M59 26v48"/>'],
     analisis: ['green', '<path d="M26 74V50M42 74V34M58 74V44M74 74V26"/><path d="M22 74h56"/>'],
     eksplorasi: ['teal', '<path d="M24 74h52M24 74V26"/><circle cx="36" cy="60" r="3.5"/><circle cx="48" cy="52" r="3.5"/><circle cx="58" cy="44" r="3.5"/><circle cx="68" cy="34" r="3.5"/><path d="M32 66L72 30" stroke-dasharray="4 5"/>'],
