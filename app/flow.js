@@ -101,7 +101,7 @@
   const COLS = [['proj'], ['pohon', 'tiang', 'pancang', 'semai'], ['cek'], ['analisis', 'eksplorasi', 'statistik', 'komunitas', 'peta'], ['laporan']];
   const LINKS = [['proj', 'pohon'], ['proj', 'tiang'], ['proj', 'pancang'], ['proj', 'semai'], ['pohon', 'cek'], ['tiang', 'cek'], ['pancang', 'cek'], ['semai', 'cek'],
     ['cek', 'analisis'], ['cek', 'eksplorasi'], ['cek', 'statistik'], ['cek', 'komunitas'], ['cek', 'peta'], ['analisis', 'laporan'], ['eksplorasi', 'laporan'], ['statistik', 'laporan'], ['komunitas', 'laporan'], ['peta', 'laporan']];
-  const PHC = ['', '#1b4332', '#2d6a4f', '#8c6a46', '#52b788', '#95a83a'];
+  const PHC = ['', '#1f9e89', '#2d9cdb', '#9b51e0', '#f2994a', '#eb5757'];
   function sectionHTML() {
     const S = STEPS(), d = done(), n = d.size, nx = nextIdx(), ph = PH(), idx = Object.fromEntries(S.map((x, i) => [x.k, i]));
     const node = k => { const i = idx[k], x = S[i]; if (!x) return ''; const ok = d.has(k);

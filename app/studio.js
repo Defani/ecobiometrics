@@ -6,12 +6,12 @@
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const FONT = 'Arial, Helvetica, sans-serif';
   const PALS = {
-    alam: ['#2d6a4f', '#95a83a', '#8c6a46', '#52b788', '#1b4332', '#b5a642', '#5e503f', '#74c69d', '#6b8f71', '#a3b18a'],
+    alam: ['#1f9e89', '#f2994a', '#2d9cdb', '#eb5757', '#9b51e0', '#27ae60', '#d4a017', '#e056a0', '#00b8d4', '#8c6a46'],
     tab10: ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf'],
     okabe: ['#0072B2', '#E69F00', '#009E73', '#D55E00', '#CC79A7', '#56B4E9', '#F0E442', '#000000'],
     abu: ['#222222', '#555555', '#888888', '#aaaaaa', '#cccccc', '#444444', '#777777'],
   };
-  const PALN = { alam: tt('Alam', 'Nature'), tab10: 'Tab10', okabe: 'Okabe–Ito', abu: tt('Abu-abu', 'Greyscale') };
+  const PALN = { alam: tt('Cerah', 'Vivid'), tab10: 'Tab10', okabe: 'Okabe–Ito', abu: tt('Abu-abu', 'Greyscale') };
   const AGG = ['SUM', 'AVG', 'MEDIAN', 'COUNT', 'MIN', 'MAX'];
   const AGGN = { SUM: tt('Jumlah', 'Sum'), AVG: tt('Rerata', 'Average'), MEDIAN: 'Median', COUNT: tt('Hitung', 'Count'), MIN: 'Min', MAX: 'Maks' };
 

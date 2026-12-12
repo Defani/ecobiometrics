@@ -179,9 +179,17 @@
     [data-theme="dark"] .gm-svg .w-ink{fill:#f5f5f7}[data-theme="dark"] .gm-svg .w-mute{fill:#98989d}[data-theme="dark"] .gm-svg .w-ind{fill:#f5f5f7}[data-theme="dark"] .gm-svg .w-rule{stroke:#d1d1d6}
     [data-theme="dark"] .gm-svg .w-btn{fill:#f5f5f7}[data-theme="dark"] .gm-svg .w-btnt{fill:#1c1c1e}[data-theme="dark"] .gm-svg .w-barc{stroke:#d1d1d6}`;
   }
+  function simpleHTML() {
+    const st = [
+      ['straighten', tt('Ukur di lapangan', 'Measure in the field'), tt('Diameter setinggi dada, tinggi, dan posisi pohon di plot bersarang 20 × 20 m.', 'Diameter at breast height, height and tree position in nested 20 × 20 m plots.'), 'DBH · H · XY'],
+      ['table_chart', tt('Isi lembar data', 'Fill the sheet'), tt('Satu lembar per tingkat: pohon, tiang, pancang, semai. Peran kolom dikenali otomatis.', 'One sheet per stratum: tree, pole, sapling, seedling. Column roles are detected automatically.'), 'XLSX · CSV'],
+      ['query_stats', tt('Jadi grafik dan tabel', 'Get charts and tables'), tt('INP, Shannon, struktur tegakan, uji statistik, dan peta siap dilampirkan.', 'IVI, Shannon, stand structure, statistical tests and maps ready to attach.'), 'PNG · SVG · PDF'],
+    ];
+    return `<div class="lp-w"><div class="fs3">${st.map(([ic, h, p, tag], i) => `<div class="fs3-it"><span class="fs3-ic ms">${ic}</span><span class="fs3-no">${String(i + 1).padStart(2, '0')}</span><b>${h}</b><p>${p}</p><code>${tag}</code></div>`).join('<span class="fs3-ar" aria-hidden="true"></span>')}</div></div>`;
+  }
   function mount() {
     const s = document.getElementById('lp-scene'); if (!s) return setTimeout(mount, 300);
-    if (s.dataset.v === 'sci1') return; s.dataset.v = 'sci1'; s.innerHTML = sceneHTML();
+    if (s.dataset.v === 'ic1') return; s.dataset.v = 'ic1'; s.innerHTML = simpleHTML();
   }
   window.ebScene = { html: sceneHTML };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();

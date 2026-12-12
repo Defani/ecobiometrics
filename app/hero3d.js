@@ -10,14 +10,26 @@
     const T = P.demo(); P.prime(T);
     const v = new P.Forest3D(host, L, { trees: T, plot: { w: 20, h: 20 }, mode: 'wire', wirePal: ['#27ae60', '#f2994a', '#2d9cdb', '#eb5757', '#9b51e0', '#d4a017'], parts: { crown: true, branches: true, leaves: false, roots: true }, rot: true, rotSpeed: 1, nat: true, transparent: true, zoom: false, camK: .74, gridColor: 0xb7c4a8, groundColor: 0xf3f5ef });
     host.classList.add('on');
-    // berganti mode tiap beberapa detik: kawat → padat → tekstur → realistis
-    const MODES = [['wire', tt('KAWAT', 'WIREFRAME')], ['solid', tt('PADAT', 'SOLID')], ['tex', tt('TEKSTUR', 'TEXTURED')], ['real', tt('REALISTIS', 'REALISTIC')]];
+    // hanya mode realistis; kamera berganti cepat: 3D → vertikal (samping) → horizontal (atas)
+    v.o.mode = 'real'; v.o.parts.leaves = true; v.o.parts.roots = false; v.mats.clear(); v.update();
     const hud = document.getElementById('hd-hud'), n0 = T.length, hm = (T.reduce((a, t) => a + t.height, 0) / n0).toFixed(1).replace('.', ',');
-    let i = 0;
-    const set = () => { const [m, l] = MODES[i]; v.o.mode = m; v.o.parts.leaves = m !== 'wire'; v.o.parts.roots = m === 'wire'; v.mats.clear(); v.update();
-      if (hud) hud.innerHTML = `<span>PLOT 20 × 20 m</span><span>N ${n0}</span><span>H̄ ${hm} m</span><span class="on">${tt('MODE', 'MODE')} · ${l}</span>`; };
-    set();
-    setInterval(() => { if (!document.body.classList.contains('landing') || document.hidden) return; i = (i + 1) % MODES.length; set(); }, 5200);
+    const top = Math.max(8, ...T.map(t => t.height)), R = Math.max(20, top * 1.25), k = .74, ty = top * .42;
+    const VIEWS = [
+      [tt('3D', '3D'), [R * 1.15 * k, R * .7 * k, R * 1.35 * k], [0, ty, 0], true],
+      [tt('VERTIKAL', 'VERTICAL'), [0, ty, R * 2.05 * k], [0, ty, 0], false],
+      [tt('HORIZONTAL', 'HORIZONTAL'), [0, R * 2.35 * k, .01], [0, 0, 0], false],
+    ];
+    const cam = v.camera, ctl = v.controls; let i = 0, tw = 0;
+    const go = () => { const [l, P1, T1, rot] = VIEWS[i]; ctl.autoRotate = false; cancelAnimationFrame(tw);
+      const p0 = cam.position.clone(), t0 = ctl.target.clone(), st = performance.now(), D = 850;
+      const step = now => { const u = Math.min(1, (now - st) / D), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        cam.position.set(p0.x + (P1[0] - p0.x) * e, p0.y + (P1[1] - p0.y) * e, p0.z + (P1[2] - p0.z) * e);
+        ctl.target.set(t0.x + (T1[0] - t0.x) * e, t0.y + (T1[1] - t0.y) * e, t0.z + (T1[2] - t0.z) * e); ctl.update();
+        if (u < 1) tw = requestAnimationFrame(step); else ctl.autoRotate = rot; };
+      tw = requestAnimationFrame(step);
+      if (hud) hud.innerHTML = `<span>PLOT 20 × 20 m</span><span>N ${n0}</span><span>H̄ ${hm} m</span>${VIEWS.map((x, j) => `<span class="${j === i ? 'on' : ''}">${x[0]}</span>`).join('')}`; };
+    go();
+    setInterval(() => { if (!document.body.classList.contains('landing') || document.hidden) return; i = (i + 1) % VIEWS.length; go(); }, 3200);
   }
 
   // ---------- slideshow rumus ekologi ----------
@@ -48,7 +60,7 @@
     clearTimeout(timer); timer = setTimeout(() => slide(box, document.body.classList.contains('landing') && !box.matches(':hover') ? cur + 1 : cur), 7000);
   }
   function slides(after) {
-    if (document.getElementById('lp-rumus')) return;
+    document.getElementById('lp-rumus')?.remove(); return; // slideshow dihapus atas permintaan
     const sec = document.createElement('div'); sec.className = 'lp-sec'; sec.id = 'lp-rumus';
     sec.innerHTML = `<div class="lp-w"><div class="rs-hd"><span class="fl-kick">${tt('Di balik setiap angka', 'Behind every number')}</span><h2>${tt('Rumus ekologi dan penemunya', 'Ecological formulas and their authors')}</h2></div>
       <div class="rs"><button class="rs-nav" data-d="-1" aria-label="${tt('Sebelumnya', 'Previous')}"><span class="ms">chevron_left</span></button><div class="rs-stage"></div><button class="rs-nav" data-d="1" aria-label="${tt('Berikutnya', 'Next')}"><span class="ms">chevron_right</span></button></div>

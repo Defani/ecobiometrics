@@ -58,9 +58,10 @@
       c => `<path d="M8 56h104M60 8v96" stroke="#bbb" stroke-dasharray="3 3"/>${[[0, '#1f77b4'], [1, '#ff7f0e'], [2, '#2ca02c']].map(([k, col]) => `<ellipse cx="${36 + k * 24}" cy="${44 + k * 10}" rx="20" ry="13" stroke="${col}" fill="${col}" fill-opacity=".12" transform="rotate(${20 - k * 15} ${36 + k * 24} ${44 + k * 10})"/>${Array.from({ length: 6 }, () => `<circle cx="${36 + k * 24 + (rnd() - .5) * 26}" cy="${44 + k * 10 + (rnd() - .5) * 16}" r="2" fill="${col}"/>`).join('')}`).join('')}`,
       c => `<path d="M10 92H110" stroke="#333"/>${[[24, 46, 20], [48, 70, 16], [72, 40, 22], [96, 60, 14]].map(([x, h, w]) => `<path d="M${x} 92V${92 - h * .55}" stroke="#6b4a2e" stroke-width="2.5"/><ellipse cx="${x}" cy="${92 - h * .75}" rx="${w * .6}" ry="${h * .3}" fill="${c}" fill-opacity=".55" stroke="#2a3a22"/>`).join('')}`,
     ];
-    const N = 16;
-    L.innerHTML = Array.from({ length: N }, (_, i) => { const z = .25 + rnd() * .9, sz = Math.round(90 + z * 120), x = i % 2 ? 84 + rnd() * 12 : rnd() * 9, y = 2 + i * 6.2 + rnd() * 3;
-      return `<span class="pi" data-z="${z.toFixed(2)}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--b:${(z < .55 ? 5 : z < .85 ? 2 : .4).toFixed(1)}px;--o:${(.22 + z * .35).toFixed(2)};--r:${Math.round(rnd() * 16 - 8)}deg"><svg viewBox="0 0 120 104" width="${sz}" height="${Math.round(sz * .87)}" fill="none" stroke-width="1.2" font-family="Arial">${F[i % F.length](C[i % C.length])}</svg></span>`; }).join('');
+    const IC = ['forest', 'straighten', 'scatter_plot', 'eco', 'stacked_line_chart', 'map', 'grass', 'water_drop', 'landscape', 'bar_chart'];
+    const N = 10;
+    L.innerHTML = Array.from({ length: N }, (_, i) => { const z = .25 + rnd() * .9, sz = Math.round(44 + z * 56), x = i % 2 ? 86 + rnd() * 9 : rnd() * 8, y = 4 + i * 9.5 + rnd() * 3;
+      return `<span class="pi pic" data-z="${z.toFixed(2)}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--b:${(z < .55 ? 4 : z < .85 ? 1.6 : .3).toFixed(1)}px;--o:${(.16 + z * .26).toFixed(2)};--r:0deg;color:${C[i % C.length]};font-size:${sz}px"><span class="ms">${IC[i % IC.length]}</span></span>`; }).join('');
     pg.prepend(L);
     const its = [...L.children]; let mx = 0, my = 0, raf = 0;
     const draw = () => { raf = 0; const sy = scrollY; its.forEach(e => { const z = +e.dataset.z; e.style.transform = `translate3d(${(mx * z * 26).toFixed(1)}px,${(-sy * z * .35 + my * z * 18).toFixed(1)}px,0) rotate(var(--r))`; }); };

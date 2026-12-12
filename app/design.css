@@ -391,3 +391,71 @@ body.landing #sx-idx{display:flex}
 #pg-landing .lp-hero h1,#pg-landing .lp-hero h1 *,#pg-landing h2,#pg-landing h2 *,.fl-head h2,.fl-head h2 *,#lp-rumus h2,#lp-rumus h2 *,.lrhero h1{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;-webkit-text-fill-color:currentColor!important;color:#111!important}
 [data-theme="dark"] #pg-landing .lp-hero h1,[data-theme="dark"] #pg-landing .lp-hero h1 *,[data-theme="dark"] #pg-landing h2,[data-theme="dark"] #pg-landing h2 *,[data-theme="dark"] #lp-rumus h2{color:#f2f2f2!important}
 .lrhero h1{color:#fff!important}
+
+/* ===== palet grafik cerah (futuristik) ===== */
+body[data-ct="jurnal"] .fig,body[data-ct="mpl"] .fig,.fig,.stout,.stpane,.ed,.lsec,.chartwrap{--c1:#1f9e89;--c2:#f2994a;--c3:#2d9cdb;--c4:#eb5757;--c5:#9b51e0;--neg:#eb5757}
+/* ===== latar ikon garis ===== */
+#lp-par .pic{position:absolute;filter:blur(var(--b));opacity:var(--o);line-height:1;will-change:transform}
+#lp-par .pic .ms{font-size:inherit;font-variation-settings:'wght' 200,'opsz' 48;display:block}
+/* ===== tiga langkah lapangan ===== */
+#lp-scene{padding:64px 0 40px}
+.fs3{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:start;gap:0}
+.fs3-it{display:flex;flex-direction:column;gap:8px;padding:4px 6px}
+.fs3-ic{font-size:34px!important;color:#1f9e89;font-variation-settings:'wght' 250,'opsz' 40}
+.fs3-it:nth-of-type(2) .fs3-ic{color:#2d9cdb}.fs3-it:nth-of-type(3) .fs3-ic{color:#f2994a}
+.fs3-no{font:500 10.5px/1 ui-monospace,Consolas,monospace;letter-spacing:.12em;color:#8a978f;margin-top:6px}
+.fs3-it b{font:700 19px/1.25 var(--f);letter-spacing:-.02em;color:#111}
+.fs3-it p{font:400 14px/1.55 var(--f);color:#4a524d;margin:0;max-width:34ch}
+.fs3-it code{font:500 10.5px/1 ui-monospace,Consolas,monospace;letter-spacing:.08em;color:#6b7f72;margin-top:4px}
+.fs3-ar{align-self:start;margin-top:17px;height:1px;background:repeating-linear-gradient(90deg,#b9c4bd 0 4px,transparent 4px 8px);position:relative}
+.fs3-ar::after{content:"";position:absolute;right:-1px;top:-3px;border:3.5px solid transparent;border-left:5px solid #b9c4bd}
+[data-theme="dark"] .fs3-it b{color:#f2f2f2}[data-theme="dark"] .fs3-it p{color:#b8c0bb}
+@media (max-width:760px){.fs3{grid-template-columns:1fr;gap:26px}.fs3-ar{display:none}}
+/* ===== Belajar: tanpa foto, gaya seragam dengan beranda ===== */
+.lrhero{background:transparent!important;color:var(--dk1,#111)!important}
+.lrhero::before,.lrhero::after{display:none!important}
+.lrhero h1{color:#111!important}[data-theme="dark"] .lrhero h1{color:#f2f2f2!important}
+.lrhero p{color:#4a524d!important}.lrhero .lkick{color:#1f9e89!important;font-family:ui-monospace,Consolas,monospace!important;letter-spacing:.12em}
+.lrhero a{color:#1f9e89!important}
+.lrhero .lsearch{background:#fff;box-shadow:0 0 0 1px #dfe5e1!important;border:0!important}
+.lrhero .wrap{padding-top:40px!important;padding-bottom:22px!important}
+.lshelf .lsb-cv{background:#fff!important;color:#111!important;box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 22px rgba(20,40,30,.12)!important;border-radius:2px!important;position:relative;overflow:hidden;justify-content:flex-start!important;padding:14px 12px!important}
+.lshelf .lsb-cv::before{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:var(--bk,#1f9e89)}
+.lshelf .lsb-cv::after{display:none!important}
+.lshelf .lsb-cv>*{position:relative}.lshelf .lsb-cv .ms{color:#fff;position:absolute;left:12px;bottom:12px;opacity:.9}
+.lshelf .lsb-cv b{font:700 14px/1.2 var(--f)!important;color:#111}.lshelf .lsb-cv small{color:#555!important;opacity:1!important}
+.lshelf .lsb:nth-child(2) .lsb-cv{--bk:#2d9cdb}
+
+/* ===== node graph: lapang, tegas, netral ===== */
+#lp-flow .ng{grid-template-columns:1fr!important;gap:28px!important}
+#lp-flow .ng-insp{position:static!important;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 40px;align-items:end;border-top:1px solid #dfe5e1!important;padding-top:20px!important;max-width:none}
+#lp-flow .ng-insp>*{grid-column:1}#lp-flow .ng-insp .fl-btns{grid-column:2;grid-row:1/span 4;margin:0!important}
+#lp-flow .ng-in{gap:92px!important;padding:30px 30px 34px!important}
+#lp-flow .ng-col{gap:24px!important}
+#lp-flow .ng-ph{font:500 10px/1 ui-monospace,Consolas,monospace!important;letter-spacing:.12em!important;color:#7d8e83!important;margin:0 0 -12px!important}
+#lp-flow .nd{width:216px!important;background:#fff!important;box-shadow:0 0 0 1px #cfd6d2!important;transform:none!important}
+#lp-flow .nd:hover{box-shadow:0 0 0 1px #111!important}
+#lp-flow .nd.on{box-shadow:0 0 0 1.5px #111,4px 4px 0 var(--c)!important}
+#lp-flow .nd-hd{background:#fff!important;color:#111!important;border-bottom:1px solid #e3e8e5;height:32px!important;gap:8px!important}
+#lp-flow .nd-hd::before{content:"";width:7px;height:7px;background:var(--c);flex:none}
+#lp-flow .nd-n{background:none!important;width:auto!important;color:#7d8e83!important;font:500 10px/1 ui-monospace,Consolas,monospace!important}
+#lp-flow .nd.done .nd-n{color:var(--c)!important}
+#lp-flow .nd-hd b{font:600 12.5px/1 var(--f)!important}
+#lp-flow .nd-hd em{font:500 10px/1 ui-monospace,Consolas,monospace!important;color:#7d8e83}
+#lp-flow .nd-th{background:#fafbfa!important;border-bottom:1px solid #e3e8e5!important}
+#lp-flow .nd-ft{font-size:11px!important;padding:8px 10px!important}
+#lp-flow .nd-ft span{color:#111!important}
+#lp-flow .nd-in,#lp-flow .nd-out{width:8px!important;height:8px!important;background:var(--c)!important;box-shadow:0 0 0 2px #fff!important;top:12px!important}
+#lp-flow .nd-in{left:-4px!important}#lp-flow .nd-out{right:-4px!important}
+#lp-flow .ng-w path{stroke-width:1.4!important;opacity:.7!important}#lp-flow .ng-w path.ok{stroke-width:2!important;opacity:1!important}
+[data-theme="dark"] #lp-flow .nd,[data-theme="dark"] #lp-flow .nd-hd{background:#1d2023!important;color:#eee!important}
+/* ===== semua UI tegas: tanpa sudut membulat ===== */
+/* lapisan @layer: !important di layer mengalahkan !important tanpa layer, jadi berlaku untuk semua elemen */
+@layer sharp{*,*::before,*::after{border-radius:0!important}
+input[type=radio],.rs-dots button,.dot,[class*="dot"],.sw::after,.tgl::after,.switch::after,.knob,.spin,.spinner,.avatar,.nd-in,.nd-out{border-radius:50%!important}}
+/* Belajar: rak tanpa papan kayu, judul sans seragam */
+.lsh-plank{display:none!important}
+.lsh-h b,.lsb-i h3,.lsb-cv b{font-family:var(--f)!important;font-weight:700!important;letter-spacing:-.01em}
+.lsh-h .ms,.lsb-m a .ms{color:#1f9e89!important}
+.lsh-row{padding:0!important;border-bottom:1px solid #dfe5e1;padding-bottom:22px!important}
+.lsb-m a{background:#fff!important}
