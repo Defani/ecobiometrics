@@ -1,46 +1,65 @@
-// ===== Hero: dasbor produk (KPI, INP, kelas diameter) + profil 3D tegakan (three.js) dengan palet Tableau 10 =====
+// ===== Hero: profil tegakan 3D gaya kawat (model tajuk BiometTrics) + slideshow rumus ekologi =====
 (() => {
   'use strict';
   const tt = (id, en) => (typeof t === 'function' ? t(id, en) : id);
-  const V = '0.160.0';
-  const P = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf']; // tab10
-  const SP = [['Shorea leprosula', 86.4], ['Castanopsis argentea', 62.8], ['Schima wallichii', 44.2], ['Altingia excelsa', 31.5], ['Litsea firma', 22.9]];
 
-  function dashHTML() {
-    const kpi = [[tt('Spesies', 'Species'), '87', '+6'], ['Shannon H′', '2,77', '+0,12'], [tt('Kerapatan', 'Density'), '412', 'ind/ha'], [tt('Biomassa', 'Biomass'), '312', 'Mg/ha']];
-    const dc = [148, 96, 61, 38, 22, 13, 7];
-    const max = 148;
-    return `<div class="hd-win" aria-hidden="true">
-      <div class="hd-bar"><span class="hd-dot"></span><b>${tt('Ringkasan tegakan', 'Stand summary')}</b><span class="hd-sub">TN Gunung Ciremai · 2026</span><span class="hd-sp"></span><span class="hd-chip">${tt('Tingkat', 'Stage')}: ${tt('Semua', 'All')} ▾</span><span class="hd-chip">${tt('Zona', 'Zone')}: ${tt('Semua', 'All')} ▾</span></div>
-      <div class="hd-kpi">${kpi.map(([l, v, d], i) => `<div><small>${l}</small><b>${v}</b><em class="${i < 2 ? 'up' : ''}">${d}</em><svg viewBox="0 0 60 18"><path d="M0 ${14 - i}L10 ${12 - i} 20 ${13 - i} 30 ${9 - i} 40 ${10 - i} 50 ${6 - i} 60 ${4 - i}" fill="none" stroke="${P[i]}" stroke-width="1.6"/></svg></div>`).join('')}</div>
-      <div class="hd-row">
-        <div class="hd-card"><h4>${tt('INP 5 spesies teratas', 'Top 5 species by IVI')}</h4>${SP.map(([n, v], i) => `<div class="hd-hb"><span class="i">${n}</span><span class="tr"><i style="width:${v / 90 * 100}%;background:${P[i]}"></i></span><b>${String(v).replace('.', ',')}</b></div>`).join('')}</div>
-        <div class="hd-card hd-3d"><h4>${tt('Profil 3D tegakan · plot 20 × 20 m', '3D stand profile · 20 × 20 m plot')}</h4><div class="hd-gl" id="hd-gl"></div><div class="hd-lg">${SP.map(([n], i) => `<span><i style="background:${P[i]}"></i>${n.split(' ')[0][0]}. ${n.split(' ')[1]}</span>`).join('')}</div></div>
-      </div>
-      <div class="hd-card hd-dc"><h4>${tt('Sebaran kelas diameter', 'Diameter class distribution')} <small>(ind/ha)</small></h4>
-        <svg viewBox="0 0 520 92" class="hd-hist"><rect x="30" y="8" width="482" height="70" fill="none" stroke="var(--hd-ax)"/>${[0, .5, 1].map(f => `<path d="M26 ${78 - f * 66}H30" stroke="var(--hd-ax)"/><text x="24" y="${81 - f * 66}" text-anchor="end">${Math.round(f * max)}</text>`).join('')}${dc.map((v, i) => `<rect x="${40 + i * 67}" y="${78 - v / max * 66}" width="58" height="${v / max * 66}" fill="${P[i % 10]}" stroke="var(--hd-ax)" stroke-width=".6"/><text x="${67 + i * 67}" y="90" text-anchor="middle">${10 + i * 10}–${20 + i * 10}</text>`).join('')}<path d="M67 ${78 - 66}C 140 50, 260 66, 470 74" fill="none" stroke="var(--hd-ax)" stroke-width="1.4" stroke-dasharray="5 4"/></svg></div>
-    </div>`;
-  }
-
-  // profil 3D realistis memakai mesin yang sama dengan halaman Profil 3D (app/profil.js)
   async function gl3d(host) {
     let n = 0; while (!window.ebProfil && n++ < 60) await new Promise(r => setTimeout(r, 150));
-    const P = window.ebProfil; if (!P) { host.classList.add('off'); return; }
-    let L; try { L = await P.lib(); } catch (e) { host.classList.add('off'); return; }
+    const P = window.ebProfil; if (!P) return;
+    let L; try { L = await P.lib(); } catch (e) { return; }
     const T = P.demo(); P.prime(T);
-    const v = new P.Forest3D(host, L, { trees: T, plot: { w: 20, h: 20 }, mode: 'tex', parts: { crown: true, branches: true, leaves: true, roots: false }, rot: true, rotSpeed: 1.1, nat: true, transparent: true, zoom: false, camK: .6 });
-    const loop = () => { requestAnimationFrame(loop); v.vis = v.vis && document.body.classList.contains('landing'); };
+    new P.Forest3D(host, L, { trees: T, plot: { w: 20, h: 20 }, mode: 'wire', parts: { crown: true, branches: true, leaves: false, roots: true }, rot: true, rotSpeed: 1, nat: true, transparent: true, zoom: false, camK: .74, gridColor: 0xb7c4a8, groundColor: 0xf3f5ef });
     host.classList.add('on');
+  }
+
+  // ---------- slideshow rumus ekologi ----------
+  const F = () => [
+    { w: 'Claude_Shannon', who: 'Claude E. Shannon', yr: '1916–2001', name: tt('Indeks keanekaragaman Shannon–Wiener', 'Shannon–Wiener diversity index'), f: 'H′ = −Σ p<sub>i</sub> ln p<sub>i</sub>', d: tt('Mengukur ketidakpastian memilih satu individu secara acak; makin tinggi, makin beragam komunitasnya. p<sub>i</sub> adalah proporsi individu spesies ke-i.', 'Measures the uncertainty of picking one individual at random; higher means a more diverse community. p<sub>i</sub> is the proportion of species i.'), ref: 'Shannon (1948), Bell System Technical Journal 27: 379–423' },
+    { w: 'Edward_H._Simpson', who: 'Edward H. Simpson', yr: '1922–2019', name: tt('Indeks dominansi Simpson', 'Simpson dominance index'), f: 'D = Σ p<sub>i</sub><sup>2</sup> &nbsp;·&nbsp; 1 − D', d: tt('Peluang dua individu yang diambil acak berasal dari spesies yang sama. 1 − D dipakai sebagai indeks keanekaragaman.', 'Probability that two individuals drawn at random belong to the same species. 1 − D is used as a diversity index.'), ref: 'Simpson (1949), Nature 163: 688' },
+    { w: 'John_T._Curtis', who: 'John T. Curtis', yr: '1913–1961', name: tt('Indeks Nilai Penting', 'Importance Value Index'), f: 'INP = KR + FR + DR', d: tt('Penjumlahan kerapatan relatif, frekuensi relatif, dan dominansi relatif; menunjukkan peranan suatu spesies dalam komunitas (maks. 300%).', 'Sum of relative density, frequency and dominance; shows a species’ role in the community (max. 300%).'), ref: 'Curtis & McIntosh (1951), Ecology 32: 476–496' },
+    { w: 'E._C._Pielou', who: 'Evelyn C. Pielou', yr: '1924–2016', name: tt('Indeks kemerataan Pielou', 'Pielou evenness index'), f: 'J′ = H′ / ln S', d: tt('Membandingkan H′ dengan nilai maksimumnya; 1 berarti semua spesies sama melimpah.', 'Compares H′ with its maximum; 1 means all species are equally abundant.'), ref: 'Pielou (1966), Journal of Theoretical Biology 13: 131–144' },
+    { w: 'Ramon_Margalef', who: 'Ramon Margalef', yr: '1919–2004', name: tt('Indeks kekayaan Margalef', 'Margalef richness index'), f: 'R = (S − 1) / ln N', d: tt('Kekayaan spesies yang dikoreksi terhadap jumlah individu N, sehingga plot berukuran berbeda dapat dibandingkan.', 'Species richness corrected for the number of individuals N, so plots of different size can be compared.'), ref: 'Margalef (1958), Information theory in ecology' },
+    { w: 'Paul_Jaccard', who: 'Paul Jaccard', yr: '1868–1944', name: tt('Koefisien kemiripan Jaccard', 'Jaccard similarity coefficient'), f: 'J = a / (a + b + c)', d: tt('Proporsi spesies bersama (a) terhadap seluruh spesies di dua plot; dasar dendrogram kemiripan komunitas.', 'Share of species in common (a) among all species in two plots; the basis of community similarity dendrograms.'), ref: 'Jaccard (1912), New Phytologist 11: 37–50' },
+    { w: 'Thorvald_Sørensen', who: 'Thorvald Sørensen', yr: '1902–1973', name: tt('Indeks kesamaan Sørensen', 'Sørensen similarity index'), f: 'QS = 2C / (A + B)', d: tt('Seperti Jaccard tetapi memberi bobot ganda pada spesies bersama C; A dan B adalah jumlah spesies tiap plot.', 'Like Jaccard but double-weights the shared species C; A and B are the species counts of each plot.'), ref: 'Sørensen (1948), Biologiske Skrifter 5: 1–34' },
+    { w: 'Masaaki_Morisita', who: 'Masaaki Morisita', yr: '1915–1997', name: tt('Indeks penyebaran Morisita', 'Morisita dispersion index'), f: 'I<sub>d</sub> = n · Σ x<sub>i</sub>(x<sub>i</sub> − 1) / [N(N − 1)]', d: tt('Menguji pola sebaran individu: I<sub>d</sub> ≈ 1 acak, &gt; 1 mengelompok, &lt; 1 seragam.', 'Tests the spatial pattern: I<sub>d</sub> ≈ 1 random, &gt; 1 clumped, &lt; 1 uniform.'), ref: 'Morisita (1959), Mem. Fac. Sci. Kyushu Univ. E 2: 215–235' },
+  ];
+  const PHOTO = {};
+  async function photo(title) {
+    if (title in PHOTO) return PHOTO[title];
+    try { const r = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(title)); const j = await r.json(); PHOTO[title] = j.thumbnail?.source ? { src: j.thumbnail.source, page: j.content_urls?.desktop?.page } : null; } catch (e) { PHOTO[title] = null; }
+    return PHOTO[title];
+  }
+  let cur = 0, timer = 0;
+  function slide(box, i) {
+    const S = F(); cur = (i + S.length) % S.length; const s = S[cur], nm = s.who.split(' '), ini = nm[0][0] + nm[nm.length - 1][0];
+    box.querySelector('.rs-stage').innerHTML = `<figure class="rs-ph" data-w="${s.w}"><span class="rs-ini">${ini}</span></figure>
+      <div class="rs-tx"><small>${tt('Rumus', 'Formula')} ${cur + 1} / ${S.length}</small><h3>${s.name}</h3><div class="rs-f">${s.f}</div><p>${s.d}</p>
+      <p class="rs-who"><b>${s.who}</b> (${s.yr}) · <span>${s.ref}</span></p></div>`;
+    box.querySelectorAll('.rs-dots button').forEach((b, k) => b.classList.toggle('on', k === cur));
+    photo(s.w).then(p => { const fg = box.querySelector(`.rs-ph[data-w="${s.w}"]`); if (fg && p) fg.innerHTML = `<img src="${p.src}" alt="${s.who}" loading="lazy" referrerpolicy="no-referrer"><figcaption>${tt('Foto', 'Photo')}: <a href="${p.page}" target="_blank" rel="noopener">Wikipedia / Wikimedia Commons</a></figcaption>`; });
+    clearTimeout(timer); timer = setTimeout(() => slide(box, document.body.classList.contains('landing') && !box.matches(':hover') ? cur + 1 : cur), 7000);
+  }
+  function slides(after) {
+    if (document.getElementById('lp-rumus')) return;
+    const sec = document.createElement('div'); sec.className = 'lp-sec'; sec.id = 'lp-rumus';
+    sec.innerHTML = `<div class="lp-w"><div class="rs-hd"><span class="fl-kick">${tt('Di balik setiap angka', 'Behind every number')}</span><h2>${tt('Rumus ekologi dan penemunya', 'Ecological formulas and their authors')}</h2></div>
+      <div class="rs"><button class="rs-nav" data-d="-1" aria-label="${tt('Sebelumnya', 'Previous')}"><span class="ms">chevron_left</span></button><div class="rs-stage"></div><button class="rs-nav" data-d="1" aria-label="${tt('Berikutnya', 'Next')}"><span class="ms">chevron_right</span></button></div>
+      <div class="rs-dots">${F().map((_, k) => `<button data-k="${k}" aria-label="${k + 1}"></button>`).join('')}</div></div>`;
+    after.after(sec);
+    sec.addEventListener('click', e => { const b = e.target.closest('[data-d],[data-k]'); if (!b) return; slide(sec, b.dataset.k != null ? +b.dataset.k : cur + +b.dataset.d); });
+    slide(sec, 0);
   }
 
   function mount() {
     const hero = document.querySelector('#pg-landing .lp-hero'); if (!hero) return setTimeout(mount, 300);
     hero.querySelector('#lp-3d')?.remove();
-    if (hero.querySelector('#lp-dash')) return;
-    const d = document.createElement('div'); d.id = 'lp-dash'; d.innerHTML = dashHTML();
-    const hg = hero.querySelector('.lp-hg') || hero; hg.appendChild(d);
-    hero.classList.add('has-dash');
-    try { const c = document.createElement('canvas'); if (c.getContext('webgl2') || c.getContext('webgl')) { const go = () => gl3d(d.querySelector('#hd-gl')); 'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 400); } } catch (e) { }
+    if (!hero.querySelector('#lp-dash')) {
+      const d = document.createElement('div'); d.id = 'lp-dash'; d.className = 'solo';
+      d.innerHTML = `<div id="hd-gl" class="hd-solo" aria-label="${tt('Profil tegakan tiga dimensi', '3D stand profile')}"></div><p class="hd-solocap">${tt('Profil tegakan plot 20 × 20 m · tajuk 8 arah, cabang, dan akar', 'Stand profile, 20 × 20 m plot · 8-direction crowns, branches and roots')}</p>`;
+      (hero.querySelector('.lp-hg') || hero).appendChild(d); hero.classList.add('has-dash');
+      try { const c = document.createElement('canvas'); if (c.getContext('webgl2') || c.getContext('webgl')) gl3d(d.querySelector('#hd-gl')); } catch (e) { }
+    }
+    slides(hero);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();

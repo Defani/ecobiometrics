@@ -3,8 +3,7 @@
 // cabang, daun, akar) dan ProfileView (proyeksi vertikal). Data diambil dari lembar Pohon EcoBiometrics.
 const V = '0.160.0';
 const tt = (id, en) => (typeof t === 'function' ? t(id, en) : id);
-const PALETTE = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf',
-  '#aec7e8', '#ffbb78', '#98df8a', '#ff9896', '#c5b0d5', '#c49c94'];
+const PALETTE = ['#2d6a4f', '#95a83a', '#8c6a46', '#52b788', '#1b4332', '#b5a642', '#5e503f', '#74c69d', '#6b8f71', '#a3b18a', '#40916c', '#ccd5ae', '#7f5539', '#588157', '#dda15e', '#344e41'];
 const FONT = 'Arial, Helvetica, sans-serif';
 
 // ---------- geometri tajuk (dari crown.js BiometTrics) ----------
@@ -321,7 +320,7 @@ export class Forest3D {
       const cv = this.crownVerts(t), geo = this.crownGeo(t, cv);
       const crown = new THREE.Mesh(geo, P.crown && !wire ? this.mat(t.species) : this.pickMat); crown.position.y = cb; crown.castShadow = crown.receiveShadow = P.crown && !wire; crown.userData.tree = t; g.add(crown);
       if (P.crown && wire) {
-        col.set(color(t.species)); const add = (a, b) => { wl.push(base.x + a[0], cb + a[1], base.z + a[2], base.x + b[0], cb + b[1], base.z + b[2]); wc.push(col.r, col.g, col.b, col.r, col.g, col.b); };
+        col.set(o.nat ? natural(t.species) : color(t.species)); const add = (a, b) => { wl.push(base.x + a[0], cb + a[1], base.z + a[2], base.x + b[0], cb + b[1], base.z + b[2]); wc.push(col.r, col.g, col.b, col.r, col.g, col.b); };
         const { v, R, S } = cv; for (let ri = 1; ri < R; ri++) for (let s = 0; s < S; s++) add(v[ri * S + s], v[ri * S + (s + 1) % S]); for (let s = 0; s < S; s++) for (let ri = 0; ri < R; ri++) add(v[ri * S + s], v[(ri + 1) * S + s]);
       }
       if (P.branches) { const D = Math.max(t.crDepth, .1), n = 6 + Math.floor(r() * 5); for (let i = 0; i < n; i++) { const h0 = cb + D * (.05 + .6 * i / n), b = r() * Math.PI * 2, hh = Math.min(h0 - cb + D * (.15 + r() * .25), D * .95), reach = radiusAt(t.radii, b) * profileAt(t, hh) * .85; br.push(base.x, h0, base.z, base.x + Math.sin(b) * reach, cb + hh, base.z - Math.cos(b) * reach); } }
@@ -332,7 +331,7 @@ export class Forest3D {
     const seg = (arr, mat) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); return new THREE.LineSegments(g, mat); };
     if (wl.length) { const s = seg(wl, new THREE.LineBasicMaterial({ vertexColors: true })); s.geometry.setAttribute('color', new THREE.Float32BufferAttribute(wc, 3)); this.group.add(s); }
     if (br.length) this.group.add(seg(br, new THREE.LineBasicMaterial({ color: 0x6b4a2e })));
-    if (ro.length) this.group.add(seg(ro, new THREE.LineBasicMaterial({ color: 0xb5651d })));
+    if (ro.length) this.group.add(seg(ro, new THREE.LineBasicMaterial({ color: 0x8c6a46 })));
     if (lv.length) {
       const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.translate(32, 32); x.beginPath(); x.moveTo(0, 30); x.quadraticCurveTo(-22, 0, 0, -30); x.quadraticCurveTo(22, 0, 0, 30); x.fillStyle = '#fff'; x.fill();
       const tex = new THREE.CanvasTexture(c), inst = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1.6), new THREE.MeshStandardMaterial({ map: tex, alphaTest: .5, side: THREE.DoubleSide, roughness: .8 }), lv.length);

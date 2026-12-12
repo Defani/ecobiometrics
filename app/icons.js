@@ -2,7 +2,7 @@
 (() => {
   // palet kategori Tableau 10
   const T = { blue: '#4E79A7', orange: '#F28E2B', red: '#E15759', teal: '#76B7B2', green: '#59A14F', yellow: '#EDC948', purple: '#B07AA1', pink: '#FF9DA7', brown: '#9C755F', gray: '#BAB0AC' };
-  const P10 = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf']; // tab10 matplotlib
+  const P10 = ['#2d6a4f', '#95a83a', '#8c6a46', '#52b788', '#1b4332', '#b5a642', '#5e503f', '#74c69d', '#6b8f71', '#a3b18a']; // palet alam
   // warna garis yang lebih pekat untuk ikon kecil (kontras di atas latar terang)
   const INK = { blue: '#3B6390', orange: '#D9771A', red: '#C9434A', teal: '#4E9893', green: '#468A3D', yellow: '#B8952A', purple: '#94608A', brown: '#7F5E49', gray: '#6E6E73' };
 

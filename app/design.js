@@ -8,7 +8,7 @@
   }
 
   // tema grafik bawaan: matplotlib (gaya ilmiah); sekali migrasi dari tema lama
-  try { if (!localStorage.getItem('eb-ct-v2')) { localStorage.setItem('eb-ct', 'mpl'); localStorage.setItem('eb-ct-v2', '1'); document.body.dataset.ct = 'mpl'; try { CT = 'mpl'; } catch (e) { } } } catch (e) { }
+  try { if (!localStorage.getItem('eb-ct-v3')) { localStorage.setItem('eb-ct', 'jurnal'); localStorage.setItem('eb-ct-v3', '1'); document.body.dataset.ct = 'jurnal'; try { CT = 'jurnal'; } catch (e) { } } } catch (e) { }
   // urutan dan kelompok menu sidebar
   const GROUPS = [['menu'], ['data'], ['analisis', 'eksplorasi', 'statistik', 'komunitas', 'notebook'], ['profil', 'peta', 'editor'], ['belajar', 'panduan']];
   const LABEL = () => ({ menu: tt('Beranda', 'Home'), data: tt('Data', 'Data'), analisis: tt('Analisis', 'Analysis'), eksplorasi: tt('Eksplorasi', 'Explore'), statistik: tt('Statistik', 'Statistics'), komunitas: tt('Komunitas', 'Community'), notebook: 'Notebook', profil: tt('Profil 3D', '3D profile'), peta: tt('Peta', 'Map'), editor: tt('Plot studio', 'Plot studio'), belajar: tt('Belajar', 'Learn'), panduan: tt('Panduan', 'Guide') });
@@ -38,16 +38,29 @@
     return true;
   }
   // logo: tanda batang berwarna yang membentuk pohon + wordmark
-  const MARK = '<svg viewBox="0 0 32 32" aria-hidden="true" class="eb-mark"><rect x="13" y="3.5" width="6" height="3.6" rx="1.8" fill="#4E79A7"/><rect x="10" y="8.9" width="12" height="3.6" rx="1.8" fill="#76B7B2"/><rect x="7" y="14.3" width="18" height="3.6" rx="1.8" fill="#59A14F"/><rect x="4" y="19.7" width="24" height="3.6" rx="1.8" fill="#F28E2B"/><rect x="14.3" y="25.1" width="3.4" height="4.4" rx="1.2" fill="#9C755F"/></svg>';
+  const MARK = '<svg viewBox="0 0 32 32" aria-hidden="true" class="eb-mark"><rect x="13" y="3.5" width="6" height="3.6" rx="1.8" fill="#95c47a"/><rect x="10" y="8.9" width="12" height="3.6" rx="1.8" fill="#52b788"/><rect x="7" y="14.3" width="18" height="3.6" rx="1.8" fill="#2d6a4f"/><rect x="4" y="19.7" width="24" height="3.6" rx="1.8" fill="#1b4332"/><rect x="14.3" y="25.1" width="3.4" height="4.4" rx="1.2" fill="#9C755F"/></svg>';
   function logo() { const l = document.querySelector('header.top .logo'); if (!l || l.dataset.v === '2') return; l.dataset.v = '2'; l.innerHTML = MARK + '<span class="eb-wm"><b>Eco</b>Biometrics</span>'; }
   window.ebMark = MARK;
   // latar beranda: ikon buram berwarna dengan efek paralaks (gulir + kursor)
   function parallax() {
     const pg = document.getElementById('pg-landing'); if (!pg || !window.ebIcons || pg.querySelector('#lp-par')) return;
     const L = document.createElement('div'); L.id = 'lp-par'; L.setAttribute('aria-hidden', 'true');
-    const ids = ['analisis', 'eksplorasi', 'statistik', 'komunitas', 'peta', 'data', 'editor', 'belajar', 'veg', 'mang', 'demo', 'analisis', 'peta', 'statistik', 'data', 'eksplorasi'];
+    // potongan figur ilmiah bergaris tipis (tanpa kotak latar)
+    const C = ['#2d6a4f', '#95a83a', '#8c6a46', '#52b788', '#1b4332', '#b5a642'];
     const rnd = (k => () => (k = (k * 16807) % 2147483647) / 2147483647)(11);
-    L.innerHTML = ids.map((id, i) => { const z = .25 + rnd() * .9, sz = Math.round(44 + z * 90), x = i % 2 ? 84 + rnd() * 12 : rnd() * 9, y = 2 + i * 6.2 + rnd() * 3; return `<span class="pi" data-z="${z.toFixed(2)}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--b:${(z < .55 ? 7 : z < .85 ? 3 : 0.6).toFixed(1)}px;--o:${(.18 + z * .3).toFixed(2)};--r:${Math.round(rnd() * 40 - 20)}deg">${ebIcons.glyph(id, sz)}</span>`; }).join('');
+    const F = [
+      c => `<path d="M10 90V10M10 90h100" stroke="#333"/>${Array.from({ length: 22 }, (_, i) => { const x = 16 + i * 4.2, y = 82 - i * 2.6 + (rnd() - .5) * 18; return `<circle cx="${x}" cy="${y}" r="2.2" fill="${c}"/>`; }).join('')}<path d="M14 84L108 26" stroke="#000" stroke-dasharray="4 3"/>`,
+      c => `<path d="M10 90V10M10 90h100" stroke="#333"/>${[30, 52, 70, 58, 40, 26, 14, 8].map((h, i) => `<rect x="${14 + i * 12}" y="${90 - h}" width="11" height="${h}" fill="${c}" fill-opacity=".8" stroke="#222" stroke-width=".6"/>`).join('')}`,
+      c => `<path d="M10 90V10M10 90h100" stroke="#333"/>${[[30, 30, 60, 45], [62, 22, 50, 36], [94, 40, 72, 58]].map(([x, a, b, m]) => `<path d="M${x} ${a - 12}V${a}M${x} ${b}V${b + 14}M${x - 5} ${a - 12}h10M${x - 5} ${b + 14}h10" stroke="#222"/><rect x="${x - 10}" y="${a}" width="20" height="${b - a}" fill="${c}" fill-opacity=".55" stroke="#222"/><path d="M${x - 10} ${m}h20" stroke="#000" stroke-width="2"/>`).join('')}`,
+      c => `<path d="M14 92V62H34V92M24 62V44H60M48 92V72H68V92M58 72V44M42 44V20H96V92" stroke="${c}" stroke-width="2" fill="none"/><path d="M6 20H112" stroke="#999" stroke-dasharray="2 3"/>`,
+      c => [0, 1, 2, 3, 4].map(k => `<ellipse cx="60" cy="50" rx="${14 + k * 10}" ry="${9 + k * 7}" transform="rotate(${-18 + k * 4} 60 50)" stroke="${c}" stroke-opacity="${1 - k * .15}" fill="none"/>`).join(''),
+      c => `<path d="M10 90V10M10 90h100" stroke="#333"/>${[0, 1, 2].map(k => `<path d="M10 ${80 - k * 14}${Array.from({ length: 10 }, (_, i) => `L${20 + i * 10} ${80 - k * 14 - Math.log(i + 2) * (10 + k * 6) + (rnd() - .5) * 4}`).join('')}" stroke="${C[k]}" stroke-width="1.8" fill="none"/>`).join('')}`,
+      c => `<path d="M8 56h104M60 8v96" stroke="#bbb" stroke-dasharray="3 3"/>${[[0, '#1f77b4'], [1, '#ff7f0e'], [2, '#2ca02c']].map(([k, col]) => `<ellipse cx="${36 + k * 24}" cy="${44 + k * 10}" rx="20" ry="13" stroke="${col}" fill="${col}" fill-opacity=".12" transform="rotate(${20 - k * 15} ${36 + k * 24} ${44 + k * 10})"/>${Array.from({ length: 6 }, () => `<circle cx="${36 + k * 24 + (rnd() - .5) * 26}" cy="${44 + k * 10 + (rnd() - .5) * 16}" r="2" fill="${col}"/>`).join('')}`).join('')}`,
+      c => `<path d="M10 92H110" stroke="#333"/>${[[24, 46, 20], [48, 70, 16], [72, 40, 22], [96, 60, 14]].map(([x, h, w]) => `<path d="M${x} 92V${92 - h * .55}" stroke="#6b4a2e" stroke-width="2.5"/><ellipse cx="${x}" cy="${92 - h * .75}" rx="${w * .6}" ry="${h * .3}" fill="${c}" fill-opacity=".55" stroke="#2a3a22"/>`).join('')}`,
+    ];
+    const N = 16;
+    L.innerHTML = Array.from({ length: N }, (_, i) => { const z = .25 + rnd() * .9, sz = Math.round(90 + z * 120), x = i % 2 ? 84 + rnd() * 12 : rnd() * 9, y = 2 + i * 6.2 + rnd() * 3;
+      return `<span class="pi" data-z="${z.toFixed(2)}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--b:${(z < .55 ? 5 : z < .85 ? 2 : .4).toFixed(1)}px;--o:${(.22 + z * .35).toFixed(2)};--r:${Math.round(rnd() * 16 - 8)}deg"><svg viewBox="0 0 120 104" width="${sz}" height="${Math.round(sz * .87)}" fill="none" stroke-width="1.2" font-family="Arial">${F[i % F.length](C[i % C.length])}</svg></span>`; }).join('');
     pg.prepend(L);
     const its = [...L.children]; let mx = 0, my = 0, raf = 0;
     const draw = () => { raf = 0; const sy = scrollY; its.forEach(e => { const z = +e.dataset.z; e.style.transform = `translate3d(${(mx * z * 26).toFixed(1)}px,${(-sy * z * .35 + my * z * 18).toFixed(1)}px,0) rotate(var(--r))`; }); };
