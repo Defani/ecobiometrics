@@ -7,21 +7,30 @@
     let n = 0; while (!window.ebProfil && n++ < 60) await new Promise(r => setTimeout(r, 150));
     const P = window.ebProfil; if (!P) return;
     let L; try { L = await P.lib(); } catch (e) { return; }
-    const T = P.demo(); P.prime(T);
-    const v = new P.Forest3D(host, L, { trees: T, plot: { w: 20, h: 20 }, mode: 'wire', wirePal: ['#27ae60', '#f2994a', '#2d9cdb', '#eb5757', '#9b51e0', '#d4a017'], parts: { crown: true, branches: true, leaves: false, roots: true }, rot: true, rotSpeed: 1, nat: true, transparent: true, zoom: false, camK: .74, gridColor: 0xb7c4a8, groundColor: 0xf3f5ef });
+    // plot padat bergaya SExI-FS: 30 × 30 m, ~110 pohon berlapis, tanah miring bergelombang
+    const SPN = ['Shorea leprosula', 'Castanopsis argentea', 'Schima wallichii', 'Altingia excelsa', 'Litsea firma', 'Syzygium sp.', 'Dipterocarpus sp.', 'Ficus sp.', 'Macaranga sp.', 'Quercus sp.', 'Elaeocarpus sp.', 'Garcinia sp.'];
+    let sd = 7; const rr = () => (sd = (sd * 16807) % 2147483647) / 2147483647, PW = 30, T = [];
+    for (let i = 0; i < 110; i++) { const em = rr() < .05, d = em ? 70 + rr() * 30 : 6 + Math.pow(rr(), 2.2) * 50, h = em ? 32 + rr() * 6 : 1.3 + 27 * (1 - Math.exp(-.04 * d)) * (.8 + rr() * .35), b = em ? 3.4 + rr() : .7 + d * .06;
+      T.push({ key: 'h' + i, species: SPN[Math.floor(rr() * SPN.length)], plot: 'Contoh', x: .5 + rr() * (PW - 1), y: .5 + rr() * (PW - 1), dbh: d / 100, dcm: d, height: h, crDepth: em ? h * .12 : h * (.32 + rr() * .3), radii: Array.from({ length: 8 }, () => b * (.7 + rr() * .55)) }); }
+    P.prime(T);
+    const terr = (x, y) => .16 * x + 1.1 * Math.sin(y / 5.5) + .7 * Math.cos(x / 4.2 + y / 9);
+    const v = new P.Forest3D(host, L, { trees: T, plot: { w: PW, h: PW }, terr, mode: 'wire', wirePal: ['#27ae60', '#f2994a', '#2d9cdb', '#eb5757', '#9b51e0', '#d4a017'], parts: { crown: true, branches: true, leaves: false, roots: true }, rot: true, rotSpeed: 1, nat: true, transparent: true, zoom: false, camK: .74, gridColor: 0xb7c4a8, groundColor: 0xf3f5ef });
     host.classList.add('on');
     // gaya SExI-FS Studio: palet spesies berbasis hash nama, tanah krem + grid merah 1 m, akar merah
     const SXP = ['#6fcf97', '#f2c94c', '#56ccf2', '#eb5757', '#bb6bd9', '#f2994a', '#27ae60', '#2d9cdb', '#e0b0ff', '#a3d977', '#ffb4a2', '#9bc1bc', '#d4a373', '#8ecae6', '#ffafcc', '#cdb4db', '#b5e48c', '#ffd166'];
     v.o.wireFn = sp => { let h = 0; for (const c of String(sp)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return SXP[h % SXP.length]; };
     v.o.rootColor = 0xe02020;
-    const MODES = [['wire', tt('KAWAT', 'WIREFRAME')], ['real', tt('REALISTIS', 'REALISTIC')]];
-    const setMode = m => { v.o.mode = m; v.o.parts.leaves = m !== 'wire'; v.o.parts.roots = m === 'wire'; v.o.parts.branches = true; v.mats.clear(); v.update();
-      v.gm?.material.color.setHex(m === 'wire' ? 0xe9d9a0 : 0xf3f5ef); v.gl?.material.color.setHex(m === 'wire' ? 0xd2405a : 0xb7c4a8); };
+    // tajuk bertekstur hijau terang bervariasi seperti tampilan tekstur SExI-FS
+    const TXP = ['#7cc242', '#a6d94a', '#5fae3a', '#c3e06a', '#8fcf4f', '#4f9a35', '#b5d65a', '#9ac94b', '#6dbb45', '#b8e05a', '#d4e86e', '#83c447'];
+    v.o.texFn = sp => { let h = 0; for (const c of String(sp)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return TXP[h % TXP.length]; };
+    const MODES = [['wire', tt('KAWAT', 'WIREFRAME')], ['tex', tt('TEKSTUR', 'TEXTURED')]];
+    const setMode = m => { const w = m === 'wire'; v.o.mode = m; v.o.nat = true; Object.assign(v.o.parts, { crown: true, branches: false, leaves: false, roots: w }); v.mats.clear(); v.update();
+      if (v.gm) { v.gm.visible = !w; v.gm.material.color.setHex(0x7a5a3a); } if (v.gs) v.gs.visible = !w; if (v.gl) { v.gl.visible = w; v.gl.material.color.setHex(0xd2405a); } };
     const hud = document.getElementById('hd-hud'), n0 = T.length, hm = (T.reduce((a, t) => a + t.height, 0) / n0).toFixed(1).replace('.', ',');
-    const top = Math.max(8, ...T.map(t => t.height)), R = Math.max(20, top * 1.25), k = .74, ty = top * .42;
+    const top = Math.max(8, ...T.map(t => t.height)), R = Math.max(PW, top * 1.25), k = .78, ty = top * .5;
     const VIEWS = [
       [tt('3D', '3D'), [R * 1.15 * k, R * .7 * k, R * 1.35 * k], [0, ty, 0], true],
-      [tt('VERTIKAL', 'VERTICAL'), [0, ty, R * 2.05 * k], [0, ty, 0], false],
+      [tt('VERTIKAL', 'VERTICAL'), [R * 2.05 * k, ty, 0], [0, ty, 0], false],
       [tt('HORIZONTAL', 'HORIZONTAL'), [0, R * 2.35 * k, .01], [0, 0, 0], false],
     ];
     let mi = 0; setMode('wire');
@@ -33,7 +42,7 @@
         ctl.target.set(t0.x + (T1[0] - t0.x) * e, t0.y + (T1[1] - t0.y) * e, t0.z + (T1[2] - t0.z) * e); ctl.update();
         if (u < 1) tw = requestAnimationFrame(step); else ctl.autoRotate = rot; };
       tw = requestAnimationFrame(step);
-      if (hud) hud.innerHTML = `<span>PLOT 20 × 20 m</span><span>N ${n0}</span><span class="on">${MODES[mi][1]}</span>${VIEWS.map((x, j) => `<span class="${j === i ? 'on' : ''}">${x[0]}</span>`).join('')}`; };
+      if (hud) hud.innerHTML = `<span>PLOT ${PW} × ${PW} m</span><span>N ${n0}</span><span class="on">${MODES[mi][1]}</span>${VIEWS.map((x, j) => `<span class="${j === i ? 'on' : ''}">${x[0]}</span>`).join('')}`; };
     go();
     setInterval(() => { if (!document.body.classList.contains('landing') || document.hidden) return; i = (i + 1) % VIEWS.length; if (!i) { mi = (mi + 1) % MODES.length; setMode(MODES[mi][0]); } go(); }, 3200);
   }

@@ -43,6 +43,7 @@
   window.ebMark = MARK;
   // latar beranda: ikon buram berwarna dengan efek paralaks (gulir + kursor)
   function parallax() {
+    return; // ikon buram latar dihapus atas permintaan
     const pg = document.getElementById('pg-landing'); if (!pg || !window.ebIcons || pg.querySelector('#lp-par')) return;
     const L = document.createElement('div'); L.id = 'lp-par'; L.setAttribute('aria-hidden', 'true');
     // potongan figur ilmiah bergaris tipis (tanpa kotak latar)

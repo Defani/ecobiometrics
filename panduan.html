@@ -7,6 +7,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
 <style>
 :root{--bg:#f4f5ef;--paper:#fff;--ink:#20261c;--mute:#5f6656;--line:#d9ddcf;--soft:#ecefe5;--accent:#3f6f3a;--acc-tx:#2f5a2b;--och:#b0782a}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1e1e;--paper:#2c2c2c;--ink:#ececec;--mute:#b3b3b3;--line:#3a3a3a;--soft:#252525;--accent:#7fb45c;--acc-tx:#a9cf8c;--och:#e0be78}}
@@ -69,6 +70,31 @@ kbd{font:12px Consolas,monospace;background:var(--soft);border:1px solid var(--l
   figure,table,.f,.note{page-break-inside:avoid}
   a{color:inherit;text-decoration:none}
 }
+
+/* ===== gaya seragam dengan aplikasi: putih, tegas, tanpa foto ===== */
+:root{--bg:#fff;--paper:#fff;--ink:#111;--mute:#56645b;--line:#dfe5e1;--soft:#f5f7f6;--accent:#137a69;--acc-tx:#137a69}
+:root[data-theme="dark"]{--bg:#1e1e1e;--paper:#1e1e1e;--ink:#e6e6e6;--mute:#a3a3a3;--line:#3d3d3d;--soft:#2c2c2c;--accent:#5fd3b4;--acc-tx:#5fd3b4}
+*,*::before,*::after{border-radius:0!important}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:15px}
+.top{border-bottom:1px solid var(--line)}
+.top a.btn{background:#111;color:#fff}.top button{background:transparent}
+:root[data-theme="dark"] .top a.btn{background:#e6e6e6;color:#111}
+nav.toc h4{font:500 10.5px/1 ui-monospace,Consolas,monospace;letter-spacing:.12em}
+nav.toc a{border-left:0}nav.toc a:hover{background:none;color:var(--ink)}
+.cover{background:none!important;color:var(--ink)!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:8px}
+.cover::before{display:none!important}
+.cover>div{padding:44px 0 36px!important}
+.cover small{font:500 10.5px/1 ui-monospace,Consolas,monospace!important;letter-spacing:.12em!important;color:var(--accent)!important}
+.cover h1{font-size:44px!important;letter-spacing:-.03em;color:var(--ink)!important}
+.cover p{color:var(--mute)!important}.cover .meta{color:var(--mute)!important;font:500 11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.06em}
+section.ch{background:none!important;box-shadow:none!important;padding:34px 0!important;margin:0!important;border-bottom:1px solid var(--line)}
+h2{letter-spacing:-.02em}
+h2 .no{background:none!important;color:var(--mute)!important;font:500 12px/1 ui-monospace,Consolas,monospace!important;min-width:0!important;height:auto!important;margin-right:4px}
+.f{background:var(--soft)!important;border:1px solid var(--line)}
+.note{background:none!important;border:1px solid var(--line);border-left:1px solid var(--line)!important}
+figure img{border:1px solid var(--line)}
+p,li{text-align:left!important}
+.top b{font:600 15px/1 Inter,sans-serif;letter-spacing:-.01em}.top b small{display:inline!important;font:400 15px/1 Inter,sans-serif!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--ink)!important}
 </style>
 </head>
 <body>

@@ -287,19 +287,29 @@ export class Forest3D {
   dispose() { this.dead = true; cancelAnimationFrame(this.raf); this.ro.disconnect(); this.io.disconnect(); this.controls.dispose(); this.renderer.dispose(); this.renderer.domElement.remove(); }
   resize() { const w = this.host.clientWidth, h = this.host.clientHeight; if (!w || !h) return; this.renderer.setSize(w, h, false); Object.assign(this.renderer.domElement.style, { width: '100%', height: '100%', display: 'block' }); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); }
   W(x, y, z) { const P = this.o.plot; return new this.THREE.Vector3(x - P.w / 2, z, -(y - P.h / 2)); }
+  tz(x, y) { return this.o.terr ? this.o.terr(x, y) : 0; }
   ground() {
-    const THREE = this.THREE, P = this.o.plot, g = new THREE.PlaneGeometry(P.w, P.h); g.rotateX(-Math.PI / 2);
-    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: this.o.groundColor || 0xd9cfae, roughness: 1 })); m.receiveShadow = true; this.scene.add(m); this.gm = m;
-    const pts = [], st = P.w > 30 ? 5 : 1;
-    for (let x = 0; x <= P.w + 1e-6; x += st) pts.push(this.W(x, 0, .02), this.W(x, P.h, .02));
-    for (let y = 0; y <= P.h + 1e-6; y += st) pts.push(this.W(0, y, .02), this.W(P.w, y, .02));
-    this.scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: this.o.gridColor || 0xc9bf9c }))); this.gl = this.scene.children[this.scene.children.length - 1];
+    const THREE = this.THREE, P = this.o.plot, T = !!this.o.terr, nx = T ? Math.round(P.w) : 1, ny = T ? Math.round(P.h) : 1;
+    const g = new THREE.PlaneGeometry(P.w, P.h, nx, ny); g.rotateX(-Math.PI / 2);
+    if (T) { const a = g.attributes.position; for (let i = 0; i < a.count; i++) a.setY(i, this.tz(a.getX(i) + P.w / 2, -a.getZ(i) + P.h / 2)); g.computeVertexNormals(); }
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: this.o.groundColor || 0xd9cfae, roughness: 1, side: THREE.DoubleSide })); m.receiveShadow = true; this.scene.add(m); this.gm = m;
+    // garis grid mengikuti permukaan tanah (sampel tiap 1 m)
+    const pts = [], st = P.w > 30 && !T ? 5 : 1, L = (x0, y0, x1, y1) => { const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0))); for (let k = 0; k < n; k++) { const xa = x0 + (x1 - x0) * k / n, ya = y0 + (y1 - y0) * k / n, xb = x0 + (x1 - x0) * (k + 1) / n, yb = y0 + (y1 - y0) * (k + 1) / n; pts.push(this.W(xa, ya, this.tz(xa, ya) + .03), this.W(xb, yb, this.tz(xb, yb) + .03)); } };
+    for (let x = 0; x <= P.w + 1e-6; x += st) L(x, 0, x, P.h);
+    for (let y = 0; y <= P.h + 1e-6; y += st) L(0, y, P.w, y);
+    this.gl = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: this.o.gridColor || 0xc9bf9c })); this.scene.add(this.gl);
+    // sisi blok tanah (seperti potongan tanah di SExI-FS)
+    if (T) { let lo = Infinity; for (let x = 0; x <= P.w; x++) for (let y = 0; y <= P.h; y++) lo = Math.min(lo, this.tz(x, y)); lo -= (this.o.soilDepth ?? 1.6);
+      const pos = [], side = (x0, y0, x1, y1) => { const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0)); for (let k = 0; k < n; k++) { const xa = x0 + (x1 - x0) * k / n, ya = y0 + (y1 - y0) * k / n, xb = x0 + (x1 - x0) * (k + 1) / n, yb = y0 + (y1 - y0) * (k + 1) / n, A = this.W(xa, ya, this.tz(xa, ya)), B = this.W(xb, yb, this.tz(xb, yb)), C = this.W(xb, yb, lo), D = this.W(xa, ya, lo); pos.push(...A.toArray(), ...D.toArray(), ...B.toArray(), ...B.toArray(), ...D.toArray(), ...C.toArray()); } };
+      side(0, 0, P.w, 0); side(P.w, 0, P.w, P.h); side(P.w, P.h, 0, P.h); side(0, P.h, 0, 0);
+      const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); sg.computeVertexNormals();
+      this.gs = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ color: 0x5e4228, roughness: 1, side: THREE.DoubleSide })); this.scene.add(this.gs); }
   }
   placeSun() { const R = Math.max(this.o.plot.w, this.o.plot.h); this.sun.position.set(Math.cos(this.sunA) * R, R * 1.2, Math.sin(this.sunA) * R); const c = this.sun.shadow.camera; c.left = c.bottom = -R * .9; c.right = c.top = R * .9; c.far = R * 4; c.updateProjectionMatrix(); }
   resetCamera() { const top = Math.max(8, ...this.o.trees.map(t => t.height)), R = Math.max(this.o.plot.w, this.o.plot.h, top * 1.25), k = this.o.camK || 1; this.camera.position.set(R * 1.15 * k, R * .7 * k, R * 1.35 * k); this.controls.target.set(0, this.o.targetY ?? top * .42, 0); this.controls.update(); }
   mat(sp) {
     const key = this.o.mode + sp;
-    if (!this.mats.has(key)) { const c = new this.THREE.Color(this.o.nat ? natural(sp) : color(sp)); this.mats.set(key, new this.THREE.MeshStandardMaterial(this.o.mode === 'tex' ? { color: c, map: this.leafTex, roughness: .9 } : { color: c, roughness: .75 })); }
+    if (!this.mats.has(key)) { const c = new this.THREE.Color(this.o.texFn ? this.o.texFn(sp) : this.o.nat ? natural(sp) : color(sp)); if (this.o.texFn && this.o.mode === 'tex') c.lerp(new this.THREE.Color(0xffffff), .3); this.mats.set(key, new this.THREE.MeshStandardMaterial(this.o.mode === 'tex' ? { color: c, map: this.leafTex, roughness: .9 } : { color: c, roughness: .75 })); }
     return this.mats.get(key);
   }
   crownVerts(t, RINGS = 12, SEG = 24) {
@@ -323,7 +333,7 @@ export class Forest3D {
       tr.options.leaves.tint = new THREE.Color(natural(t.species)).lerp(new THREE.Color(0xffffff), .35).getHex();
       tr.generate();
       const bb = new THREE.Box3().setFromObject(tr), k = t.height / Math.max(bb.max.y - bb.min.y, .01);
-      const cw = 2 * t.radii.reduce((x, y) => x + y, 0) / 8, kx = Math.min(k, cw / Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z, .01) * 1.15); tr.scale.set(kx, k, kx); tr.position.copy(this.W(t.x, t.y, 0)); tr.rotation.y = (h % 628) / 100;
+      const cw = 2 * t.radii.reduce((x, y) => x + y, 0) / 8, kx = Math.min(k, cw / Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z, .01) * 1.15); tr.scale.set(kx, k, kx); tr.position.copy(this.W(t.x, t.y, this.tz(t.x, t.y))); tr.rotation.y = (h % 628) / 100;
       tr.traverse(x => { if (x.isMesh) { x.castShadow = x.receiveShadow = true; x.userData.tree = t; } });
       this.group.add(tr);
     }
@@ -334,19 +344,19 @@ export class Forest3D {
     for (const c of [...this.group.children]) { this.group.remove(c); c.traverse(x => x.geometry && x.geometry.dispose()); }
     const wl = [], wc = [], br = [], ro = [], lv = [], col = new THREE.Color();
     for (const t of o.trees) {
-      const base = this.W(t.x, t.y, 0), cb = crownBase(t), r = rng(t.key), g = new THREE.Group(); g.position.copy(base);
+      const base = this.W(t.x, t.y, this.tz(t.x, t.y)), cb = crownBase(t), r = rng(t.key), g = new THREE.Group(); g.position.copy(base);
       const tr = Math.max(t.dbh / 2, .03), th = P.crown ? cb + Math.max(t.crDepth, .1) * .35 : t.height;
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(tr * .55, tr, th, 8), o.mode === 'tex' ? this.trunkTexMat : this.trunkMat);
       trunk.position.y = th / 2; trunk.castShadow = true; trunk.userData.tree = t; g.add(trunk);
       const cv = this.crownVerts(t), geo = this.crownGeo(t, cv);
       const crown = new THREE.Mesh(geo, P.crown && !wire ? this.mat(t.species) : this.pickMat); crown.position.y = cb; crown.castShadow = crown.receiveShadow = P.crown && !wire; crown.userData.tree = t; g.add(crown);
       if (P.crown && wire) {
-        col.set(o.wireFn ? o.wireFn(t.species) : o.wirePal ? o.wirePal[[...new Set(o.trees.map(x => x.species))].sort().indexOf(t.species) % o.wirePal.length] : o.nat ? natural(t.species) : color(t.species)); const add = (a, b) => { wl.push(base.x + a[0], cb + a[1], base.z + a[2], base.x + b[0], cb + b[1], base.z + b[2]); wc.push(col.r, col.g, col.b, col.r, col.g, col.b); };
+        col.set(o.wireFn ? o.wireFn(t.species) : o.wirePal ? o.wirePal[[...new Set(o.trees.map(x => x.species))].sort().indexOf(t.species) % o.wirePal.length] : o.nat ? natural(t.species) : color(t.species)); const add = (a, b) => { wl.push(base.x + a[0], base.y + cb + a[1], base.z + a[2], base.x + b[0], base.y + cb + b[1], base.z + b[2]); wc.push(col.r, col.g, col.b, col.r, col.g, col.b); };
         const { v, R, S } = cv; for (let ri = 1; ri < R; ri++) for (let s = 0; s < S; s++) add(v[ri * S + s], v[ri * S + (s + 1) % S]); for (let s = 0; s < S; s++) for (let ri = 0; ri < R; ri++) add(v[ri * S + s], v[(ri + 1) * S + s]);
       }
-      if (P.branches) { const D = Math.max(t.crDepth, .1), n = 6 + Math.floor(r() * 5); for (let i = 0; i < n; i++) { const h0 = cb + D * (.05 + .6 * i / n), b = r() * Math.PI * 2, hh = Math.min(h0 - cb + D * (.15 + r() * .25), D * .95), reach = radiusAt(t.radii, b) * profileAt(t, hh) * .85; br.push(base.x, h0, base.z, base.x + Math.sin(b) * reach, cb + hh, base.z - Math.cos(b) * reach); } }
-      if (P.roots) { const zone = Math.min(Math.max(20 * t.dbh, .6), 8); const grow = (x, y, z, a, len, d) => { const nx = x + Math.sin(a) * len, nz = z - Math.cos(a) * len, ny = y - len * (.15 + r() * .25); ro.push(x, y, z, nx, ny, nz); if (d < 3) { const k = 1 + Math.floor(r() * 2); for (let j = 0; j < k; j++) grow(nx, ny, nz, a + (r() - .5) * 1.3, len * (.55 + r() * .2), d + 1); } }; const nR = 4 + Math.floor(r() * 3); for (let i = 0; i < nR; i++) grow(base.x, -.05, base.z, i / nR * Math.PI * 2 + r() * .5, zone * .45, 0); }
-      if (P.leaves) { const D = Math.max(t.crDepth, .1), avgR = t.radii.reduce((a, b) => a + b, 0) / 8, n = Math.min(Math.round(avgR * D * 14), 400), c = new THREE.Color(o.nat ? natural(t.species) : color(t.species)); for (let i = 0; i < n; i++) { const hh = D * (.05 + r() * .9), b = r() * Math.PI * 2, rad = radiusAt(t.radii, b) * profileAt(t, hh) * (.75 + r() * .3); lv.push({ x: base.x + Math.sin(b) * rad, y: cb + hh, z: base.z - Math.cos(b) * rad, rx: r() * 6.28, ry: r() * 6.28, s: .18 + Math.min(avgR, 4) * .05, c: c.clone().offsetHSL(0, 0, (r() - .5) * .12) }); } }
+      if (P.branches) { const D = Math.max(t.crDepth, .1), n = 6 + Math.floor(r() * 5); for (let i = 0; i < n; i++) { const h0 = cb + D * (.05 + .6 * i / n), b = r() * Math.PI * 2, hh = Math.min(h0 - cb + D * (.15 + r() * .25), D * .95), reach = radiusAt(t.radii, b) * profileAt(t, hh) * .85; br.push(base.x, base.y + h0, base.z, base.x + Math.sin(b) * reach, base.y + cb + hh, base.z - Math.cos(b) * reach); } }
+      if (P.roots) { const zone = Math.min(Math.max(20 * t.dbh, .6), 8); const grow = (x, y, z, a, len, d) => { const nx = x + Math.sin(a) * len, nz = z - Math.cos(a) * len, ny = y - len * (.15 + r() * .25); ro.push(x, y, z, nx, ny, nz); if (d < 3) { const k = 1 + Math.floor(r() * 2); for (let j = 0; j < k; j++) grow(nx, ny, nz, a + (r() - .5) * 1.3, len * (.55 + r() * .2), d + 1); } }; const nR = 4 + Math.floor(r() * 3); for (let i = 0; i < nR; i++) grow(base.x, base.y - .05, base.z, i / nR * Math.PI * 2 + r() * .5, zone * .45, 0); }
+      if (P.leaves) { const D = Math.max(t.crDepth, .1), avgR = t.radii.reduce((a, b) => a + b, 0) / 8, n = Math.min(Math.round(avgR * D * 14), 400), c = new THREE.Color(o.nat ? natural(t.species) : color(t.species)); for (let i = 0; i < n; i++) { const hh = D * (.05 + r() * .9), b = r() * Math.PI * 2, rad = radiusAt(t.radii, b) * profileAt(t, hh) * (.75 + r() * .3); lv.push({ x: base.x + Math.sin(b) * rad, y: base.y + cb + hh, z: base.z - Math.cos(b) * rad, rx: r() * 6.28, ry: r() * 6.28, s: .18 + Math.min(avgR, 4) * .05, c: c.clone().offsetHSL(0, 0, (r() - .5) * .12) }); } }
       this.group.add(g);
     }
     const seg = (arr, mat) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); return new THREE.LineSegments(g, mat); };

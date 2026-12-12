@@ -472,3 +472,40 @@ input[type=radio],.rs-dots button,.dot,[class*="dot"],.sw::after,.tgl::after,.sw
 .ct-cp:hover{border-color:#111}
 [data-theme="dark"] .ct-apa,[data-theme="dark"] .ct-bib{color:#eee}[data-theme="dark"] .ct-cp{background:#1d2023;color:#eee}
 @media (max-width:640px){.ct-b{grid-template-columns:1fr}}
+
+/* alur kerja: tanpa scrollbar, tanpa label angka bulat */
+#lp-flow .ng-cv{overflow-x:hidden!important;scrollbar-width:none}#lp-flow .ng-cv::-webkit-scrollbar{display:none}
+#lp-flow .nd-n,#lp-flow .fl-prog{display:none!important}
+/* ===== mode gelap lembut ala Figma ===== */
+:root[data-theme="dark"]{--bg:#1e1e1e;--surface:#2c2c2c;--sunk:#252525;--band:#333;--line:#3d3d3d;--line2:#4a4a4a;--ink:#e6e6e6;--mute:#b3b3b3;--faint:#8c8c8c;--dk1:#e6e6e6;--dk2:#b3b3b3;--dk3:#8c8c8c;--dl:#3d3d3d;--th-bg:#1e1e1e;--th-card:#2c2c2c;--th-line:#3d3d3d}
+[data-theme="dark"] body,[data-theme="dark"] #pg-landing,[data-theme="dark"] header.top{background:#1e1e1e!important}
+[data-theme="dark"] header.top{border-bottom:1px solid #2c2c2c!important}
+[data-theme="dark"] #pg-landing .lp-hero h1,[data-theme="dark"] #pg-landing .lp-hero h1 *,[data-theme="dark"] #pg-landing h2,[data-theme="dark"] #pg-landing h2 *{color:#f0f0f0!important}
+[data-theme="dark"] #lp-flow .nd,[data-theme="dark"] #lp-flow .nd-hd{background:#2c2c2c!important;color:#e6e6e6!important}
+[data-theme="dark"] #lp-flow .nd{box-shadow:0 0 0 1px #444!important}[data-theme="dark"] #lp-flow .nd:hover{box-shadow:0 0 0 1px #8c8c8c!important}
+[data-theme="dark"] #lp-flow .nd.on{box-shadow:0 0 0 1.5px #e6e6e6,4px 4px 0 var(--c)!important}
+[data-theme="dark"] #lp-flow .nd-hd{border-bottom-color:#3d3d3d!important}[data-theme="dark"] #lp-flow .nd-th{background:#252525!important;border-bottom-color:#3d3d3d!important}
+[data-theme="dark"] #lp-flow .nd-ft,[data-theme="dark"] #lp-flow .nd-ft span{color:#b3b3b3!important}
+[data-theme="dark"] #lp-flow .nd-in,[data-theme="dark"] #lp-flow .nd-out{box-shadow:0 0 0 2px #1e1e1e!important}
+[data-theme="dark"] .sx-lb,[data-theme="dark"] #lp-flow .ng-insp{border-color:#333!important}
+[data-theme="dark"] .mg-sh{box-shadow:0 0 0 1px #3d3d3d!important}
+[data-theme="dark"] .btn,[data-theme="dark"] .ct-cp{background:#2c2c2c;border-color:#444}
+[data-theme="dark"] #sx-ruler .sx-tk i{background:#4a4a4a}[data-theme="dark"] #sx-ruler .sx-tk i.l{background:#8c8c8c}[data-theme="dark"] #sx-idx a{color:#5c5c5c}[data-theme="dark"] #sx-idx a.on{color:#e6e6e6}
+/* ===== kontras teks (WCAG AA) ===== */
+.hd-hud span,.ct-k,.sx-lb,.mg-lb,#lp-flow .ng-ph,#lp-flow .nd-hd em,.fs3-no,#sx-ruler em{color:#56645b!important}
+.sx-lb span:last-child{color:#56645b!important}
+#lp-flow .ng-insp small,.mg-go,.lrhero .lkick,.lrhero a,.fl-kick{color:#137a69!important}
+header.top .ms{color:inherit}
+[data-theme="light"] header.top [data-theme-set="light"] .ms,header.top .ms[data-i="light_mode"]{color:#8a5a00}
+[data-theme="dark"] .hd-hud span,[data-theme="dark"] .ct-k,[data-theme="dark"] .sx-lb,[data-theme="dark"] .sx-lb span:last-child,[data-theme="dark"] .mg-lb,[data-theme="dark"] #lp-flow .ng-ph,[data-theme="dark"] #lp-flow .nd-hd em,[data-theme="dark"] #sx-ruler em{color:#a3a3a3!important}
+[data-theme="dark"] .hd-hud span.on,[data-theme="dark"] .fl-kick,[data-theme="dark"] .mg-go,[data-theme="dark"] #lp-flow .ng-insp small,[data-theme="dark"] .lrhero .lkick,[data-theme="dark"] .lrhero a{color:#5fd3b4!important}
+[data-theme="dark"] .hd-hud span.on::before{background:#5fd3b4!important}
+[data-theme="dark"] .ct-s,[data-theme="dark"] .lp-foot,[data-theme="dark"] .mg-p,[data-theme="dark"] .fs3-it p{color:#b3b3b3!important}
+[data-theme="dark"] header.top .ms,[data-theme="dark"] header.top button{color:#e6e6e6}
+.tgt .ms.s{color:#8a5a00!important}[data-theme="dark"] .tgt .ms.s{color:#e6e6e6!important}
+
+/* tombol akun header */
+.ebacct{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border:1px solid var(--line2,#d5dbd7);background:var(--surface,#fff);color:var(--ink,#111);font:500 12.5px/1 var(--f);cursor:pointer;margin-left:6px}
+.ebacct:hover{border-color:var(--ink,#111)}.ebacct .ms{font-size:18px}
+.ebacct img,.ebacct-av{width:20px;height:20px;object-fit:cover;display:inline-grid;place-items:center;background:#1f9e89;color:#fff;font-size:11px;border-radius:50%!important}
+#lgrid h3,#lgrid .lcard h3,.lcard h3{font-family:var(--f)!important;font-weight:700!important;letter-spacing:-.01em}
