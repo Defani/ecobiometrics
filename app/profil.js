@@ -1,7 +1,7 @@
 // ===== Profil hutan 3D =====
 // Diadaptasi dari BiometTrics (sexi-fs-studio): ThreeView (tajuk 8 jari-jari, mode kawat/padat/tekstur,
 // cabang, daun, akar) dan ProfileView (proyeksi vertikal). Data diambil dari lembar Pohon EcoBiometrics.
-const V = '0.160.0';
+const V = '0.170.0';
 const tt = (id, en) => (typeof t === 'function' ? t(id, en) : id);
 const PALETTE = ['#2d6a4f', '#95a83a', '#8c6a46', '#52b788', '#1b4332', '#b5a642', '#5e503f', '#74c69d', '#6b8f71', '#a3b18a', '#40916c', '#ccd5ae', '#7f5539', '#588157', '#dda15e', '#344e41'];
 const FONT = 'Arial, Helvetica, sans-serif';
@@ -112,7 +112,7 @@ function shell() {
       <div class="pf-bar">
         <div class="pf-seg">${[['3d', tt('3D', '3D')], ['side', tt('Profil vertikal', 'Vertical profile')], ['top', tt('Denah tajuk', 'Crown map')]].map(([k, l]) => `<button data-v="${k}" class="${ST.view === k ? 'on' : ''}"><span class="ms">${ICON[k]}</span>${l}</button>`).join('')}</div>
         <span class="pf-sp"></span>
-        ${ST.view === '3d' ? `<div class="pf-seg sm">${[['wire', tt('Kawat', 'Wire')], ['solid', tt('Padat', 'Solid')], ['tex', tt('Tekstur', 'Textured')]].map(([k, l]) => `<button data-m="${k}" class="${ST.mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+        ${ST.view === '3d' ? `<div class="pf-seg sm">${[['wire', tt('Kawat', 'Wire')], ['solid', tt('Padat', 'Solid')], ['tex', tt('Tekstur', 'Textured')], ['real', tt('Realistis', 'Realistic')]].map(([k, l]) => `<button data-m="${k}" class="${ST.mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>
           <div class="pf-tg">${[['crown', tt('Tajuk', 'Crown')], ['branches', tt('Cabang', 'Branches')], ['leaves', tt('Daun', 'Leaves')], ['roots', tt('Akar', 'Roots')]].map(([k, l]) => `<label><input type="checkbox" data-p="${k}" ${ST.parts[k] ? 'checked' : ''}>${l}</label>`).join('')}</div>
           <div class="pf-seg sm"><button data-n="1" class="${ST.nat ? 'on' : ''}">${tt('Warna alami', 'Natural')}</button><button data-n="0" class="${ST.nat ? '' : 'on'}">${tt('Warna spesies', 'By species')}</button></div>
           <button class="pf-ib ${ST.rot ? 'on' : ''}" data-a="rot" title="${tt('Putar otomatis', 'Auto-rotate')}"><span class="ms">360</span></button>
@@ -224,6 +224,11 @@ function canvas2d(host) {
   cv.addEventListener('mouseleave', () => tip(null, null));
 }
 
+// ---------- pohon realistis: ez-tree (MIT, Daniel Greenheck) ----------
+let EZ = null;
+const ezLib = () => (EZ = EZ || import(`https://esm.sh/@dgreenheck/ez-tree@1.1.0?deps=three@${V}`));
+const PRESETS = ['Oak Medium', 'Ash Medium', 'Aspen Medium', 'Oak Large', 'Ash Large', 'Aspen Large'];
+
 // ---------- 3D (dari ThreeView BiometTrics) ----------
 let LIB = null;
 async function lib() {
@@ -308,7 +313,23 @@ export class Forest3D {
     for (let r = 0; r < R; r++) for (let s = 0; s < S; s++) { const a = r * (S + 1) + s, b = a + 1, c = a + S + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
     const g = new this.THREE.BufferGeometry(); g.setAttribute('position', new this.THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new this.THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
   }
+  async real() {
+    const THREE = this.THREE, o = this.o; let M; try { M = await ezLib(); } catch (e) { o.mode = 'tex'; return this.update(); }
+    if (this.dead) return; for (const c of [...this.group.children]) this.group.remove(c);
+    const sp = [...new Set(o.trees.map(t => t.species))].sort();
+    for (const t of o.trees) {
+      const tr = new M.Tree(); tr.loadPreset(PRESETS[sp.indexOf(t.species) % PRESETS.length]);
+      let h = 0; for (const c of String(t.key)) h = (h * 31 + c.charCodeAt(0)) >>> 0; tr.options.seed = h % 100000;
+      tr.options.leaves.tint = new THREE.Color(natural(t.species)).lerp(new THREE.Color(0xffffff), .35).getHex();
+      tr.generate();
+      const bb = new THREE.Box3().setFromObject(tr), k = t.height / Math.max(bb.max.y - bb.min.y, .01);
+      const cw = 2 * t.radii.reduce((x, y) => x + y, 0) / 8, kx = Math.min(k, cw / Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z, .01) * 1.15); tr.scale.set(kx, k, kx); tr.position.copy(this.W(t.x, t.y, 0)); tr.rotation.y = (h % 628) / 100;
+      tr.traverse(x => { if (x.isMesh) { x.castShadow = x.receiveShadow = true; x.userData.tree = t; } });
+      this.group.add(tr);
+    }
+  }
   update() {
+    if (this.o.mode === 'real') return this.real();
     const THREE = this.THREE, o = this.o, P = o.parts, wire = o.mode === 'wire';
     for (const c of [...this.group.children]) { this.group.remove(c); c.traverse(x => x.geometry && x.geometry.dispose()); }
     const wl = [], wc = [], br = [], ro = [], lv = [], col = new THREE.Color();

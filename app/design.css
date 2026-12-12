@@ -263,3 +263,4 @@ body[data-ct="jurnal"] .fig,body[data-ct="mpl"] .fig{--c1:#2d6a4f;--c2:#95a83a;-
 #lp-rumus .rs-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#c9d6cc;cursor:pointer}#lp-rumus .rs-dots button.on{background:#2d6a4f;width:22px;border-radius:4px}
 [data-theme="dark"] #lp-rumus .rs-f{color:#95d5b2}[data-theme="dark"] #lp-rumus .rs-ph{background:#22302a}[data-theme="dark"] #lp-rumus .rs-nav{background:#23272c;border-color:#363c43;color:#95d5b2}
 @media (max-width:760px){#lp-rumus .rs-stage{grid-template-columns:1fr}#lp-rumus .rs-ph{width:140px;height:170px}#lp-rumus .rs{grid-template-columns:32px minmax(0,1fr) 32px}}
+.pf-bar{flex-wrap:wrap!important;overflow:visible!important;row-gap:8px}.pf-bar .pf-sp{flex:1 0 100%;height:0}
