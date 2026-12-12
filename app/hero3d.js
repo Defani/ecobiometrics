@@ -10,8 +10,13 @@
     const T = P.demo(); P.prime(T);
     const v = new P.Forest3D(host, L, { trees: T, plot: { w: 20, h: 20 }, mode: 'wire', wirePal: ['#27ae60', '#f2994a', '#2d9cdb', '#eb5757', '#9b51e0', '#d4a017'], parts: { crown: true, branches: true, leaves: false, roots: true }, rot: true, rotSpeed: 1, nat: true, transparent: true, zoom: false, camK: .74, gridColor: 0xb7c4a8, groundColor: 0xf3f5ef });
     host.classList.add('on');
-    // hanya mode realistis; kamera berganti cepat: 3D → vertikal (samping) → horizontal (atas)
-    v.o.mode = 'real'; v.o.parts.leaves = true; v.o.parts.roots = false; v.mats.clear(); v.update();
+    // gaya SExI-FS Studio: palet spesies berbasis hash nama, tanah krem + grid merah 1 m, akar merah
+    const SXP = ['#6fcf97', '#f2c94c', '#56ccf2', '#eb5757', '#bb6bd9', '#f2994a', '#27ae60', '#2d9cdb', '#e0b0ff', '#a3d977', '#ffb4a2', '#9bc1bc', '#d4a373', '#8ecae6', '#ffafcc', '#cdb4db', '#b5e48c', '#ffd166'];
+    v.o.wireFn = sp => { let h = 0; for (const c of String(sp)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return SXP[h % SXP.length]; };
+    v.o.rootColor = 0xe02020;
+    const MODES = [['wire', tt('KAWAT', 'WIREFRAME')], ['real', tt('REALISTIS', 'REALISTIC')]];
+    const setMode = m => { v.o.mode = m; v.o.parts.leaves = m !== 'wire'; v.o.parts.roots = m === 'wire'; v.o.parts.branches = true; v.mats.clear(); v.update();
+      v.gm?.material.color.setHex(m === 'wire' ? 0xe9d9a0 : 0xf3f5ef); v.gl?.material.color.setHex(m === 'wire' ? 0xd2405a : 0xb7c4a8); };
     const hud = document.getElementById('hd-hud'), n0 = T.length, hm = (T.reduce((a, t) => a + t.height, 0) / n0).toFixed(1).replace('.', ',');
     const top = Math.max(8, ...T.map(t => t.height)), R = Math.max(20, top * 1.25), k = .74, ty = top * .42;
     const VIEWS = [
@@ -19,6 +24,7 @@
       [tt('VERTIKAL', 'VERTICAL'), [0, ty, R * 2.05 * k], [0, ty, 0], false],
       [tt('HORIZONTAL', 'HORIZONTAL'), [0, R * 2.35 * k, .01], [0, 0, 0], false],
     ];
+    let mi = 0; setMode('wire');
     const cam = v.camera, ctl = v.controls; let i = 0, tw = 0;
     const go = () => { const [l, P1, T1, rot] = VIEWS[i]; ctl.autoRotate = false; cancelAnimationFrame(tw);
       const p0 = cam.position.clone(), t0 = ctl.target.clone(), st = performance.now(), D = 850;
@@ -27,9 +33,9 @@
         ctl.target.set(t0.x + (T1[0] - t0.x) * e, t0.y + (T1[1] - t0.y) * e, t0.z + (T1[2] - t0.z) * e); ctl.update();
         if (u < 1) tw = requestAnimationFrame(step); else ctl.autoRotate = rot; };
       tw = requestAnimationFrame(step);
-      if (hud) hud.innerHTML = `<span>PLOT 20 × 20 m</span><span>N ${n0}</span><span>H̄ ${hm} m</span>${VIEWS.map((x, j) => `<span class="${j === i ? 'on' : ''}">${x[0]}</span>`).join('')}`; };
+      if (hud) hud.innerHTML = `<span>PLOT 20 × 20 m</span><span>N ${n0}</span><span class="on">${MODES[mi][1]}</span>${VIEWS.map((x, j) => `<span class="${j === i ? 'on' : ''}">${x[0]}</span>`).join('')}`; };
     go();
-    setInterval(() => { if (!document.body.classList.contains('landing') || document.hidden) return; i = (i + 1) % VIEWS.length; go(); }, 3200);
+    setInterval(() => { if (!document.body.classList.contains('landing') || document.hidden) return; i = (i + 1) % VIEWS.length; if (!i) { mi = (mi + 1) % MODES.length; setMode(MODES[mi][0]); } go(); }, 3200);
   }
 
   // ---------- slideshow rumus ekologi ----------

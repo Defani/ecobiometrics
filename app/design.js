@@ -58,7 +58,7 @@
       c => `<path d="M8 56h104M60 8v96" stroke="#bbb" stroke-dasharray="3 3"/>${[[0, '#1f77b4'], [1, '#ff7f0e'], [2, '#2ca02c']].map(([k, col]) => `<ellipse cx="${36 + k * 24}" cy="${44 + k * 10}" rx="20" ry="13" stroke="${col}" fill="${col}" fill-opacity=".12" transform="rotate(${20 - k * 15} ${36 + k * 24} ${44 + k * 10})"/>${Array.from({ length: 6 }, () => `<circle cx="${36 + k * 24 + (rnd() - .5) * 26}" cy="${44 + k * 10 + (rnd() - .5) * 16}" r="2" fill="${col}"/>`).join('')}`).join('')}`,
       c => `<path d="M10 92H110" stroke="#333"/>${[[24, 46, 20], [48, 70, 16], [72, 40, 22], [96, 60, 14]].map(([x, h, w]) => `<path d="M${x} 92V${92 - h * .55}" stroke="#6b4a2e" stroke-width="2.5"/><ellipse cx="${x}" cy="${92 - h * .75}" rx="${w * .6}" ry="${h * .3}" fill="${c}" fill-opacity=".55" stroke="#2a3a22"/>`).join('')}`,
     ];
-    const IC = ['forest', 'straighten', 'scatter_plot', 'eco', 'stacked_line_chart', 'map', 'grass', 'water_drop', 'landscape', 'bar_chart'];
+    const IC = ['forest', 'straighten', 'park', 'eco', 'stacked_line_chart', 'map', 'grass', 'terrain', 'landscape', 'bar_chart'];
     const N = 10;
     L.innerHTML = Array.from({ length: N }, (_, i) => { const z = .25 + rnd() * .9, sz = Math.round(44 + z * 56), x = i % 2 ? 86 + rnd() * 9 : rnd() * 8, y = 4 + i * 9.5 + rnd() * 3;
       return `<span class="pi pic" data-z="${z.toFixed(2)}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--b:${(z < .55 ? 4 : z < .85 ? 1.6 : .3).toFixed(1)}px;--o:${(.16 + z * .26).toFixed(2)};--r:0deg;color:${C[i % C.length]};font-size:${sz}px"><span class="ms">${IC[i % IC.length]}</span></span>`; }).join('');
@@ -90,7 +90,7 @@
       [document.getElementById('lp-scene'), tt('Di lapangan', 'In the field'), tt('Dari pita ukur ke grafik', 'From tape to chart')],
       [document.getElementById('lp-flow'), tt('Alur kerja', 'Workflow'), tt('12 langkah · 5 fase', '12 steps · 5 phases')],
       [document.getElementById('lmods')?.closest('.lp-sec'), tt('Modul', 'Modules'), tt('Tangkapan layar asli', 'Real screenshots')],
-      [document.getElementById('lp-about'), tt('Tentang', 'About'), 'EcoBiometrics'],
+      [document.getElementById('lp-about'), tt('Sitasi', 'Cite'), 'APA 7 · BibTeX'],
     ].filter(x => x[0]);
     const L = SEC();
     L.forEach(([el, name, meta], i) => { if (!i) return; let lb = el.querySelector(':scope .sx-lb'); if (!lb) { lb = document.createElement('div'); lb.className = 'sx-lb'; const w = el.querySelector('.lp-w') || el.firstElementChild || el; w.prepend(lb); } lb.innerHTML = `<span>${String(i + 1).padStart(2, '0')} / ${name.toUpperCase()}</span><span>${meta.toUpperCase()}</span>`; });

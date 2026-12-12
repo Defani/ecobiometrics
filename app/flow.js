@@ -215,7 +215,25 @@
     // bagian promosi panjang di bawah disembunyikan; keterangan 'Tentang' dipersingkat
     document.querySelectorAll('#pg-landing .lp-sec.lp-alt').forEach(x => x.hidden = true);
     const ab = document.querySelectorAll('#lp-about .lp-about > div > p'); if (ab[0]) { ab[0].textContent = tt('Aplikasi biometrika vegetasi untuk inventarisasi hutan tropis dengan plot bersarang.', 'A vegetation biometrics app for tropical forest inventories with nested plots.'); for (let k = 1; k < ab.length; k++) ab[k].hidden = k > 1; }
-    if (!scn) { scn = document.createElement('div'); scn.className = 'lp-sec fs-sec'; scn.id = 'lp-scene'; scn.innerHTML = sceneHTML(); hero.after(scn); }
+    // footer hanya berisi cara sitasi
+    const abw = document.querySelector('#lp-about .lp-about');
+    if (abw && abw.dataset.cite !== tt('id', 'en')) { abw.dataset.cite = tt('id', 'en');
+      const apa = 'Ismail, A. Y., & Alfitriansyah, D. A. (2026). <i>EcoBiometrics: aplikasi analisis vegetasi</i> [Aplikasi web]. https://ecobiometrics.vercel.app';
+      const bib = `@software{ecobiometrics2026,
+  author = {Ismail, Agus Yadi and Alfitriansyah, Defani Arman},
+  title  = {EcoBiometrics: aplikasi analisis vegetasi},
+  year   = {2026},
+  url    = {https://ecobiometrics.vercel.app}
+}`;
+      const lb = abw.querySelector('.sx-lb');
+      abw.innerHTML = `<div class="ct-w"><h2>${tt('Cara sitasi', 'How to cite')}</h2><p class="ct-s">${tt('Jika EcoBiometrics membantu penelitian Anda, mohon kutip sebagai berikut.', 'If EcoBiometrics helps your research, please cite it as follows.')}</p>
+        <div class="ct-b"><span class="ct-k">APA 7</span><p class="ct-apa">${apa}</p><button class="ct-cp" data-ct="apa">${tt('Salin', 'Copy')}</button></div>
+        <div class="ct-b"><span class="ct-k">BibTeX</span><pre class="ct-bib">${bib}</pre><button class="ct-cp" data-ct="bib">${tt('Salin', 'Copy')}</button></div></div>`;
+      if (lb) abw.prepend(lb);
+      abw.querySelectorAll('.ct-cp').forEach(b => b.onclick = () => { const el = abw.querySelector(b.dataset.ct === 'apa' ? '.ct-apa' : '.ct-bib'); navigator.clipboard?.writeText(el.innerText); b.textContent = tt('Tersalin', 'Copied'); setTimeout(() => b.textContent = tt('Salin', 'Copy'), 1400); });
+    }
+    // seksi 'Di lapangan' dihapus: langsung ke alur kerja
+    document.getElementById('lp-scene')?.remove(); scn = hero;
     if (!sec) { sec = document.createElement('div'); sec.className = 'lp-sec fl-sec'; sec.id = 'lp-flow'; scn.after(sec); sec.addEventListener('click', onClick); sec.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('sm-card')) e.target.click(); }); document.addEventListener('keydown', e => { if (e.key === 'Escape' && POP != null) { POP = null; mountSection(); } }); }
     const sl = sec.querySelector('.ng-cv')?.scrollLeft || 0;
     sec.innerHTML = sectionHTML(); const cv2 = sec.querySelector('.ng-cv'); if (cv2) cv2.scrollLeft = sl;

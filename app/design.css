@@ -459,3 +459,16 @@ input[type=radio],.rs-dots button,.dot,[class*="dot"],.sw::after,.tgl::after,.sw
 .lsh-h .ms,.lsb-m a .ms{color:#1f9e89!important}
 .lsh-row{padding:0!important;border-bottom:1px solid #dfe5e1;padding-bottom:22px!important}
 .lsb-m a{background:#fff!important}
+
+/* footer: cara sitasi */
+#lp-about .lp-about{display:block!important}
+.ct-w h2{margin:0 0 6px}
+.ct-s{color:#4a524d;margin:0 0 18px;font-size:14px}
+.ct-b{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:16px;align-items:start;padding:14px 0;border-top:1px solid #dfe5e1}
+.ct-k{font:500 10.5px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.1em;color:#6b7f72}
+.ct-apa{margin:0;font-size:14.5px;line-height:1.6;color:#111;padding-left:2em;text-indent:-2em}
+.ct-bib{margin:0;font:12.5px/1.55 ui-monospace,Consolas,monospace;color:#222;white-space:pre-wrap}
+.ct-cp{border:1px solid #cfd6d2;background:#fff;font:500 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.08em;padding:7px 10px;cursor:pointer;text-transform:uppercase}
+.ct-cp:hover{border-color:#111}
+[data-theme="dark"] .ct-apa,[data-theme="dark"] .ct-bib{color:#eee}[data-theme="dark"] .ct-cp{background:#1d2023;color:#eee}
+@media (max-width:640px){.ct-b{grid-template-columns:1fr}}
