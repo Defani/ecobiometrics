@@ -80,7 +80,35 @@
     new MutationObserver(() => requestAnimationFrame(() => { floaty(); run(); })).observe(pg, { childList: true, subtree: true });
     run();
   }
-  function init() { logo(); parallax(); setTimeout(floaty, 600); if (!side()) return setTimeout(init, 300); document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setTimeout(side, 80))); }
+  // penggaris ukur di tepi kanan + label seksi bernomor + indeks seksi (beranda)
+  function ruler() {
+    const pg = document.getElementById('pg-landing'); if (!pg) return;
+    const SEC = () => [
+      [pg.querySelector('.lp-hero'), tt('Profil tegakan', 'Stand profile'), tt('Plot 20 × 20 m · model tajuk 8 arah', '20 × 20 m plot · 8-direction crown model')],
+      [document.getElementById('lp-rumus'), tt('Rumus ekologi', 'Ecological formulas'), tt('8 indeks · sumber primer', '8 indices · primary sources')],
+      [document.getElementById('lp-scene'), tt('Di lapangan', 'In the field'), tt('Dari pita ukur ke grafik', 'From tape to chart')],
+      [document.getElementById('lp-flow'), tt('Alur kerja', 'Workflow'), tt('12 langkah · 5 fase', '12 steps · 5 phases')],
+      [document.getElementById('lmods')?.closest('.lp-sec'), tt('Modul', 'Modules'), tt('Tangkapan layar asli', 'Real screenshots')],
+      [document.getElementById('lp-about'), tt('Tentang', 'About'), 'EcoBiometrics'],
+    ].filter(x => x[0]);
+    const L = SEC();
+    L.forEach(([el, name, meta], i) => { if (!i) return; let lb = el.querySelector(':scope .sx-lb'); if (!lb) { lb = document.createElement('div'); lb.className = 'sx-lb'; const w = el.querySelector('.lp-w') || el.firstElementChild || el; w.prepend(lb); } lb.innerHTML = `<span>${String(i + 1).padStart(2, '0')} / ${name.toUpperCase()}</span><span>${meta.toUpperCase()}</span>`; });
+    let r = document.getElementById('sx-ruler');
+    if (!r) {
+      r = document.createElement('div'); r.id = 'sx-ruler'; r.setAttribute('aria-hidden', 'true');
+      r.innerHTML = `<div class="sx-tk">${Array.from({ length: 101 }, (_, k) => `<i class="${k % 10 ? (k % 5 ? '' : 'm') : 'l'}">${k % 10 ? '' : `<em>${k}</em>`}</i>`).join('')}</div><b class="sx-mk"><span>00%</span></b>`;
+      document.body.appendChild(r);
+      const nav = document.createElement('nav'); nav.id = 'sx-idx'; nav.setAttribute('aria-label', tt('Bagian halaman', 'Page sections')); document.body.appendChild(nav);
+      const upd = () => { if (!document.body.classList.contains('landing')) return; const h = document.documentElement.scrollHeight - innerHeight, k = h > 0 ? scrollY / h : 0;
+        r.querySelector('.sx-mk').style.top = (k * 100).toFixed(2) + '%'; r.querySelector('.sx-mk span').textContent = String(Math.round(k * 100)).padStart(2, '0') + '%';
+        const cur = SEC(); let a = 0; cur.forEach(([el], i) => { if (el.getBoundingClientRect().top < innerHeight * .45) a = i; });
+        nav.innerHTML = cur.map(([, n], i) => `<a data-i="${i}" class="${i === a ? 'on' : ''}">${n}</a>`).join(''); };
+      nav.addEventListener('click', e => { const a = e.target.closest('[data-i]'); if (!a) return; SEC()[+a.dataset.i][0].scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); ruler.upd = upd;
+    }
+    ruler.upd && ruler.upd();
+  }
+  function init() { logo(); parallax(); setTimeout(floaty, 600); setTimeout(ruler, 900); setTimeout(ruler, 2500); addEventListener('hashchange', () => setTimeout(ruler, 400)); if (!side()) return setTimeout(init, 300); document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setTimeout(side, 80))); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.ebDesign = { side };
 })();

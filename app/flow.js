@@ -276,12 +276,13 @@
     ['peta', 'WebGIS', tt('Peta', 'Maps'), tt('Peta plot dan cetak A4/A3.', 'Plot maps and A4/A3 prints.'), ''],
     ['eksplorasi', tt('Lingkungan', 'Environment'), tt('Eksplorasi', 'Exploration'), tt('Pola terhadap elevasi dan suhu.', 'Patterns along elevation and temperature.'), ''],
     ['komunitas', tt('Komunitas', 'Community'), tt('Komunitas', 'Community'), tt('Kemiripan, rarefaksi, ordinasi.', 'Similarity, rarefaction, ordination.'), ''],
-    ['editor', tt('Publikasi', 'Publishing'), tt('Editor plot', 'Plot editor'), tt('Rapikan grafik, ekspor 600 dpi.', 'Polish charts, export at 600 dpi.'), ''],
+    ['profil', tt('Tegakan', 'Stand'), tt('Profil hutan 3D', '3D forest profile'), tt('Tajuk 8 arah, profil vertikal, dan denah tajuk.', '8-direction crowns, vertical profile and crown map.'), ''],
+    ['editor', tt('Publikasi', 'Publishing'), 'Plot studio', tt('Susun grafik dari shelf Kolom dan Baris, ekspor PNG/SVG.', 'Build charts from Columns and Rows shelves, export PNG/SVG.'), ''],
     ['belajar', tt('Rujukan', 'Reference'), tt('Katalog metode', 'Method catalogue'), tt('Rumus, contoh, dan cara membaca.', 'Formulas, examples and how to read them.'), ''],
   ];
+  // galeri modul: screenshot asli tiap halaman, nomor seksi bergaya label teknis, tanpa kartu
   function bento() {
-    const ic = window.ebIcons;
-    return `<div class="bx-grid g2">${MODS().map(([id, k, h, p, sz]) => `<button class="bx ${sz}" data-go="${id}"><span class="bx-th">${ic ? ic.card(id, sz === 'xl' ? 480 : sz === 'wide' ? 420 : 240, sz === 'xl' ? 260 : 120) : ''}</span><span class="bx-t"><span class="bx-hd">${ic ? ic.glyph(id, 26) : ''}<small>${k}</small></span><b>${h}</b><span>${p}</span></span></button>`).join('')}</div>`;
+    return `<div class="mg">${MODS().map(([id, k, h, p], i) => `<button class="mg-it" data-go="${id}"><span class="mg-lb"><i>${String(i + 1).padStart(2, '0')}</i>${k}</span><span class="mg-sh"><img src="img/shots/${id}.jpg" alt="${h}" loading="lazy"></span><b>${h}</b><span class="mg-p">${p}</span><span class="mg-go">${tt('Buka', 'Open')} ↗</span></button>`).join('')}</div>`;
   }
   function patchTiles() {
     if (typeof modTiles !== 'function' || modTiles.__eb) return;
