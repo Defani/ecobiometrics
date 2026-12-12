@@ -52,6 +52,8 @@
     const keep = () => { try { sessionStorage.setItem('eb-gd', JSON.stringify({ token, exp, user })); } catch (e) { } };
     const loadGis = () => gisP || (gisP = new Promise((res, rej) => { if (window.google?.accounts?.oauth2) return res(); const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = res; s.onerror = () => rej(new Error(tt('Layanan masuk Google tidak dapat dimuat.', 'Could not load Google sign-in.'))); document.head.appendChild(s); }));
     async function signIn(silent) {
+      // Supabase Auth: token Drive berasal dari login Google (provider_token)
+      if (window.ebAuth?.configured) { const a = ebAuth.driveToken; if (a) { token = a; exp = Date.now() + 50 * 60e3; user = ebAuth.user; return; } if (silent) throw new Error(tt('Hubungkan Google Drive terlebih dahulu (menu Akun).', 'Connect Google Drive first (Account menu).')); await ebAuth.connectDrive(); return new Promise(() => { }); }
       if (!GOOGLE_CLIENT_ID) throw new Error('noclient');
       await loadGis();
       return new Promise((res, rej) => {
@@ -63,8 +65,8 @@
         tc.requestAccessToken({ prompt: silent ? '' : 'select_account', hint: ls.get('eb-gd-hint') || undefined });
       });
     }
-    function signOut() { if (token && window.google?.accounts?.oauth2) try { google.accounts.oauth2.revoke(token); } catch (e) { } token = null; exp = 0; user = null; folder = null; try { sessionStorage.removeItem('eb-gd'); } catch (e) { } ls.del('eb-gd-hint'); }
-    const ok = () => token && exp > Date.now() + 30e3;
+    function signOut() { try { window.ebAuth?.signOut(); } catch (e) { } if (token && window.google?.accounts?.oauth2) try { google.accounts.oauth2.revoke(token); } catch (e) { } token = null; exp = 0; user = null; folder = null; try { sessionStorage.removeItem('eb-gd'); } catch (e) { } ls.del('eb-gd-hint'); }
+    const ok = () => { const a = window.ebAuth?.driveToken; if (a && a !== token) { token = a; exp = Date.now() + 50 * 60e3; } return token && exp > Date.now() + 30e3; };
     async function api(path, opt = {}) {
       if (!ok()) await signIn(true);
       const r = await fetch(path.startsWith('http') ? path : 'https://www.googleapis.com/drive/v3/' + path, { ...opt, headers: { Authorization: 'Bearer ' + token, ...(opt.headers || {}) } });
@@ -95,7 +97,7 @@
     const load = async id => dec(await (await api(`files/${id}?alt=media`)).text());
     const rename = (id, name) => api(`files/${id}?fields=id`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name + '.ebproj.json' }) });
     const trash = id => api(`files/${id}?fields=id`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) });
-    return { signIn, signOut, list, save, load, rename, trash, get user() { return ok() ? user : (token ? user : null); }, get on() { return !!token; }, get configured() { return !!GOOGLE_CLIENT_ID; } };
+    return { signIn, signOut, list, save, load, rename, trash, get user() { if (window.ebAuth?.configured) return ebAuth.user; return ok() ? user : (token ? user : null); }, get on() { return window.ebAuth?.configured ? !!ebAuth.driveToken : !!token; }, get configured() { return !!GOOGLE_CLIENT_ID || !!window.ebAuth?.configured; } };
   })();
 
   // ---------- proyek aktif dan simpan otomatis ----------
@@ -202,10 +204,15 @@
       <td>${ago(p.modified)}</td>
       <td class="ebs-act"><button data-ren="${E(p.where)}:${E(p.id)}" title="${tt('Ganti nama', 'Rename')}"><span class="ms">edit</span></button><button data-del="${E(p.where)}:${E(p.id)}" title="${tt('Hapus', 'Delete')}"><span class="ms">delete</span></button></td></tr>`).join('')}</tbody></table>`;
   }
+  const GH = '<svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.7 7.7 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 16 8c0-4.4-3.6-8-8-8z"/></svg>';
   function acctHTML(big) {
-    const u = acct();
-    if (u) return `<div class="ebs-acct ${big ? 'big' : ''}">${u.picture ? `<img src="${E(u.picture)}" alt="" referrerpolicy="no-referrer">` : `<span class="ebs-av">${E((u.name || u.email || '?')[0])}</span>`}<div><b>${E(u.name || '')}</b><small>${E(u.email || '')}</small></div>${big ? `<button class="btn" data-out>${tt('Keluar', 'Sign out')}</button>` : ''}</div>`;
-    return `<button class="ebs-g" data-in><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.2 6.6 3.6 9 3.6z"/></svg>${tt('Masuk dengan Google', 'Sign in with Google')}</button>`;
+    const u = acct(), A = window.ebAuth?.configured;
+    if (u) {
+      const drive = A ? (GD.on ? `<span class="ebs-ok"><span class="ms">cloud_done</span>${tt('Google Drive terhubung', 'Google Drive connected')}</span>` : `<button class="btn" data-drive><span class="ms">add_to_drive</span>${tt('Hubungkan Google Drive', 'Connect Google Drive')}</button>`) : '';
+      return `<div class="ebs-acct ${big ? 'big' : ''}">${u.picture ? `<img src="${E(u.picture)}" alt="" referrerpolicy="no-referrer">` : `<span class="ebs-av">${E((u.name || u.email || '?')[0])}</span>`}<div><b>${E(u.name || '')}</b><small>${E(u.email || '')}${u.provider ? ' · ' + E(u.provider === 'github' ? 'GitHub' : 'Google') : ''}</small></div>${big ? `<button class="btn" data-out>${tt('Keluar', 'Sign out')}</button>` : ''}</div>${big ? `<div class="ebs-drv">${drive}</div>` : ''}`;
+    }
+    const g = `<button class="ebs-g" data-in="google"><span class="ms">account_circle</span><span>${tt('Masuk dengan Google', 'Sign in with Google')}</span></button>`;
+    return A ? `<div class="ebs-logins">${g}<button class="ebs-g" data-in="github">${GH}<span>${tt('Masuk dengan GitHub', 'Sign in with GitHub')}</span></button><p class="ebs-small">${tt('Masuk dengan Google sekaligus memberi izin menyimpan proyek di Google Drive Anda (hanya berkas yang dibuat EcoBiometrics).', 'Signing in with Google also lets EcoBiometrics save projects to your Google Drive (only files it creates).')}</p></div>` : g;
   }
   function draw() {
     if (!el || el.hidden) return;
@@ -256,7 +263,8 @@
     try { const d = dec(await f.text()); const r = await askName(tt('Impor proyek', 'Import project'), f.name.replace(/\.ebproj\.json$|\.json$/i, '')); if (!r) return; await createProject(r.name, r.where, () => restore(d)); }
     catch (e) { say(tt('Berkas proyek tidak valid: ', 'Invalid project file: ') + e.message); }
   }
-  async function signIn() {
+  async function signIn(prov) {
+    if (window.ebAuth?.configured) { try { await ebAuth.signIn(prov || 'google'); } catch (e) { say(tt('Gagal masuk: ', 'Sign-in failed: ') + e.message); } return; }
     if (!GD.configured) return say(tt('Login Google belum diaktifkan di situs ini.', 'Google sign-in is not enabled on this site yet.'));
     try { await GD.signIn(false); say(tt('Masuk sebagai ', 'Signed in as ') + (GD.user?.email || '')); refresh(); chip(); }
     catch (e) { if (e.message !== 'popup_closed') say(tt('Gagal masuk: ', 'Sign-in failed: ') + e.message); }
@@ -268,7 +276,8 @@
       if (b.dataset.view) { VIEW = b.dataset.view; return draw(); }
       if (b.dataset.tpl) return startTpl(b.dataset.tpl);
       if (b.dataset.flt) { FILTER = b.dataset.flt; return draw(); }
-      if (b.matches('[data-in]')) return signIn();
+      if (b.matches('[data-in]')) return signIn(b.dataset.in);
+      if (b.matches('[data-drive]')) { try { await window.ebAuth.connectDrive(); } catch (er) { say(er.message); } return; }
       if (b.matches('[data-out]')) { GD.signOut(); if (CUR?.where === 'drive') { CUR = null; keepCur(); } refresh(); chip(); return; }
       if (b.matches('[data-save]')) return saveNow(false);
       if (b.matches('[data-samp]')) return window.sampleCat?.open();
@@ -310,7 +319,7 @@
   function hook() {
     const bS = document.getElementById('bStart'); if (bS) bS.onclick = () => showStart('home');
     document.querySelectorAll('[data-ebstart]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); showStart(b.dataset.ebstart || 'home'); }));
-    chip();
+    chip(); window.ebAuth?.on(() => { chip(); if (el && !el.hidden) { draw(); refresh(); } });
     // pulihkan proyek terakhir bila lembar yang ada hanya lembar kosong bawaan
     const blank = () => !BOOK.sheets.length || (BOOK.sheets.length === 1 && !(S.rows || []).some(r => (r.v || []).some(v => v !== '' && v != null)));
     if (CUR && CUR.where === 'local' && !new URLSearchParams(location.search).get('data')) {

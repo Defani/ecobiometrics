@@ -572,3 +572,10 @@ input[type=radio],input[type=checkbox]{accent-color:#1f5fbf;margin-right:6px}
 .xlb .ms,.jtb .ms{color:#5f6368}
 #pg-data .dtool .btn::before,#pg-data .dtool .btn::after{display:none!important}
 #pg-data .dtool{min-height:0!important}
+/* akun: tombol masuk Google / GitHub */
+.ebs-logins{display:flex;flex-direction:column;gap:10px;max-width:340px}
+.ebs-g{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;border:1px solid #dadce0;background:#fff;color:#111;font:500 14px/1 var(--f);cursor:pointer;text-align:left}
+.ebs-g:hover{border-color:#111}.ebs-g .ms{font-size:20px;color:#5f6368}
+.ebs-small{font-size:12.5px;color:#5f6368;margin:4px 0 0;line-height:1.5}
+.ebs-drv{margin:12px 0 4px}.ebs-ok{display:inline-flex;align-items:center;gap:6px;color:#1f5fbf;font-size:13px}
+[data-theme="dark"] .ebs-g{background:#2c2c2c;border-color:#444;color:#e6e6e6}
