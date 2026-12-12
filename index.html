@@ -2579,6 +2579,7 @@ ol.ltut p{text-align:left;hyphens:none}
   <a class="nl" data-go="statistik"><span class="ms">query_stats</span><span data-en="Statistics">Statistik</span></a>
   <a class="nl" data-go="komunitas"><span class="ms">eco</span><span data-en="Community">Komunitas</span></a>
   <a class="nl" data-go="peta"><span class="ms">map</span><span data-en="Map">Peta</span></a>
+  <a class="nl" data-go="profil"><span class="ms">forest</span><span data-en="3D profile">Profil 3D</span></a>
   <a class="nl" data-go="editor"><span class="ms">design_services</span><span data-en="Plot editor">Editor plot</span></a>
   <a class="nl" data-go="belajar"><span class="ms">menu_book</span><span data-en="Learning">Pembelajaran</span></a>
   <a class="nl" data-ic="panduan" href="panduan.html" target="_blank" rel="noopener"><span class="ms">help</span><span data-en="Guide">Panduan</span></a>
@@ -2706,6 +2707,7 @@ ol.ltut p{text-align:left;hyphens:none}
   </div>
 </section>
 
+<section class="page" id="pg-profil"></section>
 <section class="page" id="pg-editor">
   <div class="sbar"><div class="wrap" style="max-width:none"><span class="lbl" data-en="Plot editor · Ploots Click">Editor plot · Ploots Click</span><select class="in" id="edPick" style="height:28px;max-width:420px"></select><button class="btn sm p" id="edSend"><span class="ms">send</span><span data-en="Send to canvas">Kirim ke kanvas</span></button><span class="sp"></span><a class="btn sm" href="ploots/index.html" target="_blank" rel="noopener"><span class="ms">open_in_new</span><span data-en="Open full window">Buka jendela penuh</span></a></div></div>
   <div id="edHost" style="height:calc(100vh - var(--top) - 45px);min-height:560px;background:#efefef"></div>
@@ -3111,7 +3113,7 @@ const concl = txt => `<div class="concl"><b class="k">${t('Kesimpulan', 'Conclus
 const lab = (id, en) => `<span class="lab">${t(id, en)}</span>`;
 
 // ===== navigasi =====
-const PAGES = ['landing', 'menu', 'data', 'analisis', 'eksplorasi', 'statistik', 'komunitas', 'peta', 'editor', 'belajar'];
+const PAGES = ['landing', 'menu', 'data', 'analisis', 'eksplorasi', 'statistik', 'komunitas', 'peta', 'profil', 'editor', 'belajar'];
 let curPage = 'landing', pendingAnchor = null;
 function go(p, anchor) { if (!PAGES.includes(p)) p = 'landing'; pendingAnchor = anchor || null; document.body.classList.remove('navopen'); if (location.hash.slice(1) !== p) location.hash = p; else show(p); }
 function show(p) {
@@ -8300,3 +8302,4 @@ window.sampleCat = (() => {
 <script src="app/scene.js"></script>
 <script src="app/hero3d.js"></script>
 <script src="app/design.js"></script>
+<script type="module" src="app/profil.js"></script>

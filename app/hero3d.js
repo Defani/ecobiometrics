@@ -22,53 +22,14 @@
     </div>`;
   }
 
+  // profil 3D realistis memakai mesin yang sama dengan halaman Profil 3D (app/profil.js)
   async function gl3d(host) {
-    let THREE; try { THREE = await import(`https://esm.sh/three@${V}`); } catch (e) { host.classList.add('off'); return; }
-    const W = () => host.clientWidth, H = () => host.clientHeight;
-    const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), H()); r.setClearColor(0, 0); host.appendChild(r.domElement);
-    const scene = new THREE.Scene();
-    const asp = W() / H(), S = 12.5;
-    const cam = new THREE.OrthographicCamera(-S * asp, S * asp, S, -S, .1, 200); cam.position.set(30, 20, 30); cam.lookAt(0, 7, 0);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xb9c2cc, 1.25));
-    const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(12, 30, 8); scene.add(sun);
-    const g = new THREE.Group(); scene.add(g);
-    // lereng: bidang 20×20 m sedikit miring, grid 5 m
-    const slope = (x, z) => x * .12 + Math.sin(z * .25) * .4;
-    const pg = new THREE.PlaneGeometry(20, 20, 20, 20); pg.rotateX(-Math.PI / 2);
-    const pp = pg.attributes.position; for (let i = 0; i < pp.count; i++) pp.setY(i, slope(pp.getX(i), pp.getZ(i))); pg.computeVertexNormals();
-    g.add(new THREE.Mesh(pg, new THREE.MeshStandardMaterial({ color: 0xeef1f4, roughness: 1, side: THREE.DoubleSide })));
-    const lineM = new THREE.LineBasicMaterial({ color: 0xc3cad2 }), edgeM = new THREE.LineBasicMaterial({ color: 0x57606a });
-    const ln = (pts, m) => g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(([x, z]) => new THREE.Vector3(x, slope(x, z) + .03, z))), m));
-    for (let k = -10; k <= 10; k += 5) { const a = [], b = []; for (let s = -10; s <= 10; s += 1) { a.push([k, s]); b.push([s, k]); } ln(a, k === -10 || k === 10 ? edgeM : lineM); ln(b, k === -10 || k === 10 ? edgeM : lineM); }
-    // pohon: batang (tinggi bebas cabang) + tajuk elipsoid berwarna menurut spesies
-    const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
-    const stemM = new THREE.MeshStandardMaterial({ color: 0x7a6a5c, roughness: .9 });
-    const crowns = [];
-    for (let i = 0; i < 22; i++) {
-      const x = (rnd() - .5) * 18.5, z = (rnd() - .5) * 18.5, sp = Math.min(4, Math.floor(rnd() * rnd() * 6)), h = 6 + rnd() * 14, d = .18 + h / 70, y0 = slope(x, z);
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(d * .8, d, h * .62, 8), stemM); stem.position.set(x, y0 + h * .31, z); g.add(stem);
-      const cw = .9 + h * .09;
-      const cr = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), new THREE.MeshStandardMaterial({ color: P[sp], roughness: .75, transparent: true, opacity: .92 }));
-      cr.scale.set(cw, h * .17, cw); cr.position.set(x, y0 + h * .7, z); cr.userData = { y: cr.position.y, ph: rnd() * 6 }; g.add(cr); crowns.push(cr);
-    }
-    // sumbu tinggi dengan tanda tiap 5 m
-    const ax = []; ax.push(new THREE.Vector3(-10, slope(-10, -10), -10), new THREE.Vector3(-10, 22, -10)); g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ax), edgeM));
-    for (let y = 5; y <= 20; y += 5) g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-10, y, -10), new THREE.Vector3(-10.8, y, -10)]), edgeM));
-    let vis = true; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(host);
-    new ResizeObserver(() => { if (!W() || !H()) return; r.setSize(W(), H()); const a = W() / H(); cam.left = -S * a; cam.right = S * a; cam.updateProjectionMatrix(); }).observe(host);
-    let drag = null, rotV = .0025;
-    host.addEventListener('pointerdown', e => { drag = e.clientX; host.setPointerCapture(e.pointerId); });
-    host.addEventListener('pointermove', e => { if (drag != null) { g.rotation.y += (e.clientX - drag) * .01; drag = e.clientX; } });
-    host.addEventListener('pointerup', () => drag = null);
-    const clock = new THREE.Clock();
-    (function loop() {
-      requestAnimationFrame(loop);
-      if (!vis || document.hidden || !document.body.classList.contains('landing')) return;
-      const t = clock.getElapsedTime();
-      if (drag == null) g.rotation.y += rotV;
-      crowns.forEach(c => { c.position.y = c.userData.y + Math.sin(t * 1.2 + c.userData.ph) * .06; });
-      r.render(scene, cam);
-    })();
+    let n = 0; while (!window.ebProfil && n++ < 60) await new Promise(r => setTimeout(r, 150));
+    const P = window.ebProfil; if (!P) { host.classList.add('off'); return; }
+    let L; try { L = await P.lib(); } catch (e) { host.classList.add('off'); return; }
+    const T = P.demo(); P.prime(T);
+    const v = new P.Forest3D(host, L, { trees: T, plot: { w: 20, h: 20 }, mode: 'tex', parts: { crown: true, branches: true, leaves: true, roots: false }, rot: true, rotSpeed: 1.1, nat: true, transparent: true, zoom: false, camK: .6 });
+    const loop = () => { requestAnimationFrame(loop); v.vis = v.vis && document.body.classList.contains('landing'); };
     host.classList.add('on');
   }
 

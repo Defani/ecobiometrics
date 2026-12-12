@@ -10,8 +10,8 @@
   // tema grafik bawaan: matplotlib (gaya ilmiah); sekali migrasi dari tema lama
   try { if (!localStorage.getItem('eb-ct-v2')) { localStorage.setItem('eb-ct', 'mpl'); localStorage.setItem('eb-ct-v2', '1'); document.body.dataset.ct = 'mpl'; try { CT = 'mpl'; } catch (e) { } } } catch (e) { }
   // urutan dan kelompok menu sidebar
-  const GROUPS = [['menu'], ['data'], ['analisis', 'eksplorasi', 'statistik', 'komunitas', 'notebook'], ['peta', 'editor'], ['belajar', 'panduan']];
-  const LABEL = () => ({ menu: tt('Beranda', 'Home'), data: tt('Data', 'Data'), analisis: tt('Analisis', 'Analysis'), eksplorasi: tt('Eksplorasi', 'Explore'), statistik: tt('Statistik', 'Statistics'), komunitas: tt('Komunitas', 'Community'), notebook: 'Notebook', peta: tt('Peta', 'Map'), editor: tt('Plot studio', 'Plot studio'), belajar: tt('Belajar', 'Learn'), panduan: tt('Panduan', 'Guide') });
+  const GROUPS = [['menu'], ['data'], ['analisis', 'eksplorasi', 'statistik', 'komunitas', 'notebook'], ['profil', 'peta', 'editor'], ['belajar', 'panduan']];
+  const LABEL = () => ({ menu: tt('Beranda', 'Home'), data: tt('Data', 'Data'), analisis: tt('Analisis', 'Analysis'), eksplorasi: tt('Eksplorasi', 'Explore'), statistik: tt('Statistik', 'Statistics'), komunitas: tt('Komunitas', 'Community'), notebook: 'Notebook', profil: tt('Profil 3D', '3D profile'), peta: tt('Peta', 'Map'), editor: tt('Plot studio', 'Plot studio'), belajar: tt('Belajar', 'Learn'), panduan: tt('Panduan', 'Guide') });
   const keyOf = a => a.dataset.go || a.dataset.ic || '';
 
   function side() {

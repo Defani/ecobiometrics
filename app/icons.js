@@ -15,6 +15,7 @@
     statistik: ['purple', '<path d="M22 72h56"/><path d="M24 72c10 0 14-40 26-40s16 40 26 40"/><path d="M50 32v40" stroke-dasharray="4 5"/>'],
     komunitas: ['orange', '<path d="M28 74V58h16v16M36 58V44h24M52 74V64h20v10M62 64V44M48 44V28"/>'],
     peta: ['red', '<path d="M50 76s-20-18-20-34a20 20 0 0 1 40 0c0 16-20 34-20 34z"/><circle cx="50" cy="42" r="7"/>'],
+    profil: ['green', '<path d="M18 78h64"/><path d="M34 78V58"/><ellipse cx="34" cy="44" rx="12" ry="16"/><path d="M64 78V52"/><ellipse cx="64" cy="36" rx="14" ry="18"/>'],
     editor: ['yellow', '<path d="M24 74h52"/><path d="M28 64l12-14 10 8 16-22"/><path d="M62 30l10 2-2 10"/>'],
     belajar: ['brown', '<path d="M50 34c-8-6-18-8-26-6v42c8-2 18 0 26 6 8-6 18-8 26-6V28c-8-2-18 0-26 6z"/><path d="M50 34v42"/>'],
     notebook: ['gray', '<rect x="22" y="28" width="56" height="44" rx="6"/><path d="M32 44l8 6-8 6M46 58h14"/>'],

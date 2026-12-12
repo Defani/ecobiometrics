@@ -97,27 +97,49 @@
     };
     return mkFrame(k, B[k] || '');
   }
+  // ---------- graf node (gaya editor node): tiap langkah = node dengan thumbnail, kabel antar-node ----------
+  const COLS = [['proj'], ['pohon', 'tiang', 'pancang', 'semai'], ['cek'], ['analisis', 'eksplorasi', 'statistik', 'komunitas', 'peta'], ['laporan']];
+  const LINKS = [['proj', 'pohon'], ['proj', 'tiang'], ['proj', 'pancang'], ['proj', 'semai'], ['pohon', 'cek'], ['tiang', 'cek'], ['pancang', 'cek'], ['semai', 'cek'],
+    ['cek', 'analisis'], ['cek', 'eksplorasi'], ['cek', 'statistik'], ['cek', 'komunitas'], ['cek', 'peta'], ['analisis', 'laporan'], ['eksplorasi', 'laporan'], ['statistik', 'laporan'], ['komunitas', 'laporan'], ['peta', 'laporan']];
+  const PHC = ['', '#1f77b4', '#2ca02c', '#ff7f0e', '#9467bd', '#d62728'];
   function sectionHTML() {
-    const S = STEPS(), d = done(), n = d.size, nx = nextIdx(), ph = PH();
-    let side = 0, last = 0, gr = 0;
-    const rows = S.map((x, i) => {
-      const head = '';
-      const L = side++ % 2 === 0, open = POP === i, ok = d.has(x.k), row = i + 1;
-      return `${head}<div class="sm-row ${L ? 'l' : 'r'} ${open ? 'open' : ''} ${ok ? 'done' : ''} ${i === nx ? 'next' : ''}">
-        <button class="sm-node" style="grid-row:${row}/span 2" data-fl="${i}" aria-label="${tt('Langkah', 'Step')} ${i + 1}">${ok ? '<span class="ms">check</span>' : i + 1}</button>
-        <article class="sm-card" style="grid-row:${row}/span 2" data-fl="${i}" tabindex="0" role="button" aria-expanded="${open}">
-          <div class="sm-art">${mock(x.k)}</div>
-          <div class="sm-foot"><span class="sm-badge">${TIME[x.k] || ''}</span><div class="sm-tt"><small>${tt('Fase', 'Phase')} ${x.ph} · ${ph[x.ph]}</small><h3>${short(x)}</h3></div><span class="ms sm-chev">${open ? 'expand_less' : 'expand_more'}</span></div><p class="sm-story">${STORY()[x.k] || ''}</p>
-          ${open ? `<div class="sm-more"><p>${x.d}</p><p class="fl-out"><span class="ms">output</span>${x.out}</p>
-            <div class="fl-btns"><button class="btn p" data-fl-go="${i}"><span class="ms">play_arrow</span>${tt('Kerjakan', 'Go')}</button><button class="btn" data-fl-done="${i}"><span class="ms">${ok ? 'undo' : 'check'}</span>${ok ? tt('Belum selesai', 'Not done') : tt('Selesai', 'Done')}</button></div></div>` : ''}
-        </article></div>`;
-    }).join('');
+    const S = STEPS(), d = done(), n = d.size, nx = nextIdx(), ph = PH(), idx = Object.fromEntries(S.map((x, i) => [x.k, i]));
+    const node = k => { const i = idx[k], x = S[i]; if (!x) return ''; const ok = d.has(k);
+      return `<button class="nd ${POP === i ? 'on' : ''} ${ok ? 'done' : ''} ${i === nx ? 'next' : ''}" data-fl="${i}" data-k="${k}" style="--c:${PHC[x.ph]}">
+        <span class="nd-hd"><i class="nd-n">${ok ? '✓' : i + 1}</i><b>${short(x)}</b><em>${TIME[k] || ''}</em></span>
+        <span class="nd-th"><span class="nd-sc">${mock(k)}</span></span>
+        <span class="nd-ft"><span>${tt('Fase', 'Phase')} ${x.ph}</span>${x.out}</span>
+        <i class="nd-in"></i><i class="nd-out"></i></button>`; };
+    const sel = POP != null ? S[POP] : S[nx], si = POP != null ? POP : nx, ok = d.has(sel.k);
     return `<div class="lp-w">
-      <div class="fl-head"><div><span class="fl-kick">${tt('Alur kerja', 'Workflow')}</span><h2>${tt('Dari tally sheet sampai bab hasil', 'From tally sheet to results chapter')}</h2><p>${tt('Ikuti ceritanya dari atas ke bawah. Klik panel untuk caranya.', 'Follow the story top to bottom. Click a panel to see how.')}</p></div>
+      <div class="fl-head"><div><span class="fl-kick">${tt('Alur kerja', 'Workflow')}</span><h2>${tt('Dari tally sheet sampai bab hasil', 'From tally sheet to results chapter')}</h2><p>${tt('Setiap node satu langkah. Klik node untuk melihat caranya; seret kanvas untuk menggeser.', 'Each node is one step. Click a node to see how; drag the canvas to pan.')}</p></div>
       <div class="fl-prog"><span class="fl-ring" style="--p:${n / S.length * 100}"><b>${n}</b></span><span>${tt('dari', 'of')} ${S.length}<br>${tt('selesai', 'done')}</span></div></div>
-      <div class="sm">${rows}</div></div>`;
+      <div class="ng">
+        <div class="ng-cv"><div class="ng-in"><svg class="ng-w" aria-hidden="true"></svg>
+          ${COLS.map((c, ci) => `<div class="ng-col"><span class="ng-ph" style="--c:${PHC[S[idx[c[0]]].ph]}">${ph[S[idx[c[0]]].ph]}</span>${c.map(node).join('')}</div>`).join('')}
+        </div></div>
+        <aside class="ng-insp" style="--c:${PHC[sel.ph]}"><small>${tt('Langkah', 'Step')} ${si + 1} · ${ph[sel.ph]} · ${TIME[sel.k] || ''}</small><h3>${short(sel)}</h3>
+          <p class="ng-story">${STORY()[sel.k] || ''}</p><p>${sel.d}</p><p class="fl-out"><span class="ms">output</span>${sel.out}</p>
+          <div class="fl-btns"><button class="btn p" data-fl-go="${si}"><span class="ms">play_arrow</span>${tt('Kerjakan', 'Go')}</button><button class="btn" data-fl-done="${si}"><span class="ms">${ok ? 'undo' : 'check'}</span>${ok ? tt('Belum selesai', 'Not done') : tt('Selesai', 'Done')}</button></div></aside>
+      </div></div>`;
   }
-
+  // kabel bezier antar soket + skala muat-lebar + geser seret
+  function wire() {
+    const cv = sec && sec.querySelector('.ng-cv'), inn = cv && cv.querySelector('.ng-in'), svg = inn && inn.querySelector('.ng-w'); if (!svg) return;
+    const k = Math.min(1, Math.max(.5, cv.clientWidth / inn.scrollWidth));
+    inn.style.transform = `scale(${k})`; cv.style.height = Math.ceil(inn.scrollHeight * k + 8) + 'px';
+    const R = inn.getBoundingClientRect(), pos = {};
+    inn.querySelectorAll('.nd').forEach(e => { const r = e.getBoundingClientRect(); pos[e.dataset.k] = { l: (r.left - R.left) / k, r: (r.right - R.left) / k, y: (r.top - R.top) / k + 15, c: getComputedStyle(e).getPropertyValue('--c') }; });
+    svg.setAttribute('width', inn.scrollWidth); svg.setAttribute('height', inn.scrollHeight);
+    const dn = done();
+    svg.innerHTML = LINKS.map(([a, b]) => { const A = pos[a], B = pos[b]; if (!A || !B) return ''; const x1 = A.r, x2 = B.l, dx = Math.max(40, (x2 - x1) * .5);
+      return `<path d="M${x1} ${A.y}C${x1 + dx} ${A.y} ${x2 - dx} ${B.y} ${x2} ${B.y}" stroke="${A.c}" class="${dn.has(a) ? 'ok' : ''}"/>`; }).join('');
+    if (!cv.dataset.pan) { cv.dataset.pan = 1; let st = null;
+      cv.addEventListener('pointerdown', e => { if (e.target.closest('.nd')) return; st = [e.clientX, cv.scrollLeft]; cv.classList.add('drag'); });
+      addEventListener('pointermove', e => { if (st) cv.scrollLeft = st[1] - (e.clientX - st[0]); });
+      addEventListener('pointerup', () => { st = null; cv.classList.remove('drag'); });
+      let lw = 0; new ResizeObserver(() => { if (cv.clientWidth !== lw) { lw = cv.clientWidth; requestAnimationFrame(wire); } }).observe(cv); }
+  }
   // ---------- adegan animasi: ukur di lapangan → lembar data → grafik ----------
   function sceneHTML() {
     return `<div class="lp-w"><div class="fs-card" aria-label="${tt('Animasi: mengukur pohon di lapangan sampai menjadi grafik', 'Animation: measuring a tree in the field until it becomes a chart')}">
@@ -195,11 +217,12 @@
     const ab = document.querySelectorAll('#lp-about .lp-about > div > p'); if (ab[0]) { ab[0].textContent = tt('Aplikasi biometrika vegetasi untuk inventarisasi hutan tropis dengan plot bersarang.', 'A vegetation biometrics app for tropical forest inventories with nested plots.'); for (let k = 1; k < ab.length; k++) ab[k].hidden = k > 1; }
     if (!scn) { scn = document.createElement('div'); scn.className = 'lp-sec fs-sec'; scn.id = 'lp-scene'; scn.innerHTML = sceneHTML(); hero.after(scn); }
     if (!sec) { sec = document.createElement('div'); sec.className = 'lp-sec fl-sec'; sec.id = 'lp-flow'; scn.after(sec); sec.addEventListener('click', onClick); sec.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('sm-card')) e.target.click(); }); document.addEventListener('keydown', e => { if (e.key === 'Escape' && POP != null) { POP = null; mountSection(); } }); }
-    sec.innerHTML = sectionHTML();
-    placePop();
+    const sl = sec.querySelector('.ng-cv')?.scrollLeft || 0;
+    sec.innerHTML = sectionHTML(); const cv2 = sec.querySelector('.ng-cv'); if (cv2) cv2.scrollLeft = sl;
+    requestAnimationFrame(wire); setTimeout(wire, 400);
   }
   function placePop() {
-    const o = sec.querySelector('.sm-row.open'); if (o && placePop.scroll) { placePop.scroll = 0; const r = o.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 60) o.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    const o = null; if (o && placePop.scroll) { placePop.scroll = 0; const r = o.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 60) o.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   }
   function onClick(e) {
     const S = STEPS();
@@ -208,7 +231,7 @@
     if (b.dataset.flGo != null) { e.stopPropagation(); const j = +b.dataset.flGo; ls.set('eb-flow-cur', S[j].k); POP = null; S[j].act(); guide(); return; }
     if (b.dataset.flDone != null) { e.stopPropagation(); const j = +b.dataset.flDone, d = done(); d.has(S[j].k) ? d.delete(S[j].k) : d.add(S[j].k); setDone(d); if (d.has(S[j].k) && j < S.length - 1) POP = j + 1; placePop.scroll = 1; mountSection(); guide(); return; }
     if (e.target.closest('.sm-more')) return;
-    const j = +b.dataset.fl; POP = POP === j ? null : j; placePop.scroll = 1; mountSection();
+    const j = +b.dataset.fl; POP = j; placePop.scroll = 1; mountSection();
   }
   // ---------- panduan langkah melayang di dalam aplikasi ----------
   let gb = null;
