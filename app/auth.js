@@ -9,7 +9,7 @@
   }, window.EB_CONFIG || {});
   const DRIVE = 'https://www.googleapis.com/auth/drive.file';
   const KEY = 'eb-gtok';
-  let sb = null, session = null, ready = null;
+  let sb = null, session = null, ready = null, prov = { google: false, github: false };
   const subs = new Set();
   const emit = () => subs.forEach(f => { try { f(session); } catch (e) { console.warn(e); } });
   const redirect = () => location.origin + location.pathname + location.search;
@@ -21,7 +21,9 @@
   function init() {
     if (ready) return ready;
     if (!CFG.supabaseUrl || !CFG.supabaseKey) return (ready = Promise.resolve(null));
-    ready = import('https://esm.sh/@supabase/supabase-js@2').then(({ createClient }) => {
+    // hanya penyedia yang benar-benar aktif di Supabase yang dipakai
+    const pv = fetch(CFG.supabaseUrl + '/auth/v1/settings', { headers: { apikey: CFG.supabaseKey } }).then(r => r.json()).then(d => { prov = { google: !!d.external?.google, github: !!d.external?.github }; }).catch(() => { });
+    ready = pv.then(() => import('https://esm.sh/@supabase/supabase-js@2')).then(({ createClient }) => {
       sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' } });
       sb.auth.onAuthStateChange((ev, s) => { session = s; if (s) keepTok(s); if (ev === 'SIGNED_OUT') { try { sessionStorage.removeItem(KEY); } catch (e) { } } emit(); });
       return sb.auth.getSession().then(({ data }) => { session = data.session; if (session) keepTok(session); emit(); return sb; });
@@ -62,13 +64,14 @@
   function syncGate() {
     if (!window.ebAuth?.configured || bypass()) { if (gate) gate.hidden = true; return; }
     const need = !session && !(ready === null && hasStored());
-    if (need) { drawGate(); gate.hidden = false; document.documentElement.style.overflow = 'hidden'; }
+    if (need) { drawGate(); gate.querySelectorAll('[data-gin]').forEach(b => { b.hidden = !prov[b.dataset.gin]; }); gate.hidden = false; document.documentElement.style.overflow = 'hidden'; }
     else if (gate) { gate.hidden = true; document.documentElement.style.overflow = ''; }
   }
 
   window.ebAuth = {
     init, signIn, syncGate, signOut, connectDrive,
-    get configured() { return !!(CFG.supabaseUrl && CFG.supabaseKey); },
+    get configured() { return !!(CFG.supabaseUrl && CFG.supabaseKey) && (prov.google || prov.github); },
+    get providers() { return { ...prov }; },
     get session() { return session; },
     get user() { return user(); },
     get driveToken() { return tok(); },
@@ -76,6 +79,6 @@
     on: f => { subs.add(f); return () => subs.delete(f); },
   };
   subs.add(() => syncGate());
-  const boot = () => { if (!hasStored()) syncGate(); init().then(syncGate); };
+  const boot = () => { init().then(syncGate); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

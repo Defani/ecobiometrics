@@ -212,7 +212,7 @@
       return `<div class="ebs-acct ${big ? 'big' : ''}">${u.picture ? `<img src="${E(u.picture)}" alt="" referrerpolicy="no-referrer">` : `<span class="ebs-av">${E((u.name || u.email || '?')[0])}</span>`}<div><b>${E(u.name || '')}</b><small>${E(u.email || '')}${u.provider ? ' · ' + E(u.provider === 'github' ? 'GitHub' : 'Google') : ''}</small></div>${big ? `<button class="btn" data-out>${tt('Keluar', 'Sign out')}</button>` : ''}</div>${big ? `<div class="ebs-drv">${drive}</div>` : ''}`;
     }
     const g = `<button class="ebs-g" data-in="google"><span class="ms">account_circle</span><span>${tt('Masuk dengan Google', 'Sign in with Google')}</span></button>`;
-    return A ? `<div class="ebs-logins">${g}<button class="ebs-g" data-in="github">${GH}<span>${tt('Masuk dengan GitHub', 'Sign in with GitHub')}</span></button><p class="ebs-small">${tt('Masuk dengan Google sekaligus memberi izin menyimpan proyek di Google Drive Anda (hanya berkas yang dibuat EcoBiometrics).', 'Signing in with Google also lets EcoBiometrics save projects to your Google Drive (only files it creates).')}</p></div>` : g;
+    return A ? `<div class="ebs-logins">${ebAuth.providers.google ? g : ''}${ebAuth.providers.github ? '' : '<!--'}<button class="ebs-g" data-in="github">${GH}<span>${tt('Masuk dengan GitHub', 'Sign in with GitHub')}</span></button>${ebAuth.providers.github ? '' : '-->'}<p class="ebs-small">${tt('Masuk dengan Google sekaligus memberi izin menyimpan proyek di Google Drive Anda (hanya berkas yang dibuat EcoBiometrics).', 'Signing in with Google also lets EcoBiometrics save projects to your Google Drive (only files it creates).')}</p></div>` : g;
   }
   function draw() {
     if (!el || el.hidden) return;
