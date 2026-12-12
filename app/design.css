@@ -264,3 +264,74 @@ body[data-ct="jurnal"] .fig,body[data-ct="mpl"] .fig{--c1:#2d6a4f;--c2:#95a83a;-
 [data-theme="dark"] #lp-rumus .rs-f{color:#95d5b2}[data-theme="dark"] #lp-rumus .rs-ph{background:#22302a}[data-theme="dark"] #lp-rumus .rs-nav{background:#23272c;border-color:#363c43;color:#95d5b2}
 @media (max-width:760px){#lp-rumus .rs-stage{grid-template-columns:1fr}#lp-rumus .rs-ph{width:140px;height:170px}#lp-rumus .rs{grid-template-columns:32px minmax(0,1fr) 32px}}
 .pf-bar{flex-wrap:wrap!important;overflow:visible!important;row-gap:8px}.pf-bar .pf-sp{flex:1 0 100%;height:0}
+
+/* ===== Plot studio ===== */
+#pg-editor{padding:0}
+.ps{display:grid;grid-template-columns:230px minmax(0,1fr) 236px;min-height:calc(100vh - var(--top,56px));background:#fff;font-family:var(--f)}
+.ps-data,.ps-side{background:#fbfbfc;padding:14px;overflow:auto}
+.ps-data{border-right:1px solid #e6e9ed}.ps-side{border-left:1px solid #e6e9ed}
+.ps h4{font:700 13px/1 var(--f);margin:0 0 12px;color:var(--dk1)}.ps-side h4+*{margin-top:0}.ps-side h4:not(:first-child){margin-top:22px}
+.ps h5{font:600 10.5px/1 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--dk3);margin:18px 0 8px}
+.ps select.in,.ps input.in{width:100%;height:30px;border-radius:4px}
+.ps-fl{display:flex;flex-direction:column;gap:2px}
+.ps-f{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:4px;font:400 12.5px/1.3 var(--f);cursor:grab;color:var(--dk1);user-select:none}
+.ps-f:hover{background:#eef2ef}.ps-f .ms{font-size:15px}.ps-f.d .ms{color:#2d6a4f}.ps-f.m .ms{color:#8c6a46}
+.ps-hint{font:400 11.5px/1.5 var(--f);color:var(--dk3);margin-top:16px}
+.ps-ph{font:400 12px var(--f);color:var(--dk3);font-style:normal}
+.ps-main{display:flex;flex-direction:column;min-width:0}
+.ps-shelves{border-bottom:1px solid #e6e9ed}
+.ps-shelf{display:flex;align-items:center;min-height:38px;border-bottom:1px solid #f0f2f4;padding:0 12px}.ps-shelf:last-child{border-bottom:0}
+.ps-sl{width:62px;flex:none;font:600 11.5px var(--f);color:var(--dk2)}
+.ps-pills{display:flex;flex-wrap:wrap;gap:6px;flex:1;padding:5px 0}
+.ps-shelf.hov,.ps-mk.hov{background:#eef6f1}
+.ps-pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 4px 0 10px;border-radius:12px;font:500 12px var(--f);color:#fff;cursor:grab;user-select:none}
+.ps-pill.d{background:#2d6a4f}.ps-pill.m{background:#8c6a46}
+.ps-pill b{font-weight:500;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.ps-agg{border:0;background:rgba(255,255,255,.22);color:#fff;font:700 9.5px var(--f);border-radius:8px;padding:2px 5px;cursor:pointer;margin-left:-5px}
+.ps-x{border:0;background:none;color:#fff;opacity:.75;cursor:pointer;font-size:14px;line-height:1;padding:0 4px}.ps-x:hover{opacity:1}
+.ps-work{display:grid;grid-template-columns:150px minmax(0,1fr);flex:1;min-height:0}
+.ps-marks{padding:12px;border-right:1px solid #f0f2f4}.ps-marks h5{margin-top:0}
+.ps-mks{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.ps-mk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:34px;padding:6px;border:1px dashed #d4dbd6;border-radius:5px}
+.ps-mk>.ms{font-size:17px;color:var(--dk2)}.ps-mk small{font:500 11.5px var(--f);color:var(--dk2)}.ps-mk .ps-pill{flex-basis:100%;justify-content:space-between}
+.ps-canvas{padding:16px 20px;overflow:auto}
+.ps-title{border:0;font:700 17px/1.2 Arial,Helvetica,sans-serif;color:#111;width:100%;padding:4px 0;margin-bottom:8px;background:none;outline:none}
+.ps-title:focus{box-shadow:0 1px 0 #2d6a4f}
+.ps-fig svg{max-width:100%;height:auto;display:block}
+.ps-empty{display:grid;place-items:center;min-height:380px;text-align:center;font:400 14px/1.6 var(--f);color:var(--dk3);padding:0 30px}
+.ps-show{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.ps-show button{aspect-ratio:1;border:1px solid transparent;border-radius:5px;background:#fff;color:#2d6a4f;cursor:pointer;padding:6px;display:grid;place-items:center}
+.ps-show button svg{width:100%;height:100%}
+.ps-show button:hover{border-color:#cfd8d2}.ps-show button.on{border-color:#2d6a4f;background:#eef6f1}
+.ps-show button.off{color:#c7ccd1;cursor:default}.ps-show button.off:hover{border-color:transparent}
+.ps-need{font:600 12px/1.4 var(--f);margin:8px 0 2px;color:var(--dk1)}.ps-need span{font-weight:400;color:var(--dk3)}
+.ps-key{font:400 11px var(--f);color:var(--dk3);margin:0}
+.ps-side label{display:block;font:500 11.5px var(--f);color:var(--dk2);margin-bottom:10px}.ps-side label .in{margin-top:4px}
+.ps-sw{display:flex;gap:3px;margin:-4px 0 12px}.ps-sw i{width:18px;height:10px}
+.ps-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ps-ck{display:flex!important;align-items:center;gap:6px}.ps-ck input{accent-color:#2d6a4f}
+.ps-ex{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.ps-ex .btn,.ps-clear{justify-content:center}
+.ps-clear{width:100%;margin-top:6px}
+[data-theme="dark"] .ps{background:#16181b}[data-theme="dark"] .ps-data,[data-theme="dark"] .ps-side{background:#1b1e22;border-color:#2c3137}
+[data-theme="dark"] .ps-shelves,[data-theme="dark"] .ps-shelf,[data-theme="dark"] .ps-marks{border-color:#2c3137}[data-theme="dark"] .ps-show button{background:#23272c}
+[data-theme="dark"] .ps-title{color:#eee}[data-theme="dark"] .ps-f:hover{background:#22302a}
+@media (max-width:1100px){.ps{grid-template-columns:200px minmax(0,1fr)}.ps-side{grid-column:1/-1;border-left:0;border-top:1px solid #e6e9ed}.ps-show{grid-template-columns:repeat(8,1fr)}}
+@media (max-width:700px){.ps{grid-template-columns:1fr}.ps-work{grid-template-columns:1fr}.ps-data{border-right:0}}
+/* foto ilmuwan bulat tanpa latar */
+#lp-rumus .rs-stage{grid-template-columns:180px minmax(0,1fr)}
+#lp-rumus .rs-ph{width:180px!important;height:180px!important;border-radius:50%!important;background:none!important;overflow:visible}
+#lp-rumus .rs-ph img{border-radius:50%;width:180px;height:180px}
+#lp-rumus .rs-ph figcaption{position:static;background:none;color:var(--dk3);text-align:center;padding:6px 0 0;font-size:10px}
+#lp-rumus .rs-ph figcaption a{color:var(--dk3)}
+#lp-rumus .rs-ini{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #b7cbbd}
+/* landing: elemen melayang + paralaks + blur saat masuk */
+body.landing .lp-sec,body.landing .lp-hero{background:transparent!important;box-shadow:none!important}
+.eb-float{will-change:transform,filter,opacity;transition:filter .9s ease,opacity .9s ease}
+.eb-float.pre{filter:blur(14px);opacity:0}
+
+/* HUD forestry futuristik di samping profil 3D */
+#lp-dash .hd-hud{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:4px;font:500 10.5px/1 ui-monospace,"JetBrains Mono","SFMono-Regular",Consolas,monospace;letter-spacing:.08em;color:#6b7f72}
+#lp-dash .hd-hud span{white-space:nowrap}#lp-dash .hd-hud .on{color:#2d6a4f;font-weight:700}
+#lp-dash .hd-hud span::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px;opacity:.6}
+#lp-dash .hd-solocap{display:none}
+#lp-flow .nd.eb-float.pre{filter:blur(8px)}

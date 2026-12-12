@@ -8,8 +8,16 @@
     const P = window.ebProfil; if (!P) return;
     let L; try { L = await P.lib(); } catch (e) { return; }
     const T = P.demo(); P.prime(T);
-    new P.Forest3D(host, L, { trees: T, plot: { w: 20, h: 20 }, mode: 'wire', parts: { crown: true, branches: true, leaves: false, roots: true }, rot: true, rotSpeed: 1, nat: true, transparent: true, zoom: false, camK: .74, gridColor: 0xb7c4a8, groundColor: 0xf3f5ef });
+    const v = new P.Forest3D(host, L, { trees: T, plot: { w: 20, h: 20 }, mode: 'wire', wirePal: ['#27ae60', '#f2994a', '#2d9cdb', '#eb5757', '#9b51e0', '#d4a017'], parts: { crown: true, branches: true, leaves: false, roots: true }, rot: true, rotSpeed: 1, nat: true, transparent: true, zoom: false, camK: .74, gridColor: 0xb7c4a8, groundColor: 0xf3f5ef });
     host.classList.add('on');
+    // berganti mode tiap beberapa detik: kawat → padat → tekstur → realistis
+    const MODES = [['wire', tt('KAWAT', 'WIREFRAME')], ['solid', tt('PADAT', 'SOLID')], ['tex', tt('TEKSTUR', 'TEXTURED')], ['real', tt('REALISTIS', 'REALISTIC')]];
+    const hud = document.getElementById('hd-hud'), n0 = T.length, hm = (T.reduce((a, t) => a + t.height, 0) / n0).toFixed(1).replace('.', ',');
+    let i = 0;
+    const set = () => { const [m, l] = MODES[i]; v.o.mode = m; v.o.parts.leaves = m !== 'wire'; v.o.parts.roots = m === 'wire'; v.mats.clear(); v.update();
+      if (hud) hud.innerHTML = `<span>PLOT 20 × 20 m</span><span>N ${n0}</span><span>H̄ ${hm} m</span><span class="on">${tt('MODE', 'MODE')} · ${l}</span>`; };
+    set();
+    setInterval(() => { if (!document.body.classList.contains('landing') || document.hidden) return; i = (i + 1) % MODES.length; set(); }, 5200);
   }
 
   // ---------- slideshow rumus ekologi ----------
@@ -55,7 +63,7 @@
     hero.querySelector('#lp-3d')?.remove();
     if (!hero.querySelector('#lp-dash')) {
       const d = document.createElement('div'); d.id = 'lp-dash'; d.className = 'solo';
-      d.innerHTML = `<div id="hd-gl" class="hd-solo" aria-label="${tt('Profil tegakan tiga dimensi', '3D stand profile')}"></div><p class="hd-solocap">${tt('Profil tegakan plot 20 × 20 m · tajuk 8 arah, cabang, dan akar', 'Stand profile, 20 × 20 m plot · 8-direction crowns, branches and roots')}</p>`;
+      d.innerHTML = `<div id="hd-gl" class="hd-solo" aria-label="${tt('Profil tegakan tiga dimensi', '3D stand profile')}"></div><div class="hd-hud" id="hd-hud"></div><p class="hd-solocap">${tt('Profil tegakan plot 20 × 20 m · tajuk 8 arah, cabang, dan akar', 'Stand profile, 20 × 20 m plot · 8-direction crowns, branches and roots')}</p>`;
       (hero.querySelector('.lp-hg') || hero).appendChild(d); hero.classList.add('has-dash');
       try { const c = document.createElement('canvas'); if (c.getContext('webgl2') || c.getContext('webgl')) gl3d(d.querySelector('#hd-gl')); } catch (e) { }
     }

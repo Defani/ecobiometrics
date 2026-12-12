@@ -341,7 +341,7 @@ export class Forest3D {
       const cv = this.crownVerts(t), geo = this.crownGeo(t, cv);
       const crown = new THREE.Mesh(geo, P.crown && !wire ? this.mat(t.species) : this.pickMat); crown.position.y = cb; crown.castShadow = crown.receiveShadow = P.crown && !wire; crown.userData.tree = t; g.add(crown);
       if (P.crown && wire) {
-        col.set(o.nat ? natural(t.species) : color(t.species)); const add = (a, b) => { wl.push(base.x + a[0], cb + a[1], base.z + a[2], base.x + b[0], cb + b[1], base.z + b[2]); wc.push(col.r, col.g, col.b, col.r, col.g, col.b); };
+        col.set(o.wirePal ? o.wirePal[[...new Set(o.trees.map(x => x.species))].sort().indexOf(t.species) % o.wirePal.length] : o.nat ? natural(t.species) : color(t.species)); const add = (a, b) => { wl.push(base.x + a[0], cb + a[1], base.z + a[2], base.x + b[0], cb + b[1], base.z + b[2]); wc.push(col.r, col.g, col.b, col.r, col.g, col.b); };
         const { v, R, S } = cv; for (let ri = 1; ri < R; ri++) for (let s = 0; s < S; s++) add(v[ri * S + s], v[ri * S + (s + 1) % S]); for (let s = 0; s < S; s++) for (let ri = 0; ri < R; ri++) add(v[ri * S + s], v[(ri + 1) * S + s]);
       }
       if (P.branches) { const D = Math.max(t.crDepth, .1), n = 6 + Math.floor(r() * 5); for (let i = 0; i < n; i++) { const h0 = cb + D * (.05 + .6 * i / n), b = r() * Math.PI * 2, hh = Math.min(h0 - cb + D * (.15 + r() * .25), D * .95), reach = radiusAt(t.radii, b) * profileAt(t, hh) * .85; br.push(base.x, h0, base.z, base.x + Math.sin(b) * reach, cb + hh, base.z - Math.cos(b) * reach); } }

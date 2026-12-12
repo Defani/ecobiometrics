@@ -69,7 +69,18 @@
     addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; req(); }, { passive: true });
     draw();
   }
-  function init() { logo(); parallax(); if (!side()) return setTimeout(init, 300); document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setTimeout(side, 80))); }
+  function floaty() {
+    const pg = document.getElementById('pg-landing'); if (!pg) return;
+    const sel = '.lp-hero h1, .lp-hero .lp-txt p, .lp-hero .lp-cta, .lp-hero .lp-links, #lp-dash, .fl-head, #lp-flow .nd, #lp-flow .ng-insp, #lp-rumus .rs-hd, #lp-rumus .rs-ph, #lp-rumus .rs-tx, .lp-mods .bx, #lp-scene .lp-w';
+    const io = floaty.io || (floaty.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('pre'); floaty.io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }));
+    pg.querySelectorAll(sel).forEach((el, k) => { if (el.dataset.fz) return; el.dataset.fz = (0.03 + (k % 5) * 0.025).toFixed(3); el.classList.add('eb-float', 'pre'); io.observe(el); });
+    if (floaty.on) return; floaty.on = 1; let raf = 0;
+    const run = () => { raf = 0; if (!document.body.classList.contains('landing')) return; const vh = innerHeight; pg.querySelectorAll('.eb-float').forEach(el => { const r = el.getBoundingClientRect(), c = r.top + r.height / 2 - vh / 2; el.style.transform = `translate3d(0,${(-c * +el.dataset.fz).toFixed(1)}px,0)`; }); };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true });
+    new MutationObserver(() => requestAnimationFrame(() => { floaty(); run(); })).observe(pg, { childList: true, subtree: true });
+    run();
+  }
+  function init() { logo(); parallax(); setTimeout(floaty, 600); if (!side()) return setTimeout(init, 300); document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setTimeout(side, 80))); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.ebDesign = { side };
 })();
