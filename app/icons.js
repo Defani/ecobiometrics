@@ -1,48 +1,63 @@
-// ===== Ikon bergradasi berlapis EcoBiometrics (gaya ikon aplikasi modern; desain sendiri) =====
+// ===== Ikon dan thumbnail EcoBiometrics: garis datar + palet Tableau 10, tanpa gradasi/bayangan =====
 (() => {
-  const lg = (id, a, b, x2 = 1, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
-  const rg = (id, a, b) => `<radialGradient id="${id}" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
-  const sh = id => `<filter id="${id}" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0b2a12" flood-opacity=".18"/></filter>`;
-  // setiap ikon digambar dalam kotak 100×100; dipusatkan di kanvas kartu
+  // palet kategori Tableau 10
+  const T = { blue: '#4E79A7', orange: '#F28E2B', red: '#E15759', teal: '#76B7B2', green: '#59A14F', yellow: '#EDC948', purple: '#B07AA1', pink: '#FF9DA7', brown: '#9C755F', gray: '#BAB0AC' };
+  const P10 = [T.blue, T.orange, T.red, T.teal, T.green, T.yellow, T.purple, T.pink, T.brown, T.gray];
+  // warna garis yang lebih pekat untuk ikon kecil (kontras di atas latar terang)
+  const INK = { blue: '#3B6390', orange: '#D9771A', red: '#C9434A', teal: '#4E9893', green: '#468A3D', yellow: '#B8952A', purple: '#94608A', brown: '#7F5E49', gray: '#6E6E73' };
+
+  // ikon garis dalam kotak 100×100 (dipusatkan pada area 22..78)
   const G = {
-    data: p => ({ bg: ['#eef8ea', '#dff1d6'], defs: lg(p + 'a', '#7ccf5d', '#2f7d32') + lg(p + 'b', '#ffffff', '#e6f4df', 0, 1) + lg(p + 'c', '#c6ef6a', '#3fa34d'),
-      body: `<rect x="22" y="10" width="62" height="74" rx="10" fill="url(#${p}a)" opacity=".55" transform="rotate(8 53 47)"/><rect x="14" y="14" width="62" height="74" rx="10" fill="url(#${p}b)" stroke="#b8deaa" stroke-width="1.5"/><rect x="14" y="14" width="62" height="16" rx="10" fill="url(#${p}a)"/><rect x="14" y="24" width="62" height="6" fill="url(#${p}a)"/><g stroke="#d4ebc9" stroke-width="1.6">${[42, 54, 66, 78].map(y => `<path d="M14 ${y}h62"/>`).join('')}<path d="M36 30v58M56 30v58"/></g><circle cx="76" cy="78" r="17" fill="url(#${p}c)"/><path d="M68 84c2-10 9-15 17-15-1 9-7 15-17 15z" fill="#fff"/><path d="M68 85l9-8" stroke="#2f7d32" stroke-width="1.6"/>` }),
-    analisis: p => ({ bg: ['#eaf6ee', '#e3f0f8'], defs: rg(p + 'a', '#9be26f', '#2e7d32') + lg(p + 'b', '#a8714a', '#6d4325', 1, 0) + lg(p + 'c', '#ffb74d', '#f4511e', 0, 1),
-      body: `<rect x="43" y="52" width="10" height="36" rx="4" fill="url(#${p}b)"/><circle cx="48" cy="38" r="30" fill="url(#${p}a)"/><circle cx="36" cy="30" r="10" fill="#fff" opacity=".22"/><rect x="62" y="56" width="34" height="34" rx="9" fill="#fff" filter="url(#${p}s)"/><rect x="68" y="74" width="5" height="10" rx="1.5" fill="url(#${p}c)"/><rect x="76.5" y="66" width="5" height="18" rx="1.5" fill="url(#${p}c)"/><rect x="85" y="70" width="5" height="14" rx="1.5" fill="url(#${p}c)"/>` }),
-    eksplorasi: p => ({ bg: ['#fff5e6', '#e6f4ef'], defs: lg(p + 'a', '#4dd0b5', '#1e7b74', 0, 1) + lg(p + 'b', '#9be26f', '#3f8f3a', 0, 1) + rg(p + 'c', '#ffe082', '#ff9800'),
-      body: `<circle cx="74" cy="26" r="13" fill="url(#${p}c)"/><path d="M6 88L38 34l22 30 12-14 22 38z" fill="url(#${p}a)"/><path d="M38 34l9 15-9-3-7 7z" fill="#fff" opacity=".85"/><path d="M30 88l26-34 34 34z" fill="url(#${p}b)" opacity=".92"/><path d="M14 74q20-8 36 2t36-4" stroke="#fff" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round" fill="none" opacity=".9"/>` }),
-    statistik: p => ({ bg: ['#f1effd', '#ece8fb'], defs: lg(p + 'a', '#a78bfa', '#5b3fd1') + lg(p + 'b', '#ffffff', '#ece6ff', 0, 1),
-      body: `<rect x="10" y="10" width="80" height="80" rx="20" fill="url(#${p}a)"/><rect x="10" y="10" width="80" height="40" rx="20" fill="#fff" opacity=".1"/><path d="M18 74q14-1 20-24t12-24 12 24 20 24" stroke="url(#${p}b)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 26v48" stroke="#fff" stroke-width="2" stroke-dasharray="2 4" opacity=".8"/><path d="M18 80h64" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>` }),
-    komunitas: p => ({ bg: ['#e8f7f4', '#eef4fd'], defs: lg(p + 'a', '#4dd0e1', '#1e88a8') + lg(p + 'b', '#9be26f', '#2e8b57') + lg(p + 'c', '#8ab4ff', '#4f5fd9'),
-      body: `<circle cx="38" cy="40" r="26" fill="url(#${p}a)" opacity=".9"/><circle cx="62" cy="40" r="26" fill="url(#${p}c)" opacity=".8"/><circle cx="50" cy="62" r="26" fill="url(#${p}b)" opacity=".8"/><circle cx="50" cy="48" r="7" fill="#fff"/>` }),
-    peta: p => ({ bg: ['#e7f3fb', '#ecf7e6'], defs: lg(p + 'a', '#7cc8f2', '#2f86c6', 0, 1) + lg(p + 'b', '#9be26f', '#3f8f3a', 0, 1) + lg(p + 'c', '#ff8a65', '#e53935', 0, 1),
-      body: `<path d="M8 26l28-10v66L8 92z" fill="url(#${p}a)"/><path d="M36 16l28 10v66L36 82z" fill="url(#${p}b)"/><path d="M64 26l28-10v66L64 92z" fill="url(#${p}a)" opacity=".85"/><path d="M14 60q14-8 26 0t26 0 22-6" stroke="#fff" stroke-width="2.4" fill="none" opacity=".75"/><path d="M60 8c-11 0-19 8-19 18 0 14 19 32 19 32s19-18 19-32c0-10-8-18-19-18z" fill="url(#${p}c)" filter="url(#${p}s)"/><circle cx="60" cy="26" r="7" fill="#fff"/>` }),
-    editor: p => ({ bg: ['#fff1e8', '#f3f0fb'], defs: lg(p + 'a', '#ffffff', '#f1ece6', 0, 1) + lg(p + 'b', '#ffb74d', '#f4511e') + lg(p + 'c', '#a78bfa', '#5b3fd1') + lg(p + 'd', '#7ccf5d', '#2f7d32'),
-      body: `<rect x="10" y="14" width="66" height="66" rx="12" fill="url(#${p}a)" stroke="#e8ddd2" stroke-width="1.5"/><rect x="20" y="52" width="10" height="18" rx="2.5" fill="url(#${p}d)"/><rect x="34" y="38" width="10" height="32" rx="2.5" fill="url(#${p}b)"/><rect x="48" y="46" width="10" height="24" rx="2.5" fill="url(#${p}c)"/><g transform="rotate(40 74 60)"><rect x="68" y="22" width="12" height="54" rx="6" fill="url(#${p}c)" filter="url(#${p}s)"/><path d="M68 76h12l-6 12z" fill="#ffd7a8"/><path d="M72 84h4l-2 4z" fill="#3b2a1a"/></g>` }),
-    belajar: p => ({ bg: ['#ecf7e8', '#fff6e3'], defs: lg(p + 'a', '#7ccf5d', '#2f7d32') + lg(p + 'b', '#4dd0b5', '#1e7b74') + lg(p + 'c', '#ffffff', '#eef6ea', 0, 1),
-      body: `<path d="M50 24q-20-10-40-6v62q20-4 40 6z" fill="url(#${p}a)"/><path d="M50 24q20-10 40-6v62q-20-4-40 6z" fill="url(#${p}b)"/><path d="M50 30q-16-8-34-5v50q18-3 34 5z" fill="url(#${p}c)"/><path d="M50 30q16-8 34-5v50q-18-3-34 5z" fill="url(#${p}c)"/><g stroke="#cfe6c0" stroke-width="2.2" stroke-linecap="round"><path d="M22 40q12-2 22 2M22 50q12-2 22 2M22 60q12-2 22 2"/></g><path d="M60 62c4-14 14-20 24-20-2 13-11 20-24 20z" fill="url(#${p}a)"/><path d="M60 63l14-12" stroke="#fff" stroke-width="1.6"/>` }),
-    veg: p => ({ bg: ['#eef8ea', '#e2f2d9'], defs: rg(p + 'a', '#9be26f', '#2e7d32') + lg(p + 'b', '#a8714a', '#6d4325', 1, 0),
-      body: `${[[22, 46, 20, 40], [54, 58, 14, 30], [78, 68, 9, 20], [94, 76, 5, 12]].map(([x, y, r, h]) => `<rect x="${x - 2.5}" y="${y}" width="5" height="${92 - y}" rx="2" fill="url(#${p}b)"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${p}a)"/>`).join('')}<path d="M2 18h40M2 14v8M42 14v8" stroke="#2f7d32" stroke-width="1.6" fill="none"/><text x="10" y="11" font-family="system-ui,sans-serif" font-size="7" fill="#2f7d32">x−  x+</text>` }),
-    mang: p => ({ bg: ['#e6f5f7', '#e9f6ee'], defs: rg(p + 'a', '#7ee0b0', '#1e7b5a') + lg(p + 'b', '#6fc3e0', '#2f86c6', 0, 1),
-      body: `<path d="M0 70q12-6 25 0t25 0 25 0 25 0v26H0z" fill="url(#${p}b)" opacity=".8"/><g stroke="#7a5230" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M34 44v16M34 50q-10 4-14 18M34 50q10 4 14 18M34 56q-5 4-7 12M34 56q5 4 7 12"/><path d="M70 38v22M70 46q-12 5-16 22M70 46q12 5 16 22M70 52q-6 5-8 16M70 52q6 5 8 16"/></g><ellipse cx="34" cy="38" rx="18" ry="12" fill="url(#${p}a)"/><ellipse cx="70" cy="32" rx="22" ry="14" fill="url(#${p}a)"/>` }),
-    blank: p => ({ bg: ['#f2f4f1', '#e9eee8'], defs: lg(p + 'a', '#ffffff', '#eef2ec', 0, 1) + lg(p + 'b', '#7ccf5d', '#2f7d32'),
-      body: `<rect x="16" y="10" width="60" height="78" rx="10" fill="url(#${p}a)" stroke="#d2dbcf" stroke-width="1.5"/><g stroke="#e2e8df" stroke-width="1.6">${[30, 44, 58, 72].map(y => `<path d="M16 ${y}h60"/>`).join('')}<path d="M36 10v78M56 10v78"/></g><circle cx="74" cy="76" r="17" fill="url(#${p}b)" filter="url(#${p}s)"/><path d="M74 68v16M66 76h16" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>` }),
-    demo: p => ({ bg: ['#eef8ea', '#fff4e3'], defs: lg(p + 'a', '#7ccf5d', '#2f7d32') + lg(p + 'b', '#ffb74d', '#f4511e', 0, 1) + lg(p + 'c', '#ffffff', '#eef6ea', 0, 1),
-      body: `<rect x="8" y="16" width="56" height="72" rx="10" fill="url(#${p}a)"/><rect x="14" y="22" width="44" height="60" rx="6" fill="url(#${p}c)"/><g fill="#cfe6c0"><rect x="20" y="30" width="32" height="5" rx="2"/><rect x="20" y="40" width="24" height="4" rx="2"/><rect x="20" y="48" width="28" height="4" rx="2"/><rect x="20" y="56" width="18" height="4" rx="2"/></g><rect x="58" y="40" width="36" height="50" rx="10" fill="#fff" filter="url(#${p}s)"/><rect x="64" y="70" width="6" height="14" rx="2" fill="url(#${p}b)"/><rect x="73" y="58" width="6" height="26" rx="2" fill="url(#${p}b)"/><rect x="82" y="64" width="6" height="20" rx="2" fill="url(#${p}b)"/>` }),
+    menu: ['gray', '<rect x="25" y="25" width="21" height="21" rx="5"/><rect x="54" y="25" width="21" height="21" rx="5"/><rect x="25" y="54" width="21" height="21" rx="5"/><rect x="54" y="54" width="21" height="21" rx="5"/>'],
+    data: ['blue', '<rect x="23" y="26" width="54" height="48" rx="6"/><path d="M23 40h54M23 57h54M41 26v48M59 26v48"/>'],
+    analisis: ['green', '<path d="M26 74V50M42 74V34M58 74V44M74 74V26"/><path d="M22 74h56"/>'],
+    eksplorasi: ['teal', '<path d="M24 74h52M24 74V26"/><circle cx="36" cy="60" r="3.5"/><circle cx="48" cy="52" r="3.5"/><circle cx="58" cy="44" r="3.5"/><circle cx="68" cy="34" r="3.5"/><path d="M32 66L72 30" stroke-dasharray="4 5"/>'],
+    statistik: ['purple', '<path d="M22 72h56"/><path d="M24 72c10 0 14-40 26-40s16 40 26 40"/><path d="M50 32v40" stroke-dasharray="4 5"/>'],
+    komunitas: ['orange', '<path d="M28 74V58h16v16M36 58V44h24M52 74V64h20v10M62 64V44M48 44V28"/>'],
+    peta: ['red', '<path d="M50 76s-20-18-20-34a20 20 0 0 1 40 0c0 16-20 34-20 34z"/><circle cx="50" cy="42" r="7"/>'],
+    editor: ['yellow', '<path d="M24 74h52"/><path d="M28 64l12-14 10 8 16-22"/><path d="M62 30l10 2-2 10"/>'],
+    belajar: ['brown', '<path d="M50 34c-8-6-18-8-26-6v42c8-2 18 0 26 6 8-6 18-8 26-6V28c-8-2-18 0-26 6z"/><path d="M50 34v42"/>'],
+    notebook: ['gray', '<rect x="22" y="28" width="56" height="44" rx="6"/><path d="M32 44l8 6-8 6M46 58h14"/>'],
+    panduan: ['gray', '<circle cx="50" cy="50" r="26"/><path d="M42 44a8 8 0 1 1 11 7.4c-2 .9-3 2.4-3 4.6v1"/><circle cx="50" cy="65" r="1.5"/>'],
+    veg: ['green', '<rect x="24" y="24" width="52" height="52" rx="3"/><rect x="24" y="24" width="26" height="26" rx="2"/><rect x="24" y="24" width="13" height="13" rx="1.5"/><circle cx="62" cy="62" r="4"/><circle cx="58" cy="38" r="3"/><circle cx="38" cy="64" r="3"/>'],
+    mang: ['teal', '<path d="M22 66q7-5 14 0t14 0 14 0 14 0"/><path d="M50 30v24M50 40q-10 4-12 20M50 40q10 4 12 20"/><path d="M42 30a8 6 0 0 1 16 0"/>'],
+    blank: ['gray', '<rect x="28" y="22" width="44" height="56" rx="5"/><path d="M50 40v20M40 50h20"/>'],
+    demo: ['orange', '<rect x="22" y="26" width="56" height="48" rx="6"/><path d="M30 64V54M40 64V46M50 64V50"/><path d="M58 40l14 8-14 8z"/>'],
   };
-  let n = 0;
-  // svg kartu: latar gradasi lembut + ikon 100×100 di tengah; w×h = kanvas
-  function card(id, w = 240, h = 120, size = 82) {
-    const f = G[id]; if (!f) return '';
-    const p = 'ebi' + id + (n++) + '_'; const d = f(p);
-    const x = (w - size) / 2, y = (h - size) / 2, k = size / 100;
-    return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs>${lg(p + 'bg', d.bg[0], d.bg[1])}${sh(p + 's')}${d.defs}</defs><rect width="${w}" height="${h}" fill="url(#${p}bg)"/><circle cx="${w * .86}" cy="${h * .1}" r="${h * .42}" fill="#fff" opacity=".45"/><circle cx="${w * .1}" cy="${h * .95}" r="${h * .3}" fill="#fff" opacity=".35"/><g transform="translate(${x} ${y}) scale(${k})" filter="url(#${p}s)">${d.body}</g></svg>`;
-  }
-  // ikon saja (tanpa latar), untuk tombol dan langkah
+
+  // ---------- thumbnail: pratinjau grafik nyata, latar netral, garis bantu tipis ----------
+  const grid = (w, h) => `<g stroke="var(--th-grid,#e6e8eb)" stroke-width="1">${[.3, .5, .7].map(f => `<path d="M16 ${h * f}H${w - 16}"/>`).join('')}</g>`;
+  const TH = {
+    data: (w, h) => { const cw = (w - 40) / 4; return `<rect x="20" y="16" width="${w - 40}" height="${h - 32}" rx="6" fill="var(--th-card,#fff)" stroke="var(--th-line,#dfe2e6)"/><rect x="20" y="16" width="${w - 40}" height="16" rx="6" fill="var(--th-head,#f1f3f5)"/>${[0, 1, 2, 3, 4].map(r => `<path d="M20 ${32 + r * 14}H${w - 20}" stroke="var(--th-line,#e6e8eb)"/>${[0, 1, 2].map(c => `<rect x="${28 + c * cw}" y="${37 + r * 14}" width="${cw * (.45 + ((r + c) % 3) * .15)}" height="4" rx="2" fill="${c === 0 ? P10[r % 5] : 'var(--th-ink2,#c4c9cf)'}"/>`).join('')}`).join('')}`; },
+    analisis: (w, h) => { const v = [.92, .68, .5, .38, .26]; return `${v.map((f, i) => `<rect x="70" y="${18 + i * 18}" width="${(w - 96) * f}" height="11" rx="2" fill="${P10[i]}"/><rect x="20" y="${21 + i * 18}" width="${40 - i * 3}" height="5" rx="2.5" fill="var(--th-ink2,#c4c9cf)"/>`).join('')}<path d="M70 14V${h - 12}" stroke="var(--th-ink,#8a9099)"/>`; },
+    eksplorasi: (w, h) => { const pts = [[.12, .78], [.2, .66], [.28, .7], [.36, .56], [.44, .5], [.52, .52], [.6, .4], [.68, .36], [.76, .3], [.84, .22]]; return `${grid(w, h)}<path d="M20 ${h - 14}H${w - 16}M20 ${h - 14}V12" stroke="var(--th-ink,#8a9099)"/>${pts.map(([x, y], i) => `<circle cx="${x * w}" cy="${y * h}" r="4" fill="${T.teal}" fill-opacity=".85"/><circle cx="${x * w + 8}" cy="${(y + .12) * h}" r="4" fill="${T.orange}" fill-opacity=".8"/>`).join('')}<path d="M${.1 * w} ${.82 * h}L${.88 * w} ${.2 * h}" stroke="var(--th-ink,#5f6670)" stroke-dasharray="5 4"/>`; },
+    statistik: (w, h) => `${grid(w, h)}${[[.28, .3, .62, .46, T.blue], [.5, .22, .5, .36, T.orange], [.72, .42, .74, .58, T.red]].map(([x, a, b, m, c]) => `<path d="M${x * w} ${(a - .12) * h}V${a * h}M${x * w} ${b * h}V${(b + .12) * h}" stroke="var(--th-ink,#5f6670)"/><rect x="${x * w - 18}" y="${a * h}" width="36" height="${(b - a) * h}" rx="3" fill="${c}" fill-opacity=".85"/><path d="M${x * w - 18} ${m * h}h36" stroke="#fff" stroke-width="2"/>`).join('')}<path d="M20 ${h - 14}H${w - 16}" stroke="var(--th-ink,#8a9099)"/>`,
+    komunitas: (w, h) => { const n = 6, cs = 9; let cells = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const v = i === j ? 1 : Math.abs(Math.sin(i * 3 + j * 5)) * .8; cells += `<rect x="${w - 30 - n * cs + j * cs}" y="${20 + i * cs}" width="${cs - 1}" height="${cs - 1}" fill="${T.blue}" fill-opacity="${.12 + v * .8}"/>`; } return `<g stroke="var(--th-ink,#5f6670)" fill="none" stroke-width="1.4"><path d="M24 ${h - 18}V70H44V${h - 18}M34 70V48H70M60 ${h - 18}V82H80V${h - 18}M70 82V48M52 48V28"/></g>${cells}`; },
+    peta: (w, h) => `<rect x="14" y="12" width="${w - 28}" height="${h - 24}" rx="6" fill="var(--th-map,#eef1ea)"/><path d="M14 ${h * .62}q${w * .25} -18 ${w * .5} -4t${w * .5 - 28} -10" stroke="#a9cbe0" stroke-width="5" fill="none"/><g stroke="var(--th-cn,#d7ddcf)" fill="none"><path d="M30 34q40 10 70 -2t90 8"/><path d="M24 52q60 8 100 -4t90 6"/></g>${[[.2, .4, 0], [.32, .58, 1], [.46, .32, 4], [.58, .55, 1], [.7, .38, 0], [.42, .78, 2], [.8, .7, 4]].map(([x, y, c]) => `<circle cx="${x * w}" cy="${y * h}" r="5.5" fill="${P10[c]}" stroke="#fff" stroke-width="1.6"/>`).join('')}`,
+    editor: (w, h) => `${grid(w, h)}<path d="M20 ${h - 14}H${w - 16}M20 ${h - 14}V12" stroke="var(--th-ink,#8a9099)"/><path d="M24 ${h * .72}L${w * .3} ${h * .55} ${w * .45} ${h * .62} ${w * .6} ${h * .38} ${w * .75} ${h * .42} ${w - 24} ${h * .22}" stroke="${T.blue}" stroke-width="2.5" fill="none"/><path d="M24 ${h * .8}L${w * .3} ${h * .74} ${w * .45} ${h * .7} ${w * .6} ${h * .6} ${w * .75} ${h * .64} ${w - 24} ${h * .5}" stroke="${T.orange}" stroke-width="2.5" fill="none"/><rect x="${w * .56}" y="${h * .14}" width="62" height="18" rx="4" fill="var(--th-card,#fff)" stroke="var(--th-line,#dfe2e6)"/><text x="${w * .56 + 31}" y="${h * .14 + 12.5}" text-anchor="middle" font-size="9" font-family="var(--f),sans-serif" fill="var(--th-ink,#3a3f45)">H′ = 2,77</text>`,
+    belajar: (w, h) => `<text x="${w / 2}" y="${h * .46}" text-anchor="middle" font-size="19" font-family="Georgia,serif" font-style="italic" fill="var(--th-ink,#3a3f45)">H′ = −Σ pᵢ ln pᵢ</text>${[.42, .26, .16, .1, .06].map((f, i) => `<rect x="${w / 2 - 70 + i * 30}" y="${h * .82 - f * 60}" width="22" height="${f * 60}" rx="2" fill="${P10[i]}"/>`).join('')}`,
+    veg: (w, h) => { const s = h - 30, x0 = w / 2 - s / 2, y0 = 15; return `<rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="none" stroke="var(--th-ink,#5f6670)" stroke-width="1.4"/><rect x="${x0}" y="${y0}" width="${s / 2}" height="${s / 2}" fill="none" stroke="var(--th-ink,#5f6670)" stroke-dasharray="3 3"/><rect x="${x0}" y="${y0}" width="${s / 4}" height="${s / 4}" fill="none" stroke="var(--th-ink,#5f6670)" stroke-dasharray="2 2"/>${[[.7, .3, 0, 7], [.62, .72, 1, 5], [.3, .76, 4, 4], [.86, .62, 0, 6], [.45, .58, 3, 3], [.82, .86, 1, 4]].map(([a, b, c, r]) => `<circle cx="${x0 + a * s}" cy="${y0 + b * s}" r="${r}" fill="${P10[c]}" fill-opacity=".9"/>`).join('')}`; },
+    mang: (w, h) => `${[[T.teal, .2], [T.green, .4], [T.yellow, .6], [T.brown, .8]].map(([c, f], i) => `<rect x="${16 + (w - 32) * i / 4}" y="16" width="${(w - 32) / 4 - 3}" height="${h - 32}" rx="4" fill="${c}" fill-opacity=".22"/><rect x="${16 + (w - 32) * i / 4}" y="${h - 16 - (h - 32) * f}" width="${(w - 32) / 4 - 3}" height="${(h - 32) * f}" rx="4" fill="${c}" fill-opacity=".85"/>`).join('')}`,
+    blank: (w, h) => `<rect x="${w / 2 - 44}" y="14" width="88" height="${h - 28}" rx="6" fill="var(--th-card,#fff)" stroke="var(--th-line,#dfe2e6)"/>${[0, 1, 2, 3].map(r => `<path d="M${w / 2 - 44} ${32 + r * 16}h88" stroke="var(--th-line,#eceef1)"/>`).join('')}<path d="M${w / 2 - 14} 14v${h - 28}M${w / 2 + 16} 14v${h - 28}" stroke="var(--th-line,#eceef1)"/>`,
+    demo: (w, h) => `${[0, 1, 2].map(i => `<rect x="${20 + i * ((w - 40) / 3)}" y="14" width="${(w - 40) / 3 - 6}" height="24" rx="4" fill="var(--th-card,#fff)" stroke="var(--th-line,#dfe2e6)"/><rect x="${26 + i * ((w - 40) / 3)}" y="22" width="22" height="8" rx="2" fill="${P10[i]}"/>`).join('')}<rect x="20" y="44" width="${(w - 40) * .6}" height="${h - 58}" rx="4" fill="var(--th-card,#fff)" stroke="var(--th-line,#dfe2e6)"/>${[.8, .6, .45, .3].map((f, i) => `<rect x="${28 + i * 22}" y="${h - 20 - f * (h - 72)}" width="14" height="${f * (h - 72)}" fill="${P10[i]}"/>`).join('')}<rect x="${20 + (w - 40) * .6 + 6}" y="44" width="${(w - 40) * .4 - 6}" height="${h - 58}" rx="4" fill="var(--th-map,#eef1ea)"/>`,
+  };
+  TH.menu = TH.demo; TH.notebook = TH.data;
+
+  // ikon: kotak berwarna lembut + garis berwarna pekat
   function glyph(id, size = 28) {
-    const f = G[id]; if (!f) return '';
-    const p = 'ebg' + id + (n++) + '_'; const d = f(p);
-    return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><defs>${sh(p + 's')}${d.defs}</defs>${d.body}</svg>`;
+    const g = G[id]; if (!g) return '';
+    const c = T[g[0]], ink = INK[g[0]];
+    return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true" class="ebi-g"><rect x="2" y="2" width="96" height="96" rx="24" fill="${c}" fill-opacity=".16"/><g fill="none" stroke="${ink}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">${g[1]}</g></svg>`;
   }
-  window.ebIcons = { card, glyph, has: id => !!G[id] };
+  // ikon garis tanpa kotak (untuk sidebar)
+  function line(id, size = 22) {
+    const g = G[id]; if (!g) return '';
+    return `<svg viewBox="16 16 68 68" width="${size}" height="${size}" aria-hidden="true" class="ebi-l"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">${g[1]}</g></svg>`;
+  }
+  // thumbnail kartu: pratinjau grafik
+  function card(id, w = 240, h = 120) {
+    const f = TH[id]; if (!f) return glyph(id, Math.min(w, h) * .6);
+    return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" preserveAspectRatio="xMidYMid meet" class="ebi-c">${f(w, h)}</svg>`;
+  }
+  window.ebIcons = { card, glyph, line, has: id => !!G[id], color: id => G[id] ? T[G[id][0]] : T.gray, palette: P10, T };
 })();

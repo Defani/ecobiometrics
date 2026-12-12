@@ -188,7 +188,7 @@
     if (fig) fig.remove();
     const hg = hero.querySelector('.lp-hg'); if (hg) { hg.classList.remove('lp-center'); hg.classList.add('lp-left'); }
     const cta = hero.querySelector('.lp-cta'); if (cta && !cta.dataset.flx) { cta.dataset.flx = 1; const bs = document.getElementById('bStart'); if (bs) bs.innerHTML = `<span class="ms">add</span><span>${tt('Proyek baru', 'New project')}</span>`; }
-    const kick = hero.querySelector('.lp-kick'); if (kick) kick.hidden = true;
+    const kick = hero.querySelector('.lp-kick'); if (kick) kick.hidden = true; hero.querySelectorAll('.lp-links a[href="panduan.html"], .lp-links a[href="ebook.html"]').forEach(x => x.hidden = true);
     const h1 = hero.querySelector('h1'); if (h1) h1.textContent = tt('Analisis vegetasi, rapi dan siap terbit.', 'Vegetation analysis, clean and ready to publish.');
     // bagian promosi panjang di bawah disembunyikan; keterangan 'Tentang' dipersingkat
     document.querySelectorAll('#pg-landing .lp-sec.lp-alt').forEach(x => x.hidden = true);
@@ -257,7 +257,8 @@
     ['belajar', tt('Rujukan', 'Reference'), tt('Katalog metode', 'Method catalogue'), tt('Rumus, contoh, dan cara membaca.', 'Formulas, examples and how to read them.'), ''],
   ];
   function bento() {
-    return `<div class="bx-grid">${MODS().map(([id, k, h, p, sz]) => `<button class="bx ${sz}" data-go="${id}"><span class="bx-ic">${window.ebIcons ? ebIcons.glyph(id, sz === 'xl' ? 88 : 56) : ''}</span><span class="bx-go"><span class="ms">arrow_outward</span></span><span class="bx-t"><small>${k}</small><b>${h}</b><span>${p}</span></span></button>`).join('')}</div>`;
+    const ic = window.ebIcons;
+    return `<div class="bx-grid g2">${MODS().map(([id, k, h, p, sz]) => `<button class="bx ${sz}" data-go="${id}"><span class="bx-th">${ic ? ic.card(id, sz === 'xl' ? 480 : sz === 'wide' ? 420 : 240, sz === 'xl' ? 260 : 120) : ''}</span><span class="bx-t"><span class="bx-hd">${ic ? ic.glyph(id, 26) : ''}<small>${k}</small></span><b>${h}</b><span>${p}</span></span></button>`).join('')}</div>`;
   }
   function patchTiles() {
     if (typeof modTiles !== 'function' || modTiles.__eb) return;

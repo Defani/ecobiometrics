@@ -275,3 +275,10 @@ header.top #ebProjChip .ms,header.top #bProj .ms{color:#1d1d1f!important}
 #lp-3d.on{opacity:1}#lp-3d canvas{display:block;width:100%!important;height:100%!important}
 .lp-left .lp-txt{max-width:520px}
 @media (max-width:900px){#lp-3d{position:relative;width:100%;height:300px;right:auto;margin-top:8px}}
+/* tanpa menu duplikat: di aplikasi navigasi hanya lewat sidebar; di beranda bilah atas hanya tautan yang tidak ada di tempat lain */
+body:not(.landing) header.top .hn{display:none!important}
+header.top .hb[data-go="landing"]{display:none!important}
+body.landing header.top .hn[data-go]{display:none!important}
+body.landing header.top #ebNew{display:none!important}
+body.landing header.top .hsep{display:none!important}
+.lp-links a[hidden]{display:none!important}
