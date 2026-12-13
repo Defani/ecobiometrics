@@ -9,7 +9,7 @@
   }, window.EB_CONFIG || {});
   const DRIVE = 'https://www.googleapis.com/auth/drive.file';
   const KEY = 'eb-gtok';
-  let sb = null, session = null, ready = null, prov = { google: false, github: false };
+  let sb = null, session = null, ready = null, prov = { google: false, github: false, email: false, auto: false }, recovery = false;
   const subs = new Set();
   const emit = () => subs.forEach(f => { try { f(session); } catch (e) { console.warn(e); } });
   const redirect = () => location.origin + location.pathname + location.search;
@@ -22,10 +22,10 @@
     if (ready) return ready;
     if (!CFG.supabaseUrl || !CFG.supabaseKey) return (ready = Promise.resolve(null));
     // hanya penyedia yang benar-benar aktif di Supabase yang dipakai
-    const pv = fetch(CFG.supabaseUrl + '/auth/v1/settings', { headers: { apikey: CFG.supabaseKey } }).then(r => r.json()).then(d => { prov = { google: !!d.external?.google, github: !!d.external?.github }; }).catch(() => { });
+    const pv = fetch(CFG.supabaseUrl + '/auth/v1/settings', { headers: { apikey: CFG.supabaseKey } }).then(r => r.json()).then(d => { prov = { google: !!d.external?.google, github: !!d.external?.github, email: !!d.external?.email && !d.disable_signup_email, auto: !!d.mailer_autoconfirm }; }).catch(() => { });
     ready = pv.then(() => import('https://esm.sh/@supabase/supabase-js@2')).then(({ createClient }) => {
       sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' } });
-      sb.auth.onAuthStateChange((ev, s) => { session = s; if (s) keepTok(s); if (ev === 'SIGNED_OUT') { try { sessionStorage.removeItem(KEY); } catch (e) { } } emit(); });
+      sb.auth.onAuthStateChange((ev, s) => { session = s; if (ev === 'PASSWORD_RECOVERY') recovery = true; if (s) keepTok(s); if (ev === 'SIGNED_OUT') { try { sessionStorage.removeItem(KEY); } catch (e) { } } emit(); });
       return sb.auth.getSession().then(({ data }) => { session = data.session; if (session) keepTok(session); emit(); return sb; });
     }).catch(e => { console.warn('Supabase gagal dimuat', e); return null; });
     return ready;
@@ -47,6 +47,15 @@
     if (session && !(user()?.providers || []).includes('google') && c.auth.linkIdentity) { const { error } = await c.auth.linkIdentity({ provider: 'google', options: opt }); if (!error) return; console.warn(error); }
     const { error } = await c.auth.signInWithOAuth({ provider: 'google', options: opt }); if (error) throw error;
   }
+  // ---------- akun email + kata sandi ----------
+  async function emailUp(email, password, name) {
+    const c = await init(); if (!c) throw new Error('noconfig');
+    const { data, error } = await c.auth.signUp({ email, password, options: { emailRedirectTo: redirect(), data: { full_name: name || '' } } });
+    if (error) throw error; return { confirm: !data.session };
+  }
+  async function emailIn(email, password) { const c = await init(); if (!c) throw new Error('noconfig'); const { error } = await c.auth.signInWithPassword({ email, password }); if (error) throw error; }
+  async function resetPw(email) { const c = await init(); if (!c) throw new Error('noconfig'); const { error } = await c.auth.resetPasswordForEmail(email, { redirectTo: redirect() }); if (error) throw error; }
+  async function newPw(password) { const c = await init(); const { error } = await c.auth.updateUser({ password }); if (error) throw error; recovery = false; emit(); }
   async function signOut() { const c = await init(); try { sessionStorage.removeItem(KEY); } catch (e) { } if (c) await c.auth.signOut(); session = null; emit(); }
 
 
@@ -56,21 +65,58 @@
   const bypass = () => LOCAL && /[?&]nologin\b/.test(location.search);
   const hasStored = () => { try { return Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)); } catch (e) { return false; } };
   const GHI = '<svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.7 7.7 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 16 8c0-4.4-3.6-8-8-8z"/></svg>';
-  let gate = null;
+  let gate = null, MODE = 'in';
+  const errTx = m => {
+    m = String(m || '');
+    if (/Invalid login credentials/i.test(m)) return tt('Email atau kata sandi salah.', 'Wrong email or password.');
+    if (/Email not confirmed/i.test(m)) return tt('Email belum dikonfirmasi. Buka tautan di email Anda.', 'Email not confirmed. Open the link in your inbox.');
+    if (/already registered|already been registered/i.test(m)) return tt('Email ini sudah terdaftar. Silakan masuk.', 'This email is already registered. Please sign in.');
+    if (/Password should be at least/i.test(m)) return tt('Kata sandi minimal 6 karakter.', 'Password must be at least 6 characters.');
+    if (/rate limit|too many/i.test(m)) return tt('Terlalu banyak percobaan. Coba lagi beberapa menit lagi.', 'Too many attempts. Try again in a few minutes.');
+    return m;
+  };
   function drawGate() {
-    if (!gate) { gate = document.createElement('div'); gate.id = 'ebGate'; document.body.appendChild(gate); gate.addEventListener('click', async e => { const b = e.target.closest('[data-gin]'); if (!b) return; b.disabled = true; try { await signIn(b.dataset.gin); } catch (er) { b.disabled = false; const m = gate.querySelector('.ge'); if (m) m.textContent = tt('Gagal masuk: ', 'Sign-in failed: ') + (er.message || er); } }); }
-    gate.innerHTML = `<div class="gb" role="dialog" aria-label="${tt('Masuk', 'Sign in')}"><div class="gl"><img src="logo.svg" alt="">EcoBiometrics</div><h1>${tt('Masuk untuk melanjutkan', 'Sign in to continue')}</h1><p>${tt('Gunakan akun Google atau GitHub. Proyek Anda tersimpan di perangkat ini dan, bila memakai Google, di Google Drive Anda sendiri.', 'Use your Google or GitHub account. Your projects are kept on this device and, with Google, in your own Google Drive.')}</p><button class="ebs-g" data-gin="google"><span class="ms">account_circle</span><span>${tt('Masuk dengan Google', 'Sign in with Google')}</span></button><button class="ebs-g" data-gin="github">${GHI}<span>${tt('Masuk dengan GitHub', 'Sign in with GitHub')}</span></button><div class="ge"></div><small>${tt('EcoBiometrics hanya dapat melihat berkas Drive yang dibuatnya sendiri.', 'EcoBiometrics can only see Drive files it created.')}</small></div>`;
+    if (!gate) {
+      gate = document.createElement('div'); gate.id = 'ebGate'; document.body.appendChild(gate);
+      gate.addEventListener('click', async e => {
+        const m = e.target.closest('[data-mode]'); if (m) { e.preventDefault(); MODE = m.dataset.mode; return drawGate(); }
+        const b = e.target.closest('[data-gin]'); if (!b) return;
+        b.disabled = true; try { await signIn(b.dataset.gin); } catch (er) { b.disabled = false; msg(errTx(er.message), 1); }
+      });
+      gate.addEventListener('submit', async e => {
+        e.preventDefault(); const f = e.target, v = k => (f.elements[k]?.value || '').trim(), btn = f.querySelector('button[type=submit]'); btn.disabled = true; msg('');
+        try {
+          if (MODE === 'in') await emailIn(v('email'), f.elements.pw.value);
+          else if (MODE === 'up') { if (f.elements.pw.value !== f.elements.pw2.value) throw new Error(tt('Kata sandi tidak sama.', 'Passwords do not match.')); const r = await emailUp(v('email'), f.elements.pw.value, v('name')); if (r.confirm) { MODE = 'in'; drawGate(); msg(tt('Akun dibuat. Buka tautan konfirmasi di email Anda, lalu masuk.', 'Account created. Open the confirmation link in your email, then sign in.')); return; } }
+          else if (MODE === 'reset') { await resetPw(v('email')); msg(tt('Tautan untuk mengatur ulang kata sandi sudah dikirim ke email Anda.', 'A password reset link has been sent to your email.')); }
+          else if (MODE === 'new') { if (f.elements.pw.value !== f.elements.pw2.value) throw new Error(tt('Kata sandi tidak sama.', 'Passwords do not match.')); await newPw(f.elements.pw.value); }
+        } catch (er) { msg(errTx(er.message), 1); }
+        btn.disabled = false;
+      });
+    }
+    const M = recovery ? 'new' : MODE;
+    const H = { in: tt('Masuk ke EcoBiometrics', 'Sign in to EcoBiometrics'), up: tt('Buat akun', 'Create an account'), reset: tt('Lupa kata sandi', 'Forgot password'), new: tt('Atur kata sandi baru', 'Set a new password') }[M];
+    const P = { in: tt('Masuk untuk membuka dan menyimpan proyek Anda.', 'Sign in to open and save your projects.'), up: tt('Gratis. Proyek Anda tersimpan di akun dan bisa dibuka dari perangkat mana pun.', 'Free. Your projects are kept in your account and open from any device.'), reset: tt('Masukkan email akun Anda. Kami kirim tautan untuk mengatur ulang kata sandi.', 'Enter your account email. We will send a link to reset your password.'), new: tt('Masukkan kata sandi baru untuk akun Anda.', 'Enter a new password for your account.') }[M];
+    const fld = (n, l, ty, ac, extra = '') => `<label class="gf"><span>${l}</span><input class="in" name="${n}" type="${ty}" autocomplete="${ac}" required ${extra}></label>`;
+    const form = !prov.email ? '' : `<form class="gform" novalidate>${M === 'up' ? fld('name', tt('Nama', 'Name'), 'text', 'name', 'maxlength="80"') : ''}${M !== 'new' ? fld('email', 'Email', 'email', 'email') : ''}${M !== 'reset' ? fld('pw', tt('Kata sandi', 'Password'), 'password', M === 'in' ? 'current-password' : 'new-password', 'minlength="6"') : ''}${M === 'up' || M === 'new' ? fld('pw2', tt('Ulangi kata sandi', 'Repeat password'), 'password', 'new-password', 'minlength="6"') : ''}
+      ${M === 'in' ? `<a href="#" class="glink gfp" data-mode="reset">${tt('Lupa kata sandi?', 'Forgot password?')}</a>` : ''}
+      <button type="submit" class="btn p gsub">${{ in: tt('Masuk', 'Sign in'), up: tt('Buat akun', 'Create account'), reset: tt('Kirim tautan', 'Send link'), new: tt('Simpan kata sandi', 'Save password') }[M]}</button></form>`;
+    const oauth = (M === 'in' || M === 'up') && (prov.google || prov.github) ? `${prov.email ? `<div class="gor"><span>${tt('atau', 'or')}</span></div>` : ''}${prov.google ? `<button class="ebs-g" data-gin="google"><span class="ms">account_circle</span><span>${tt('Lanjut dengan Google', 'Continue with Google')}</span></button>` : ''}${prov.github ? `<button class="ebs-g" data-gin="github">${GHI}<span>${tt('Lanjut dengan GitHub', 'Continue with GitHub')}</span></button>` : ''}` : '';
+    const sw = M === 'in' ? `${tt('Belum punya akun?', 'No account yet?')} <a href="#" class="glink" data-mode="up">${tt('Buat akun', 'Create one')}</a>` : M === 'new' ? '' : `${tt('Sudah punya akun?', 'Already have an account?')} <a href="#" class="glink" data-mode="in">${tt('Masuk', 'Sign in')}</a>`;
+    gate.innerHTML = `<div class="gb" role="dialog" aria-label="${H}"><div class="gl"><img src="logo.svg" alt="">EcoBiometrics</div><h1>${H}</h1><p>${P}</p>${form}${oauth}<div class="ge" role="status"></div>${sw && prov.email ? `<div class="gsw">${sw}</div>` : ''}</div>`;
+    gate.querySelector('input')?.focus();
   }
+  const msg = (m, bad) => { const el = gate?.querySelector('.ge'); if (el) { el.textContent = m || ''; el.classList.toggle('bad', !!bad); } };
   function syncGate() {
     if (!window.ebAuth?.configured || bypass()) { if (gate) gate.hidden = true; return; }
-    const need = !session && !(ready === null && hasStored());
-    if (need) { drawGate(); gate.querySelectorAll('[data-gin]').forEach(b => { b.hidden = !prov[b.dataset.gin]; }); gate.hidden = false; document.documentElement.style.overflow = 'hidden'; }
+    const need = recovery || (!session && !(ready === null && hasStored()));
+    if (need) { if (!gate || gate.hidden) drawGate(); gate.hidden = false; document.documentElement.style.overflow = 'hidden'; }
     else if (gate) { gate.hidden = true; document.documentElement.style.overflow = ''; }
   }
 
   window.ebAuth = {
-    init, signIn, syncGate, signOut, connectDrive,
-    get configured() { return !!(CFG.supabaseUrl && CFG.supabaseKey) && (prov.google || prov.github); },
+    init, signIn, syncGate, emailIn, emailUp, resetPw, signOut, connectDrive,
+    get configured() { return !!(CFG.supabaseUrl && CFG.supabaseKey) && (prov.email || prov.google || prov.github); },
     get providers() { return { ...prov }; },
     get session() { return session; },
     get user() { return user(); },

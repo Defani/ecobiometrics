@@ -101,6 +101,21 @@
   })();
 
   // ---------- proyek aktif dan simpan otomatis ----------
+
+  // ---------- Proyek akun (Supabase, tabel public.projects, dilindungi RLS per pengguna) ----------
+  const CL = (() => {
+    const c = () => { const x = window.ebAuth?.client; if (!x || !window.ebAuth.session) throw new Error(tt('Masuk ke akun terlebih dahulu.', 'Sign in first.')); return x.from('projects'); };
+    const chk = r => { if (r.error) throw new Error(r.error.message); return r.data; };
+    return {
+      get on() { return !!(window.ebAuth?.session && window.ebAuth?.client); },
+      list: async () => (chk(await c().select('id,name,meta,created_at,modified_at').order('modified_at', { ascending: false }).limit(200)) || []).map(x => ({ id: x.id, name: x.name, modified: Date.parse(x.modified_at), created: Date.parse(x.created_at), meta: x.meta || {}, where: 'cloud' })),
+      save: async (id, name, data) => { const row = { name, meta: data.meta, data: enc(data), modified_at: new Date().toISOString() }; if (id) { chk(await c().update(row).eq('id', id)); return id; } return chk(await c().insert(row).select('id').single()).id; },
+      load: async id => dec(chk(await c().select('data').eq('id', id).single()).data),
+      rename: async (id, name) => chk(await c().update({ name, modified_at: new Date().toISOString() }).eq('id', id)),
+      trash: async id => chk(await c().delete().eq('id', id)),
+    };
+  })();
+  const BK = w => w === 'drive' ? GD : w === 'cloud' ? CL : null;
   let CUR = null; // { id, name, where }
   try { CUR = JSON.parse(ls.get('eb-cur') || 'null'); } catch (e) { CUR = null; }
   let lastSig = '', saving = false, status = 'idle';
@@ -111,7 +126,7 @@
     saving = true; setStatus('saving');
     try {
       const now = Date.now();
-      if (CUR.where === 'drive') { CUR.id = await GD.save(CUR.id, CUR.name, d); }
+      if (BK(CUR.where)) { CUR.id = await BK(CUR.where).save(CUR.id, CUR.name, d); }
       else { const old = await IDB.get(CUR.id); await IDB.put({ id: CUR.id, name: CUR.name, created: old?.created || now, modified: now, meta: d.meta, data: s }); }
       lastSig = s; keepCur(); setStatus('saved'); if (!quiet) say(tt(`Proyek "${CUR.name}" disimpan.`, `Project "${CUR.name}" saved.`));
     } catch (e) { setStatus('error'); say(tt('Gagal menyimpan: ', 'Save failed: ') + e.message); }
@@ -124,14 +139,14 @@
   async function openProject(p) {
     try {
       setStatus('saving');
-      const d = p.where === 'drive' ? await GD.load(p.id) : dec((await IDB.get(p.id)).data);
+      const d = BK(p.where) ? await BK(p.where).load(p.id) : dec((await IDB.get(p.id)).data);
       restore(d); CUR = { id: p.id, name: p.name, where: p.where }; keepCur(); lastSig = enc(snapshot()); setStatus('saved');
       hideStart(); if (typeof go === 'function') go('data');
       say(tt(`Proyek "${p.name}" dibuka.`, `Project "${p.name}" opened.`));
     } catch (e) { setStatus('error'); say(tt('Gagal membuka proyek: ', 'Could not open project: ') + e.message); }
   }
   async function createProject(name, where, build) {
-    build(); CUR = { id: where === 'drive' ? null : uid(), name, where }; lastSig = ''; await saveNow(true); keepCur();
+    build(); CUR = { id: BK(where) ? null : uid(), name, where }; lastSig = ''; await saveNow(true); keepCur();
     hideStart(); if (typeof go === 'function') go('data'); say(tt(`Proyek "${name}" dibuat.`, `Project "${name}" created.`));
   }
 
@@ -178,10 +193,11 @@
   let el = null, VIEW = 'home', FILTER = 'all', Q = '';
   const ago = ms => { if (!ms) return ''; const s = (Date.now() - ms) / 1000; if (s < 60) return tt('baru saja', 'just now'); if (s < 3600) return tt(`${Math.round(s / 60)} menit lalu`, `${Math.round(s / 60)} min ago`); if (s < 86400) return tt(`${Math.round(s / 3600)} jam lalu`, `${Math.round(s / 3600)} h ago`); return new Date(ms).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', year: 'numeric' }); };
   const greet = () => { const h = new Date().getHours(); return h < 11 ? tt('Selamat pagi', 'Good morning') : h < 15 ? tt('Selamat siang', 'Good afternoon') : h < 19 ? tt('Selamat sore', 'Good evening') : tt('Selamat malam', 'Good evening'); };
-  let CACHE = { local: [], drive: [], err: '' };
+  let CACHE = { local: [], drive: [], cloud: [], err: '' };
   async function refresh() {
     CACHE.local = await IDB.list().catch(() => []);
     CACHE.err = '';
+    if (CL.on) { try { CACHE.cloud = await CL.list(); } catch (e) { CACHE.cloud = []; CACHE.err = e.message; } } else CACHE.cloud = [];
     if (GD.on) { try { CACHE.drive = await GD.list(); } catch (e) { CACHE.drive = []; CACHE.err = e.message; } } else CACHE.drive = [];
     draw();
   }
@@ -192,14 +208,14 @@
   function hideStart() { if (el) { el.hidden = true; document.body.classList.remove('eb-start-open'); } }
   const acct = () => GD.user;
   function rowsHTML() {
-    let L = [...CACHE.local, ...CACHE.drive];
+    let L = [...CACHE.cloud, ...CACHE.local, ...CACHE.drive];
     if (FILTER !== 'all') L = L.filter(p => p.where === FILTER);
     if (Q) L = L.filter(p => p.name.toLowerCase().includes(Q));
     L.sort((a, b) => (b.modified || 0) - (a.modified || 0));
     if (!L.length) return `<div class="ebs-empty"><span class="ms">folder_open</span><b>${Q ? tt('Tidak ada proyek yang cocok.', 'No matching projects.') : tt('Belum ada proyek.', 'No projects yet.')}</b><span>${tt('Mulai dari salah satu templat di atas, atau buka berkas Excel/CSV.', 'Start from one of the templates above, or open an Excel/CSV file.')}</span></div>`;
     return `<table class="ebs-tbl"><thead><tr><th>${tt('Nama', 'Name')}</th><th>${tt('Lokasi', 'Location')}</th><th>${tt('Isi', 'Contents')}</th><th>${tt('Diubah', 'Modified')}</th><th></th></tr></thead><tbody>${L.map(p => `<tr data-open="${E(p.where)}:${E(p.id)}" tabindex="0" class="${CUR && CUR.id === p.id ? 'cur' : ''}">
-      <td><span class="ebs-fi ${p.where}"><span class="ms">${p.where === 'drive' ? 'cloud' : 'description'}</span></span><b>${E(p.name)}</b>${CUR && CUR.id === p.id ? `<i class="ebs-now">${tt('terbuka', 'open')}</i>` : ''}</td>
-      <td>${p.where === 'drive' ? 'Google Drive' : tt('Perangkat ini', 'This device')}</td>
+      <td><span class="ebs-fi ${p.where}"><span class="ms">${p.where === 'drive' ? 'add_to_drive' : p.where === 'cloud' ? 'cloud' : 'description'}</span></span><b>${E(p.name)}</b>${CUR && CUR.id === p.id ? `<i class="ebs-now">${tt('terbuka', 'open')}</i>` : ''}</td>
+      <td>${p.where === 'drive' ? 'Google Drive' : p.where === 'cloud' ? tt('Akun', 'Account') : tt('Perangkat ini', 'This device')}</td>
       <td>${p.meta ? `${p.meta.sheets || 0} ${tt('lembar', 'sheets')} · ${(p.meta.rows || 0).toLocaleString()} ${tt('baris', 'rows')}` : ''}</td>
       <td>${ago(p.modified)}</td>
       <td class="ebs-act"><button data-ren="${E(p.where)}:${E(p.id)}" title="${tt('Ganti nama', 'Rename')}"><span class="ms">edit</span></button><button data-del="${E(p.where)}:${E(p.id)}" title="${tt('Hapus', 'Delete')}"><span class="ms">delete</span></button></td></tr>`).join('')}</tbody></table>`;
@@ -208,8 +224,8 @@
   function acctHTML(big) {
     const u = acct(), A = window.ebAuth?.configured;
     if (u) {
-      const drive = A ? (GD.on ? `<span class="ebs-ok"><span class="ms">cloud_done</span>${tt('Google Drive terhubung', 'Google Drive connected')}</span>` : `<button class="btn" data-drive><span class="ms">add_to_drive</span>${tt('Hubungkan Google Drive', 'Connect Google Drive')}</button>`) : '';
-      return `<div class="ebs-acct ${big ? 'big' : ''}">${u.picture ? `<img src="${E(u.picture)}" alt="" referrerpolicy="no-referrer">` : `<span class="ebs-av">${E((u.name || u.email || '?')[0])}</span>`}<div><b>${E(u.name || '')}</b><small>${E(u.email || '')}${u.provider ? ' · ' + E(u.provider === 'github' ? 'GitHub' : 'Google') : ''}</small></div>${big ? `<button class="btn" data-out>${tt('Keluar', 'Sign out')}</button>` : ''}</div>${big ? `<div class="ebs-drv">${drive}</div>` : ''}`;
+      const drive = A && ebAuth.providers.google ? (GD.on ? `<span class="ebs-ok"><span class="ms">cloud_done</span>${tt('Google Drive terhubung', 'Google Drive connected')}</span>` : `<button class="btn" data-drive><span class="ms">add_to_drive</span>${tt('Hubungkan Google Drive', 'Connect Google Drive')}</button>`) : '';
+      return `<div class="ebs-acct ${big ? 'big' : ''}">${u.picture ? `<img src="${E(u.picture)}" alt="" referrerpolicy="no-referrer">` : `<span class="ebs-av">${E((u.name || u.email || '?')[0])}</span>`}<div><b>${E(u.name || '')}</b><small>${E(u.email || '')}${u.provider ? ' · ' + E({ github: 'GitHub', google: 'Google', email: 'Email' }[u.provider] || u.provider) : ''}</small></div>${big ? `<button class="btn" data-out>${tt('Keluar', 'Sign out')}</button>` : ''}</div>${big ? `<div class="ebs-drv">${drive}</div>` : ''}`;
     }
     const g = `<button class="ebs-g" data-in="google"><span class="ms">account_circle</span><span>${tt('Masuk dengan Google', 'Sign in with Google')}</span></button>`;
     return A ? `<div class="ebs-logins">${ebAuth.providers.google ? g : ''}${ebAuth.providers.github ? '' : '<!--'}<button class="ebs-g" data-in="github">${GH}<span>${tt('Masuk dengan GitHub', 'Sign in with GitHub')}</span></button>${ebAuth.providers.github ? '' : '-->'}<p class="ebs-small">${tt('Masuk dengan Google sekaligus memberi izin menyimpan proyek di Google Drive Anda (hanya berkas yang dibuat EcoBiometrics).', 'Signing in with Google also lets EcoBiometrics save projects to your Google Drive (only files it creates).')}</p></div>` : g;
@@ -220,7 +236,7 @@
     const nav = [['home', 'home', tt('Beranda', 'Home')], ['new', 'note_add', tt('Baru', 'New')], ['open', 'folder_open', tt('Buka', 'Open')], ['acct', 'account_circle', tt('Akun', 'Account')]];
     const tiles = TPL().map(x => `<button class="ebs-tile" data-tpl="${x.id}"><span class="ebs-art">${window.ebIcons?.has(x.art) ? ebIcons.card(x.art, 160, 90, 66) : ART[x.art]}</span><b>${x.n}</b><small>${x.d}</small></button>`).join('');
     const files = `<div class="ebs-files"><label class="ebs-file"><span class="ms">upload_file</span>${tt('Buka berkas Excel / CSV…', 'Open Excel / CSV file…')}<input type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" data-file hidden></label><label class="ebs-file"><span class="ms">data_object</span>${tt('Buka berkas proyek (.ebproj.json)…', 'Open project file (.ebproj.json)…')}<input type="file" accept=".json" data-pfile hidden></label><button class="ebs-file" data-samp><span class="ms">download</span>${tt('Unduh sampel data', 'Download sample data')}</button></div>`;
-    const recent = `<div class="ebs-rh"><h3>${tt('Proyek terbaru', 'Recent projects')}</h3><div class="ebs-seg">${[['all', tt('Semua', 'All')], ['local', tt('Perangkat', 'Device')], ['drive', 'Google Drive']].map(([k, l]) => `<button data-flt="${k}" class="${FILTER === k ? 'on' : ''}">${l}</button>`).join('')}</div><label class="ebs-q"><span class="ms">search</span><input data-q placeholder="${tt('Cari proyek', 'Search projects')}" value="${E(Q)}"></label></div>${CACHE.err ? `<p class="ebs-err">${E(CACHE.err)}</p>` : ''}<div class="ebs-list">${rowsHTML()}</div>`;
+    const recent = `<div class="ebs-rh"><h3>${tt('Proyek terbaru', 'Recent projects')}</h3><div class="ebs-seg">${[['all', tt('Semua', 'All')], ...(CL.on ? [['cloud', tt('Akun', 'Account')]] : []), ['local', tt('Perangkat', 'Device')], ...(GD.on ? [['drive', 'Google Drive']] : [])].map(([k, l]) => `<button data-flt="${k}" class="${FILTER === k ? 'on' : ''}">${l}</button>`).join('')}</div><label class="ebs-q"><span class="ms">search</span><input data-q placeholder="${tt('Cari proyek', 'Search projects')}" value="${E(Q)}"></label></div>${CACHE.err ? `<p class="ebs-err">${E(CACHE.err)}</p>` : ''}<div class="ebs-list">${rowsHTML()}</div>`;
     const driveNote = !GD.on ? `<div class="ebs-note"><span class="ms">cloud_off</span><div><b>${tt('Simpan ke Google Drive', 'Save to Google Drive')}</b><span>${GD.configured ? tt('Masuk dengan akun Google agar proyek tersimpan di Drive Anda sendiri dan bisa dibuka dari perangkat lain. EcoBiometrics hanya dapat melihat berkas yang dibuatnya.', 'Sign in with Google to keep projects in your own Drive and open them on other devices. EcoBiometrics can only see files it created.') : tt('Login Google belum diaktifkan di situs ini. Proyek tetap tersimpan di perangkat ini.', 'Google sign-in is not enabled on this site yet. Projects are still saved on this device.')}</span></div>${GD.configured ? acctHTML() : ''}</div>` : '';
     let main = '';
     if (VIEW === 'home') main = `<h1>${greet()}${nm ? ', ' + E(nm) : ''}</h1><h3>${tt('Mulai proyek baru', 'Start a new project')}</h3><div class="ebs-tiles">${tiles}</div>${files}${driveNote}${recent}`;
@@ -229,11 +245,11 @@
     else main = `<h1>${tt('Akun', 'Account')}</h1>${GD.configured ? acctHTML(true) : `<p class="ebs-lead">${tt('Login Google belum diaktifkan di situs ini.', 'Google sign-in is not enabled on this site yet.')}</p>`}<div class="ebs-info"><p><b>${tt('Di mana proyek disimpan?', 'Where are projects stored?')}</b></p><ul><li>${tt('<b>Perangkat ini</b>: di peramban (IndexedDB). Hilang bila data situs dihapus.', '<b>This device</b>: in the browser (IndexedDB). Lost if site data is cleared.')}</li><li>${tt('<b>Google Drive</b>: berkas <code>.ebproj.json</code> di folder <i>EcoBiometrics</i> pada Drive Anda. Tidak ada server EcoBiometrics yang menyimpan data.', '<b>Google Drive</b>: <code>.ebproj.json</code> files in an <i>EcoBiometrics</i> folder in your Drive. No EcoBiometrics server stores your data.')}</li></ul></div>`;
     el.innerHTML = `<aside class="ebs-nav"><button class="ebs-back" data-close title="${tt('Kembali ke aplikasi', 'Back to the app')}"><span class="ms">arrow_back</span></button><div class="ebs-brand"><img src="logo.svg" alt=""><span>EcoBiometrics</span></div>${nav.map(([k, ic, l]) => `<button class="ebs-ni ${VIEW === k ? 'on' : ''}" data-view="${k}"><span class="ms">${ic}</span>${l}</button>`).join('')}<span class="sp"></span>${CUR ? `<button class="ebs-ni" data-save><span class="ms">save</span>${tt('Simpan', 'Save')}</button>` : ''}<button class="ebs-ni" data-close><span class="ms">close</span>${tt('Tutup', 'Close')}</button></aside><main class="ebs-main">${main}</main>`;
   }
-  function find(key) { const [w, id] = key.split(':'); return [...CACHE.local, ...CACHE.drive].find(p => p.where === w && String(p.id) === id); }
+  function find(key) { const [w, id] = key.split(':'); return [...CACHE.cloud, ...CACHE.local, ...CACHE.drive].find(p => p.where === w && String(p.id) === id); }
   function askName(title, def) {
     return new Promise(res => {
-      const m = document.createElement('div'); m.className = 'modal ebs-ask'; const drv = GD.on;
-      m.innerHTML = `<div class="mbox" role="dialog"><header><h2>${title}</h2></header><div class="ebs-askb"><label>${tt('Nama proyek', 'Project name')}<input class="in" data-n value="${E(def)}" maxlength="120"></label>${drv ? `<label>${tt('Simpan di', 'Save to')}<select class="in" data-w><option value="drive">Google Drive</option><option value="local">${tt('Perangkat ini', 'This device')}</option></select></label>` : ''}</div><footer><button class="btn" data-x>${tt('Batal', 'Cancel')}</button><button class="btn p" data-ok>${tt('Buat', 'Create')}</button></footer></div>`;
+      const m = document.createElement('div'); m.className = 'modal ebs-ask'; const drv = GD.on || CL.on;
+      m.innerHTML = `<div class="mbox" role="dialog"><header><h2>${title}</h2></header><div class="ebs-askb"><label>${tt('Nama proyek', 'Project name')}<input class="in" data-n value="${E(def)}" maxlength="120"></label>${drv ? `<label>${tt('Simpan di', 'Save to')}<select class="in" data-w>${CL.on ? `<option value="cloud">${tt('Akun saya (bisa dibuka di perangkat lain)', 'My account (open on any device)')}</option>` : ''}${GD.on ? '<option value="drive">Google Drive</option>' : ''}<option value="local">${tt('Perangkat ini', 'This device')}</option></select></label>` : ''}</div><footer><button class="btn" data-x>${tt('Batal', 'Cancel')}</button><button class="btn p" data-ok>${tt('Buat', 'Create')}</button></footer></div>`;
       document.body.appendChild(m); const inp = m.querySelector('[data-n]'); inp.focus(); inp.select();
       const done = v => { m.remove(); res(v); };
       m.querySelector('[data-x]').onclick = () => done(null);
@@ -282,7 +298,7 @@
       if (b.matches('[data-save]')) return saveNow(false);
       if (b.matches('[data-samp]')) return window.sampleCat?.open();
       if (b.dataset.ren) { e.stopPropagation(); const p = find(b.dataset.ren); if (!p) return; const n = prompt(tt('Nama baru proyek:', 'New project name:'), p.name); if (!n || !n.trim() || n.trim() === p.name) return; await renameP(p, n.trim()); return; }
-      if (b.dataset.del) { e.stopPropagation(); const p = find(b.dataset.del); if (!p) return; if (!confirm(p.where === 'drive' ? tt(`Pindahkan "${p.name}" ke Sampah Google Drive? Masih bisa dipulihkan dari Sampah selama 30 hari.`, `Move "${p.name}" to Google Drive Trash? It can be restored from Trash for 30 days.`) : tt(`Hapus "${p.name}" dari perangkat ini? Tindakan ini tidak dapat dibatalkan.`, `Delete "${p.name}" from this device? This cannot be undone.`))) return; try { p.where === 'drive' ? await GD.trash(p.id) : await IDB.del(p.id); if (CUR && CUR.id === p.id) { CUR = null; keepCur(); chip(); } refresh(); } catch (er) { say(er.message); } return; }
+      if (b.dataset.del) { e.stopPropagation(); const p = find(b.dataset.del); if (!p) return; if (!confirm(p.where === 'drive' ? tt(`Pindahkan "${p.name}" ke Sampah Google Drive? Masih bisa dipulihkan dari Sampah selama 30 hari.`, `Move "${p.name}" to Google Drive Trash? It can be restored from Trash for 30 days.`) : p.where === 'cloud' ? tt(`Hapus "${p.name}" dari akun Anda? Tindakan ini tidak dapat dibatalkan.`, `Delete "${p.name}" from your account? This cannot be undone.`) : tt(`Hapus "${p.name}" dari perangkat ini? Tindakan ini tidak dapat dibatalkan.`, `Delete "${p.name}" from this device? This cannot be undone.`))) return; try { BK(p.where) ? await BK(p.where).trash(p.id) : await IDB.del(p.id); if (CUR && CUR.id === p.id) { CUR = null; keepCur(); chip(); } refresh(); } catch (er) { say(er.message); } return; }
       if (b.dataset.open) { const p = find(b.dataset.open); if (p) openProject(p); }
     });
     el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('tr[data-open]')) e.target.click(); if (e.key === 'Escape') hideStart(); });
@@ -291,7 +307,7 @@
   }
   async function renameP(p, n) {
     try {
-      if (p.where === 'drive') await GD.rename(p.id, n); else { const r = await IDB.get(p.id); r.name = n; r.modified = Date.now(); await IDB.put(r); }
+      if (BK(p.where)) await BK(p.where).rename(p.id, n); else { const r = await IDB.get(p.id); r.name = n; r.modified = Date.now(); await IDB.put(r); }
       if (CUR && CUR.id === p.id) { CUR.name = n; keepCur(); chip(); }
       say(tt(`Proyek diganti nama menjadi "${n}".`, `Project renamed to "${n}".`)); refresh();
     } catch (e) { say(e.message); }
@@ -308,8 +324,8 @@
     let ac = document.getElementById('ebAcct'); if (!ac) { ac = document.createElement('button'); ac.id = 'ebAcct'; ac.type = 'button'; ac.className = 'ebacct'; chipEl.after(ac); ac.onclick = () => showStart('acct'); }
     const u = GD.user; ac.title = u ? (u.email || '') : tt('Masuk dengan akun Google untuk menyimpan proyek di Drive', 'Sign in with a Google account to save projects to Drive');
     ac.innerHTML = u ? (u.picture ? `<img src="${E(u.picture)}" alt="" referrerpolicy="no-referrer">` : `<span class="ebacct-av">${E((u.name || u.email || '?')[0])}</span>`) + `<span>${E(u.given_name || (u.name || '').split(' ')[0] || tt('Akun', 'Account'))}</span>` : `<span class="ms">account_circle</span><span>${tt('Masuk', 'Sign in')}</span>`;
-    const ic = !CUR ? 'folder_open' : status === 'saving' ? 'sync' : status === 'error' ? 'error' : CUR.where === 'drive' ? 'cloud_done' : 'save';
-    const st = !CUR ? '' : status === 'saving' ? tt('Menyimpan…', 'Saving…') : status === 'error' ? tt('Gagal menyimpan', 'Save failed') : CUR.where === 'drive' ? tt('Tersimpan di Drive', 'Saved to Drive') : tt('Tersimpan di perangkat', 'Saved on device');
+    const ic = !CUR ? 'folder_open' : status === 'saving' ? 'sync' : status === 'error' ? 'error' : CUR.where === 'drive' || CUR.where === 'cloud' ? 'cloud_done' : 'save';
+    const st = !CUR ? '' : status === 'saving' ? tt('Menyimpan…', 'Saving…') : status === 'error' ? tt('Gagal menyimpan', 'Save failed') : CUR.where === 'drive' ? tt('Tersimpan di Drive', 'Saved to Drive') : CUR.where === 'cloud' ? tt('Tersimpan di akun', 'Saved to account') : tt('Tersimpan di perangkat', 'Saved on device');
     chipEl.className = 'ebpc' + (status === 'error' ? ' err' : '');
     chipEl.title = CUR ? `${CUR.name} · ${st}\n${tt('Klik: beranda proyek · Klik dua kali: ganti nama', 'Click: project home · Double-click: rename')}` : tt('Beranda proyek: buat atau buka proyek', 'Project home: create or open a project');
     chipEl.innerHTML = `<span class="ms">${ic}</span><span class="ebpc-n">${CUR ? E(CUR.name) : tt('Proyek', 'Projects')}</span>`;
@@ -332,6 +348,13 @@
       setTimeout(() => tryRestore(3), 300);
     }
     if (CUR && CUR.where === 'drive' && !GD.on) { CUR = null; keepCur(); chip(); }
+    // proyek akun: buka lagi proyek terakhir setelah sesi login siap
+    let cloudTried = false;
+    window.ebAuth?.on(sess => {
+      if (!sess) { if (CUR?.where === 'cloud') { CUR = null; keepCur(); chip(); } return; }
+      if (cloudTried || !CUR || CUR.where !== 'cloud' || !CUR.id) return; cloudTried = true;
+      setTimeout(async () => { if (!blank()) return; try { const d = await CL.load(CUR.id); restore(d); lastSig = enc(snapshot()); setStatus('saved'); } catch (e) { console.warn(e); } }, 600);
+    });
   }
   window.ebProj = { open: showStart, close: hideStart, save: () => saveNow(false), get current() { return CUR; }, drive: GD, _snapshot: snapshot };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
