@@ -202,6 +202,7 @@
     draw();
   }
   function showStart(view) {
+    if (window.ebAuth && !ebAuth.requireLogin()) return;
     if (!el) { el = document.createElement('div'); el.id = 'ebStart'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', tt('Beranda proyek', 'Project home')); document.body.appendChild(el); bind(); }
     VIEW = view || 'home'; el.hidden = false; document.body.classList.add('eb-start-open'); draw(); refresh();
   }

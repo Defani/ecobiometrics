@@ -667,3 +667,4 @@ input[type=radio],input[type=checkbox]{accent-color:#1f5fbf;margin-right:6px}
 #ebGate .ge{color:#3c4043;font-size:12.5px;margin-top:10px;line-height:1.45}#ebGate .ge.bad{color:#b3261e}#ebGate .ge:empty{display:none}
 #ebGate .gsw{margin-top:18px;padding-top:14px;border-top:1px solid #e3e6ea;font-size:13px;color:#5f6368}
 [data-theme="dark"] #ebGate .gf{color:#c4c7c5}[data-theme="dark"] #ebGate .gf .in{background:#1e1e1e;border-color:#444;color:#e6e6e6}
+#ebGate .gback{display:inline-block;margin-top:14px;color:#5f6368}

@@ -79,6 +79,7 @@
     if (!gate) {
       gate = document.createElement('div'); gate.id = 'ebGate'; document.body.appendChild(gate);
       gate.addEventListener('click', async e => {
+        if (e.target.closest('[data-back]')) { e.preventDefault(); FORCE = false; document.getElementById('ebStart')?.hidden !== undefined && window.ebProj?.close?.(); location.hash = 'landing'; return syncGate(); }
         const m = e.target.closest('[data-mode]'); if (m) { e.preventDefault(); MODE = m.dataset.mode; return drawGate(); }
         const b = e.target.closest('[data-gin]'); if (!b) return;
         b.disabled = true; try { await signIn(b.dataset.gin); } catch (er) { b.disabled = false; msg(errTx(er.message), 1); }
@@ -103,19 +104,24 @@
       <button type="submit" class="btn p gsub">${{ in: tt('Masuk', 'Sign in'), up: tt('Buat akun', 'Create account'), reset: tt('Kirim tautan', 'Send link'), new: tt('Simpan kata sandi', 'Save password') }[M]}</button></form>`;
     const oauth = (M === 'in' || M === 'up') && (prov.google || prov.github) ? `${prov.email ? `<div class="gor"><span>${tt('atau', 'or')}</span></div>` : ''}${prov.google ? `<button class="ebs-g" data-gin="google"><span class="ms">account_circle</span><span>${tt('Lanjut dengan Google', 'Continue with Google')}</span></button>` : ''}${prov.github ? `<button class="ebs-g" data-gin="github">${GHI}<span>${tt('Lanjut dengan GitHub', 'Continue with GitHub')}</span></button>` : ''}` : '';
     const sw = M === 'in' ? `${tt('Belum punya akun?', 'No account yet?')} <a href="#" class="glink" data-mode="up">${tt('Buat akun', 'Create one')}</a>` : M === 'new' ? '' : `${tt('Sudah punya akun?', 'Already have an account?')} <a href="#" class="glink" data-mode="in">${tt('Masuk', 'Sign in')}</a>`;
-    gate.innerHTML = `<div class="gb" role="dialog" aria-label="${H}"><div class="gl"><img src="logo.svg" alt="">EcoBiometrics</div><h1>${H}</h1><p>${P}</p>${form}${oauth}<div class="ge" role="status"></div>${sw && prov.email ? `<div class="gsw">${sw}</div>` : ''}</div>`;
+    gate.innerHTML = `<div class="gb" role="dialog" aria-label="${H}"><div class="gl"><img src="logo.svg" alt="">EcoBiometrics</div><h1>${H}</h1><p>${P}</p>${form}${oauth}<div class="ge" role="status"></div><a href="#landing" class="glink gback" data-back>${tt('Kembali ke beranda', 'Back to home')}</a>${sw && prov.email ? `<div class="gsw">${sw}</div>` : ''}</div>`;
     gate.querySelector('input')?.focus();
   }
   const msg = (m, bad) => { const el = gate?.querySelector('.ge'); if (el) { el.textContent = m || ''; el.classList.toggle('bad', !!bad); } };
+  // halaman umum (tanpa login): beranda/landing dan Belajar (tutorial, modul). Halaman kerja butuh login.
+  const PUBLIC = ['', 'landing', 'belajar'];
+  const pageNow = () => (location.hash.slice(1).split(/[/?&]/)[0] || '').toLowerCase();
+  let FORCE = false;
+  function requireLogin() { if (session || !window.ebAuth?.configured || bypass()) return true; FORCE = true; syncGate(); return false; }
   function syncGate() {
     if (!window.ebAuth?.configured || bypass()) { if (gate) gate.hidden = true; return; }
-    const need = recovery || (!session && !(ready === null && hasStored()));
+    const need = recovery || (!session && !(ready === null && hasStored()) && (FORCE || !PUBLIC.includes(pageNow())));
     if (need) { if (!gate || gate.hidden) drawGate(); gate.hidden = false; document.documentElement.style.overflow = 'hidden'; }
     else if (gate) { gate.hidden = true; document.documentElement.style.overflow = ''; }
   }
 
   window.ebAuth = {
-    init, signIn, syncGate, emailIn, emailUp, resetPw, signOut, connectDrive,
+    init, signIn, syncGate, requireLogin, emailIn, emailUp, resetPw, signOut, connectDrive,
     get configured() { return !!(CFG.supabaseUrl && CFG.supabaseKey) && (prov.email || prov.google || prov.github); },
     get providers() { return { ...prov }; },
     get session() { return session; },
@@ -125,6 +131,7 @@
     on: f => { subs.add(f); return () => subs.delete(f); },
   };
   subs.add(() => syncGate());
+  addEventListener('hashchange', () => { FORCE = false; syncGate(); });
   const boot = () => { init().then(syncGate); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
