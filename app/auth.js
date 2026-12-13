@@ -31,7 +31,7 @@
     return ready;
   }
 
-  const user = () => { const u = session?.user; if (!u) return null; const m = u.user_metadata || {}; return { id: u.id, email: u.email, name: m.full_name || m.name || m.user_name || u.email, given_name: (m.full_name || m.name || m.user_name || '').split(' ')[0], picture: m.avatar_url || m.picture || '', provider: u.app_metadata?.provider, providers: u.app_metadata?.providers || [] }; };
+  const user = () => { const u = session?.user; if (!u) return null; const m = u.user_metadata || {}; return { id: u.id, email: /@pengguna\.ecobiometrics\.app$/.test(u.email || '') ? (m.username || u.email.split('@')[0]) : u.email, name: m.full_name || m.name || m.user_name || u.email, given_name: (m.full_name || m.name || m.user_name || '').split(' ')[0], picture: m.avatar_url || m.picture || '', provider: u.app_metadata?.provider, providers: u.app_metadata?.providers || [] }; };
 
   async function signIn(provider, withDrive) {
     const c = await init(); if (!c) throw new Error('noconfig');
@@ -48,12 +48,18 @@
     const { error } = await c.auth.signInWithOAuth({ provider: 'google', options: opt }); if (error) throw error;
   }
   // ---------- akun email + kata sandi ----------
-  async function emailUp(email, password, name) {
+  // akun nama pengguna + kata sandi: dibuat lewat Edge Function "signup" (langsung aktif, tanpa konfirmasi email)
+  const UDOM = 'pengguna.ecobiometrics.app';
+  const idToEmail = id => { id = String(id || '').trim().toLowerCase(); return id.includes('@') ? id : `${id}@${UDOM}`; };
+  async function emailUp(id, password, name) {
     const c = await init(); if (!c) throw new Error('noconfig');
-    const { data, error } = await c.auth.signUp({ email, password, options: { emailRedirectTo: redirect(), data: { full_name: name || '' } } });
-    if (error) throw error; return { confirm: !data.session };
+    const r = await fetch(CFG.supabaseUrl + '/functions/v1/signup', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CFG.supabaseKey }, body: JSON.stringify({ username: String(id || '').trim(), password, name }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error({ taken: 'already registered', username: 'bad username', password: 'Password should be at least 6' }[d.error] || d.message || ('signup ' + r.status));
+    const { error } = await c.auth.signInWithPassword({ email: d.email, password }); if (error) throw error;
+    return { confirm: false };
   }
-  async function emailIn(email, password) { const c = await init(); if (!c) throw new Error('noconfig'); const { error } = await c.auth.signInWithPassword({ email, password }); if (error) throw error; }
+  async function emailIn(id, password) { const c = await init(); if (!c) throw new Error('noconfig'); const { error } = await c.auth.signInWithPassword({ email: idToEmail(id), password }); if (error) throw error; }
   async function resetPw(email) { const c = await init(); if (!c) throw new Error('noconfig'); const { error } = await c.auth.resetPasswordForEmail(email, { redirectTo: redirect() }); if (error) throw error; }
   async function newPw(password) { const c = await init(); const { error } = await c.auth.updateUser({ password }); if (error) throw error; recovery = false; emit(); }
   async function signOut() { const c = await init(); try { sessionStorage.removeItem(KEY); } catch (e) { } if (c) await c.auth.signOut(); session = null; emit(); }
@@ -68,10 +74,11 @@
   let gate = null, MODE = 'in';
   const errTx = m => {
     m = String(m || '');
-    if (/Invalid login credentials/i.test(m)) return tt('Email atau kata sandi salah.', 'Wrong email or password.');
+    if (/Invalid login credentials/i.test(m)) return tt('Nama pengguna atau kata sandi salah.', 'Wrong username or password.');
     if (/Email not confirmed/i.test(m)) return tt('Email belum dikonfirmasi. Buka tautan di email Anda.', 'Email not confirmed. Open the link in your inbox.');
-    if (/already registered|already been registered/i.test(m)) return tt('Email ini sudah terdaftar. Silakan masuk.', 'This email is already registered. Please sign in.');
+    if (/already registered|already been registered/i.test(m)) return tt('Nama pengguna atau email ini sudah dipakai. Pilih yang lain atau masuk.', 'This username or email is taken. Choose another or sign in.');
     if (/Password should be at least/i.test(m)) return tt('Kata sandi minimal 6 karakter.', 'Password must be at least 6 characters.');
+    if (/bad username/i.test(m)) return tt('Nama pengguna 3-30 karakter: huruf kecil, angka, titik, garis bawah, atau tanda hubung.', 'Username must be 3-30 characters: lowercase letters, digits, dot, underscore or hyphen.');
     if (/rate limit|too many/i.test(m)) return tt('Terlalu banyak percobaan. Coba lagi beberapa menit lagi.', 'Too many attempts. Try again in a few minutes.');
     return m;
   };
@@ -97,9 +104,9 @@
     }
     const M = recovery ? 'new' : MODE;
     const H = { in: tt('Masuk ke EcoBiometrics', 'Sign in to EcoBiometrics'), up: tt('Buat akun', 'Create an account'), reset: tt('Lupa kata sandi', 'Forgot password'), new: tt('Atur kata sandi baru', 'Set a new password') }[M];
-    const P = { in: tt('Masuk untuk membuka dan menyimpan proyek Anda.', 'Sign in to open and save your projects.'), up: tt('Gratis. Proyek Anda tersimpan di akun dan bisa dibuka dari perangkat mana pun.', 'Free. Your projects are kept in your account and open from any device.'), reset: tt('Masukkan email akun Anda. Kami kirim tautan untuk mengatur ulang kata sandi.', 'Enter your account email. We will send a link to reset your password.'), new: tt('Masukkan kata sandi baru untuk akun Anda.', 'Enter a new password for your account.') }[M];
+    const P = { in: tt('Masuk untuk membuka dan menyimpan proyek Anda.', 'Sign in to open and save your projects.'), up: tt('Gratis, cukup nama pengguna dan kata sandi. Proyek Anda tersimpan di akun dan bisa dibuka dari perangkat mana pun.', 'Free, just a username and password. Your projects are kept in your account and open from any device.'), reset: tt('Hanya untuk akun yang didaftarkan dengan email. Akun nama pengguna tidak dapat dipulihkan, jadi simpan kata sandi Anda baik-baik.', 'Only for accounts registered with an email. Username accounts cannot be recovered, so keep your password safe.'), new: tt('Masukkan kata sandi baru untuk akun Anda.', 'Enter a new password for your account.') }[M];
     const fld = (n, l, ty, ac, extra = '') => `<label class="gf"><span>${l}</span><input class="in" name="${n}" type="${ty}" autocomplete="${ac}" required ${extra}></label>`;
-    const form = !prov.email ? '' : `<form class="gform" novalidate>${M === 'up' ? fld('name', tt('Nama', 'Name'), 'text', 'name', 'maxlength="80"') : ''}${M !== 'new' ? fld('email', 'Email', 'email', 'email') : ''}${M !== 'reset' ? fld('pw', tt('Kata sandi', 'Password'), 'password', M === 'in' ? 'current-password' : 'new-password', 'minlength="6"') : ''}${M === 'up' || M === 'new' ? fld('pw2', tt('Ulangi kata sandi', 'Repeat password'), 'password', 'new-password', 'minlength="6"') : ''}
+    const form = !prov.email ? '' : `<form class="gform" novalidate>${M === 'up' ? fld('name', tt('Nama', 'Name'), 'text', 'name', 'maxlength="80"') : ''}${M === 'reset' ? fld('email', 'Email', 'email', 'email') : M !== 'new' ? fld('email', M === 'up' ? tt('Nama pengguna', 'Username') : tt('Nama pengguna atau email', 'Username or email'), 'text', 'username', 'autocapitalize="none" spellcheck="false" maxlength="120"') : ''}${M !== 'reset' ? fld('pw', tt('Kata sandi', 'Password'), 'password', M === 'in' ? 'current-password' : 'new-password', 'minlength="6"') : ''}${M === 'up' || M === 'new' ? fld('pw2', tt('Ulangi kata sandi', 'Repeat password'), 'password', 'new-password', 'minlength="6"') : ''}
       ${M === 'in' ? `<a href="#" class="glink gfp" data-mode="reset">${tt('Lupa kata sandi?', 'Forgot password?')}</a>` : ''}
       <button type="submit" class="btn p gsub">${{ in: tt('Masuk', 'Sign in'), up: tt('Buat akun', 'Create account'), reset: tt('Kirim tautan', 'Send link'), new: tt('Simpan kata sandi', 'Save password') }[M]}</button></form>`;
     const oauth = (M === 'in' || M === 'up') && (prov.google || prov.github) ? `${prov.email ? `<div class="gor"><span>${tt('atau', 'or')}</span></div>` : ''}${prov.google ? `<button class="ebs-g" data-gin="google"><span class="ms">account_circle</span><span>${tt('Lanjut dengan Google', 'Continue with Google')}</span></button>` : ''}${prov.github ? `<button class="ebs-g" data-gin="github">${GHI}<span>${tt('Lanjut dengan GitHub', 'Continue with GitHub')}</span></button>` : ''}` : '';
